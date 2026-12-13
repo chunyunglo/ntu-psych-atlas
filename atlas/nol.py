@@ -25,8 +25,8 @@ CELL_RE = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.S | re.I)
 HREF_RE = re.compile(r'href="([^"]+)"', re.I)
 TAG_RE = re.compile(r"<[^>]+>")
 
-HEADERS = {"serial": "流水號", "code": "課號", "class": "班次", "title": "課程名稱",
-           "credits": "學分", "id_code": "課程識別碼", "requirement": "必/選修",
+HEADERS = {"serial": "流水號", "target": "授課對象", "code": "課號", "class": "班次", "title": "課程名稱",
+           "field": "領域專長", "credits": "學分", "id_code": "課程識別碼", "requirement": "必/選修",
            "teacher": "授課教師", "time": "時間教室", "limit": "總人數", "note": "備註"}
 
 
@@ -52,8 +52,14 @@ def parse_offerings(page: str, url: str, semester: str, dept: str, today: str) -
         names = [text(c) for c in cells]
         if any("課程名稱" in n for n in names) and any("授課教師" in n for n in names):
             head_i = i
+            # One header cell can cover several data columns
+            # (e.g. "課程名稱 … 領域專長 學分"), so expand it into one name per column.
+            expanded = []
+            for n in names:
+                parts = [lb for lb in ("課程名稱", "領域專長", "學分") if lb in n]
+                expanded.extend(parts if len(parts) > 1 else [n.replace(" ", "")])
             for key, label in HEADERS.items():
-                for j, n in enumerate(names):
+                for j, n in enumerate(expanded):
                     if label in n and key not in cols:
                         cols[key] = j
             break
@@ -71,7 +77,7 @@ def parse_offerings(page: str, url: str, semester: str, dept: str, today: str) -
         rec = {
             "id": f"nol-{semester}-{dept}-{get('serial') or (get('code') + '-' + get('class'))}",
             "title": title, "teacher": get("teacher"), "code": get("code"), "class": get("class"),
-            "id_code": get("id_code"), "credits": get("credits"), "requirement": get("requirement"),
+            "id_code": get("id_code"), "credits": get("credits"), "field": get("field"), "target": get("target"), "requirement": get("requirement"),
             "time": get("time"), "note": get("note"), "semester": semester, "dept": DEPTS.get(dept, dept),
             "source_url": urljoin(url, htmllib.unescape(link.group(1))) if link else url,
             "fetched_on": today,
