@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   spot.innerHTML=pick.join('');}catch(e){}}
  // stroke-order sort for teacher grids
  $$('[data-sort-stroke]').forEach(box=>{try{const col=new Intl.Collator('zh-Hant-TW-u-co-stroke');
-  [...box.children].sort((x,y)=>col.compare(x.dataset.name||'',y.dataset.name||''))
+  [...box.children].sort((x,y)=>((+x.dataset.rank||0)-(+y.dataset.rank||0))||col.compare(x.dataset.name||'',y.dataset.name||''))
    .forEach(el=>box.appendChild(el));}catch(e){}});
 });
 
@@ -509,12 +509,32 @@ def title_of(f: dict) -> str:
     return {"合聘": "合聘教授", "兼任": "兼任教師"}.get(role_of(f), "教授" if "教授" in name else "")
 
 
+ROLE_ORDER = ["專任", "合聘", "專案教師", "兼任", "客座", "名譽教授", "退休", "其他"]
+TITLE_ORDER = ["講座教授", "特聘教授", "教授", "副教授", "助理教授", "講師"]
+
+
+def rank_key(f: dict) -> int:
+    """Official-site style order: appointment type, then academic rank.
+    Teachers with the same rank are then ordered by name strokes (client JS)."""
+    role = ROLE_ORDER.index(role_of(f)) if role_of(f) in ROLE_ORDER else len(ROLE_ORDER)
+    t = title_of(f).replace("專案", "").split("兼")[0]
+    if "名譽" in t:
+        rank = len(TITLE_ORDER)
+    else:
+        rank = next((i for i, x in enumerate(TITLE_ORDER) if t.startswith(x)), len(TITLE_ORDER))
+    return role * 10 + rank
+
+
+def rank_sorted(fac: list[dict]) -> list[dict]:
+    return sorted(fac, key=lambda f: (rank_key(f), zh_name(f)))
+
+
 def mini_card(f: dict, prefix: str = "") -> str:
     """Compact teacher chip: used wherever several teachers are listed, so
     every teacher in a group is shown (no top-N selection)."""
     name = zh_name(f)
     sub = "・".join(x for x in [title_of(f), "、".join(directions_of(f)[:2])] if x)
-    return (f'<a class="mini" data-name="{esc(name)}" href="{prefix}faculty/{esc(fac_slug(f))}.html">'
+    return (f'<a class="mini" data-name="{esc(name)}" data-rank="{rank_key(f)}" href="{prefix}faculty/{esc(fac_slug(f))}.html">'
             f'{photo_html(f, prefix)}<span><b>{esc(name)}</b>'
             f'<small>{esc(sub)}</small></span></a>')
 
@@ -532,7 +552,7 @@ def person_card(f: dict, prefix: str = "") -> str:
     elif f.get("personal_url"):
         lab = f'<a class="btn light" href="{esc(f["personal_url"])}" rel="noopener">個人頁</a>'
     interests = (f.get("interests") or f.get("focus") or f.get("field") or "")
-    return f"""<article class="person" data-name="{esc(name)}" data-search="{esc(search)}"
+    return f"""<article class="person" data-name="{esc(name)}" data-rank="{rank_key(f)}" data-search="{esc(search)}"
  data-direction="{esc('|'.join(dirs))}" data-title="{esc(role_of(f))}">
  {photo_html(f, prefix)}
  <div class="body">
@@ -1120,7 +1140,7 @@ def network_html(data: dict) -> str:
 
 
 def people_page(data: dict, base: str, slug: str = "people.html") -> str:
-    fac = sorted(data.get("faculty", []), key=lambda f: zh_name(f))
+    fac = rank_sorted(data.get("faculty", []))
     dirs = sorted({d for f in fac for d in directions_of(f)})
     titles = [r for _, r in ROLE_BY_PATH if any(role_of(f) == r for f in fac)]
     dir_opts = "".join(f'<option value="{esc(d)}">{esc(d)}</option>' for d in dirs)
@@ -1136,7 +1156,7 @@ def people_page(data: dict, base: str, slug: str = "people.html") -> str:
 <select data-filter="title"><option value="">全部身分（專任、合聘、兼任…）</option>{title_opts}</select>
 <span class="count" id="f-count"></span></div>
 <div class="people" data-sort-stroke>{cards}</div>
-<div class="notice">老師依姓名筆畫排列，沒有任何排序加權。找不到方向？先用首頁的<a href="index.html">引導式選擇</a>，
+<div class="notice">老師依官網慣例排列：先依聘任類別（專任、合聘、兼任、名譽等），再依職等，同職等依姓名筆畫，沒有其他加權。找不到方向？先用首頁的<a href="index.html">引導式選擇</a>，
 或看<a href="paths.html">八條課程路徑</a>各自對應的全部老師。
 收藏老師後，頁面下方會出現比較入口，比較連結可分享。</div>
 </div>"""
@@ -1151,7 +1171,7 @@ def pathway_teachers(data: dict, path: dict) -> list[dict]:
     for f in data.get("faculty", []):
         if set(directions_of(f)) & set(path["directions"]):
             out.append(f)
-    return sorted(out, key=lambda f: zh_name(f))
+    return rank_sorted(out)
 
 
 COURSE_SPLIT_RE = re.compile(r"\s*[／/、,，;；]\s*")
@@ -1226,7 +1246,7 @@ def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
 <div class="steps">{steps}</div>
 {f'<h3>這個領域老師開授的課程</h3><div class="list">{course_rows}</div>' if course_rows else ''}
 {careers_html}{talks_html}
-<h3 id="{path['id']}-teachers">這條路上的老師（共 {len(teachers)} 位，依姓名排列）</h3>
+<h3 id="{path['id']}-teachers">這條路上的老師（共 {len(teachers)} 位，依職等排列）</h3>
 <div class="minis" data-sort-stroke>{tcards}</div>
 <p style="margin-top:16px"><a class="btn light" href="people.html?direction={esc(path['directions'][0])}">
 在老師頁篩選{esc(path['directions'][0])} →</a></p></section>""")
@@ -1738,9 +1758,8 @@ def as_list(v) -> list[str]:
 def faculty_detail_page(data: dict, base: str, f: dict) -> str:
     name = zh_name(f)
     dirs = directions_of(f)
-    related = sorted([x for x in data.get("faculty", [])
-                      if x is not f and set(directions_of(x)) & set(dirs)],
-                     key=zh_name)
+    related = rank_sorted([x for x in data.get("faculty", [])
+                           if x is not f and set(directions_of(x)) & set(dirs)])
     talks = [t for t in sorted_items(data, "talks") if name in (t.get("title") or "")][:5]
     facts = []
     for label, key in [("研究興趣", "interests"), ("教授課程", "courses_taught"),
