@@ -1,0 +1,44 @@
+{
+  "https://www.psy.ntu.edu.tw/index.php/homepage/news": "de5ad233a8efbfe321838327669f1b1780200917ad7369c30b62152579d102e3",
+  "https://www.psy.ntu.edu.tw/index.php/homepage/speech": "57ac3ddc9be3de3d4e25cbd331fb3d9916e5e208214c81c6e080fde7724cec9f",
+  "https://www.psy.ntu.edu.tw/index.php/homepage/awards": "e2fe39af89292cc90bccfe0689cfe3f9dd96fb52302d39ef0a01e3abe7c8fdc7",
+  "https://www.psy.ntu.edu.tw/index.php/members/faculty/fulltime-faculty": "65e3b9c1cd0a0daae26a4965112799623b24da27a17d98bcf1832953a8fa5e1d",
+  "https://www.psy.ntu.edu.tw/index.php/members/faculty/adjunct-faculty": "0ef4913216d404654b23583f8606b2756cbed3aae5ef91b2565dc47459d0c9e2",
+  "https://www.psy.ntu.edu.tw/index.php/members/faculty/emeritus-faculty": "5ec2d08ddfc744cbca3e5f1c214d63985405623b73622fd4f95373587ded0399",
+  "https://www.psy.ntu.edu.tw/index.php/psyresearch/researchfields": "26dc9710973bd3db8129605cdb7b0151886a9b914f7cae9348ad1cb7a3493978",
+  "https://www.psy.ntu.edu.tw/index.php/common-information/faq": "fe2d1052a93b37a8a3a171ce07986551d58b053cdaa465ef27053e0291fcd049",
+  "https://www.psy.ntu.edu.tw/index.php/members/faculty/joint-appointment-faculty": "777d4173cc5105a9f06bb409febbef1e5c3daac9747013cf6a977052509b3e0e",
+  "https://www.psy.ntu.edu.tw/index.php/members/faculty/non-tenure-track-teacher": "48892e08033c1826cf5720a2dd26212290d48ac5cc420ae12e0fbf4309ce874a",
+  "https://www.psy.ntu.edu.tw/index.php/members/faculty/visiting-scholar": "6b113cd79f56b36c1fa3ef6a0295b206c5ec654cb07ce55c961cce5fa109e435",
+  "https://www.psy.ntu.edu.tw/index.php/members/faculty/retired": "04548a1e6bc1576e42e124f83e25bdf1ab46b79cb61804e3f5f4f2f520ece75e",
+  "history_progress": {
+    "news": {
+      "next_start": 10,
+      "done": true,
+      "count": 7,
+      "earliest": null,
+      "latest": null
+    },
+    "talks": {
+      "next_start": 570,
+      "done": true,
+      "count": 562,
+      "earliest": "2013-10-09",
+      "latest": "2026-12-16"
+    },
+    "awards": {
+      "next_start": 70,
+      "done": true,
+      "count": 70,
+      "earliest": null,
+      "latest": null
+    },
+    "announcements": {
+      "next_start": 10,
+      "done": true,
+      "count": 3,
+      "earliest": "2014-11-27",
+      "latest": "2016-09-09"
+    }
+  }
+}

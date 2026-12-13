@@ -1,0 +1,6 @@
+# Cloudflare Pages deployment (not yet connected/deployed).
+# Deploy manually after connecting Cloudflare:
+#   npx wrangler pages deploy dist --project-name ntu-psych-atlas
+name = "ntu-psych-atlas"
+compatibility_date = "2026-12-13"
+pages_build_output_dir = "dist"

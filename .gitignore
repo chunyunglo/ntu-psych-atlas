@@ -1,0 +1,7 @@
+.cache/
+__pycache__/
+*.pyc
+dist/
+*.tmp
+.DS_Store
+dist.zip
