@@ -295,6 +295,8 @@ nav.main .navitem:last-child .drop,nav.main .navitem:nth-last-child(2) .drop{lef
 @media(max-width:640px){.figures{flex-wrap:wrap}.figures li{flex:1 1 50%;border-left:0;padding-left:0}.figures b{font-size:22px}}
 .tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin-top:22px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
+.board,.board>*{min-width:0}
+@media(max-width:640px){.tabs{flex-wrap:wrap;overflow-x:visible}.tabs button{padding:8px 10px 7px;font-size:15px}.tabs button:first-child{padding-left:10px}}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 14px 7px;font-size:16px;
 font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;color:var(--soft);cursor:pointer;white-space:nowrap}
 .tabs button:first-child{padding-left:0}
@@ -316,6 +318,13 @@ font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;color:var(--soft);
 .faq summary b,.faq summary{font-weight:500}
 .loadmore{text-align:center;margin:14px 0}
 @media(max-width:640px){footer li a,.langs a,.crumbs a,.subnav a{display:inline-block;padding:5px 0}.langs a{padding:5px 6px}}
+@media(max-width:1320px){.brand small{display:none}nav.main .navitem>a{padding:0 8px;font-size:15px}.searchbox input{width:140px}}
+/* longer Latin-script labels: put the main menu on its own row on desktop */
+@media(min-width:1101px){html:is([lang=en],[lang=vi],[lang=id]) .masthead-in{flex-wrap:wrap;height:auto;row-gap:0;padding-top:10px}
+ html:is([lang=en],[lang=vi],[lang=id]) .brand small{display:block}
+ html:is([lang=en],[lang=vi],[lang=id]) .searchbox{margin-left:auto}
+ html:is([lang=en],[lang=vi],[lang=id]) nav.main{order:3;flex-basis:100%;margin-left:-11px;height:46px;margin-top:8px}
+ html:is([lang=en],[lang=vi],[lang=id]) nav.main .navitem>a{padding:0 11px;font-size:15px}}
 @media print{.masthead,.topbar,footer,.comparebar,.toolbar{display:none}}
 """
 
@@ -944,7 +953,7 @@ def lang() -> str:
 
 def t(s: str) -> str:
     if lang() != "zh":
-        v = TR.get(lang(), {}).get(s)
+        v = TR.get(lang(), {}).get(s) or TR.get("en", {}).get(s)
         if v:
             return v
     return TR["zh"].get(s, s)
