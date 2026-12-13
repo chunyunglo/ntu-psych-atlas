@@ -611,5 +611,14 @@
  "心理學研究所": "Graduate Institute of Psychology",
  "最近開課：{sem}": "Last offered: {sem}",
  "課程大綱": "Syllabus",
- "近幾學期的課程查詢中找不到同名課程（可能未開課、改名或以英文課名開設）。": "No course with this title in recent semesters of NTU course search (it may not have been offered, been renamed, or be listed under an English title)."
+ "近幾學期的課程查詢中找不到同名課程（可能未開課、改名或以英文課名開設）。": "No course with this title in recent semesters of NTU course search (it may not have been offered, been renamed, or be listed under an English title).",
+ "{name}｜臺大心理系{title}・{fields}": "{name} | NTU Psychology {title} · {fields}",
+ "臺大心理學系{title}{name}，研究領域：{fields}。": "{name}, {title} at the NTU Department of Psychology. Research areas: {fields}.",
+ "臺大心理系{field}領域：教師、課程與出路": "{field} at NTU Psychology: faculty, courses and careers",
+ "臺大心理學系{field}領域的全部 {n} 位教師、從共同基礎到進階與專題的修課路線、本學期開課與畢業出路。": "All {n} faculty members in {field} at the NTU Department of Psychology, a course route from the shared foundation to advanced seminars, this semester's offerings, and career paths.",
+ "修課路線": "Course route",
+ "其他研究領域": "Other research areas",
+ "領域介紹：教師、課程與出路": "Field overview: faculty, courses and careers",
+ "依官網慣例排列（聘任類別、職等、姓名筆畫）；一位教師可能同時屬於多個領域。": "Listed in the official site's order; a faculty member may belong to more than one field.",
+ "心理學": "Psychology"
 }

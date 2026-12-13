@@ -426,6 +426,8 @@ footer .fine{border-top:1px solid rgba(255,255,255,.14);margin-top:26px;padding-
 .route li{position:relative;padding:0 0 14px 34px;opacity:0;transform:translateX(-8px);animation:stop .45s cubic-bezier(.2,.8,.2,1) forwards}
 .route li:before{content:"";position:absolute;left:2px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c)}
 .route li:last-child:before{background:var(--c)}
+.route.static li{opacity:1;transform:none;animation:none}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .route b{display:block;font-size:16px}.route span{color:var(--muted);font-size:14.5px}
 @keyframes stop{to{opacity:1;transform:none}}
 .route .rc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
@@ -1279,7 +1281,7 @@ def root(prefix: str) -> str:
 def L(path: str, prefix: str = "") -> str:
     """Link to a page: same-language copy when it exists, else the Chinese page."""
     bare = path.split("#")[0].split("?")[0]
-    if lang() == "zh" or bare in TRANSLATED or bare.startswith("faculty/") or bare == "":
+    if lang() == "zh" or bare in TRANSLATED or bare.startswith(("faculty/", "field/")) or bare == "":
         return prefix + path
     return root(prefix) + path
 
@@ -1387,7 +1389,7 @@ def page(base: str, slug: str, title: str, description: str, body: str,
     if jsonld:
         ld = ('<script type="application/ld+json">'
               + json.dumps(jsonld, ensure_ascii=False) + "</script>")
-    translated = slug in TRANSLATED or slug.startswith("faculty/")
+    translated = slug in TRANSLATED or slug.startswith(("faculty/", "field/"))
     langs = "".join(
         f'<a href="{r}{lang_url(c, slug if translated else "index.html")}" hreflang="{h}" '
         f'lang="{h}"{" class=on" if c == lang() else ""}>{esc(n)}</a>'
@@ -1652,7 +1654,7 @@ def explorer_html(data: dict, prefix: str = "") -> str:
         c = FIELD_COLORS[fd]
         btns.append(f'<button type="button" aria-pressed="false" data-field="{esc(fd)}" style="--c:{c}">'
                     f'<i></i>{esc(t(fd))}<em>{n}</em></button>')
-        descs[fd] = (f'{esc(t(FIELD_DESC[fd]))} <a href="{prefix}paths.html#{FIELD_PATH[fd]}">{t("此領域的修課建議")}</a>'
+        descs[fd] = (f'{esc(t(FIELD_DESC[fd]))} <a href="{prefix}field/{FIELD_PATH[fd]}.html">{t("領域介紹：教師、課程與出路")}</a>'
                      f'・<a href="{prefix}people.html?direction={esc(fd)}">{t("在師資頁篩選此領域")}</a>')
     tiles = "".join(
         f'<a class="tile" data-name="{esc(zh_name(f))}" data-rank="{rank_key(f)}" data-fields="{esc("|".join(directions_of(f)))}" '
@@ -2448,6 +2450,92 @@ def as_list(v) -> list[str]:
     return []
 
 
+def faculty_description(f: dict, dirs: list) -> str:
+    name = zh_name(f)
+    out = tf("臺大心理學系{title}{name}，研究領域：{fields}。", title=t(title_of(f)), name=name,
+             fields="、".join(t(d) for d in dirs) or t("心理學"))
+    if f.get("interests") and lang() == "zh":
+        out += "研究興趣：" + re.sub(r"\s+", " ", f["interests"])[:70] + "。"
+    courses = courses_of(f)[:4]
+    if courses and lang() == "zh":
+        out += "教授課程：" + "、".join(courses) + "。"
+    return out
+
+
+def person_ld(base: str, f: dict, dirs: list) -> dict:
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": zh_name(f),
+          "alternateName": (f.get("name") or "").split(" ", 2)[-1] if " " in (f.get("name") or "") else None,
+          "jobTitle": f.get("title") or title_of(f),
+          "worksFor": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系", "url": OFFICIAL_URL},
+          "knowsAbout": [d for d in dirs] + [x.strip() for x in re.split(r"[／/、,，;；]", f.get("interests") or "") if x.strip()][:8],
+          "image": f.get("photo_url"), "url": f"{base}/{pretty(lang_url(lang(), 'faculty/' + fac_slug(f) + '.html'))}",
+          "sameAs": [u for u in [f.get("source_url"), f.get("lab_url"), f.get("personal_url")] if u]}
+    return {k: v for k, v in ld.items() if v}
+
+
+def field_page(data: dict, base: str, fd: str) -> str:
+    """One landing page per research field: teachers, course route, this
+    semester's offerings, careers and related talks."""
+    pid = FIELD_PATH[fd]
+    pw = next((x for x in PATHWAYS if x["id"] == pid), {})
+    fac = rank_sorted([f for f in data.get("faculty", []) if fd in directions_of(f)])
+    dirs = {fd}
+    route = course_route(data, dirs, L("courses.html", "../"))
+    stage_names = [t("共同基礎（全系必修與方法課）"), t("領域核心課"), t("進階課程"), t("專題討論、實驗室與實習")]
+    stages = ""
+    for k, cs in enumerate(route):
+        if not cs:
+            continue
+        chips = "".join(
+            f'<a href="{esc(c.get("src") or c["u"])}"{" class=now" if c.get("now") else ""}>{esc(c["n"])}'
+            f'<small>{esc("、".join(c["by"]))}</small>{"<em>" + t("本學期開課") + "</em>" if c.get("now") else ""}</a>'
+            for c in cs)
+        stages += f'<li><b>{stage_names[k]}</b><div class="rc">{chips}</div></li>'
+    for a, b in (pw.get("steps", [])[1:] if pid == "clinical" else pw.get("steps", [])[-1:]):
+        stages += f'<li><b>{esc(t(a))}</b><span>{esc(t(b))}</span></li>'
+    stages += f'<li><b>{t("畢業出路")}</b><span>{esc(t(pw.get("careers", "")))}</span></li>'
+    names = {zh_name(f) for f in fac}
+    latest, idx = offerings_index(data)
+    offs = sorted({o["id"]: o for v in idx.values() for o in v
+                   if names & set(re.split(r"[、,，\s]+", o.get("teacher", "")))
+                   and not re.search(r"論文", o.get("title", ""))}.values(), key=lambda o: o.get("title", ""))
+    off_rows = "".join(
+        f'<div class="row"><div class="when">{esc(o.get("requirement"))}・{esc(o.get("credits"))} {t("學分")}</div><div>'
+        f'<h3 lang="zh-Hant"><a href="{esc(o.get("source_url"))}" rel="noopener">{esc(o["title"])}</a></h3>'
+        f'<p lang="zh-Hant">{esc(o.get("teacher"))}　{esc(o.get("time"))}　{esc(o.get("dept"))}</p></div></div>' for o in offs)
+    kws = pw.get("talk_keywords") or []
+    talks = [x for x in sorted_items(data, "talks")
+             if any(k in (x.get("title") or "") for k in kws) or any(n in (x.get("title") or "") for n in names)][:6]
+    title = tf("臺大心理系{field}領域：教師、課程與出路", field=t(fd))
+    lede = f'{esc(t(FIELD_DESC[fd]))} {esc(t(pw.get("who", "")))}'
+    others = "".join(f'<li><a href="{FIELD_PATH[x]}.html">{esc(t(x))}</a></li>' for x in FIELD_ORDER if x != fd)
+    body = pagehead(title, lede, [(tf("全部 {n} 位教師", n=len(fac)), "#teachers"), (t("修課路線"), "#route"),
+                                  (t("本學期開課"), "#offerings"), (t("畢業出路"), "#route")])
+    body += f"""<div class="wrap">
+{f'<p class="notice">{esc(t(pw["truth"]))}</p>' if pid == "clinical" and pw.get("truth") else ''}
+<section class="block" id="teachers"><h2>{tf("全部 {n} 位教師", n=len(fac))}</h2>
+<p class="sub">{t("依官網慣例排列（聘任類別、職等、姓名筆畫）；一位教師可能同時屬於多個領域。")}</p>
+<div class="minis">{"".join(mini_card(f, "../") for f in fac)}</div></section>
+<section class="block" id="route"><h2>{t("修課路線")}</h2>
+<p class="sub">{t("課程依官網教師資料、臺大課程查詢的開課資料與課名整理，每週更新；標示「本學期開課」的課可點進課程大綱。先修與必選修規定以臺大課程網為準。")}</p>
+<ol class="route static" style="--c:{FIELD_COLORS[fd]}">{stages}</ol></section>
+{f'<section class="block" id="offerings"><h2>{tf("本學期開課（{sem}）", sem=latest)}</h2><div class="list">{off_rows}</div></section>' if off_rows else ''}
+{f'<section class="block"><h2>{t("相關演講")}</h2><div class="list">' + "".join(item_row("talks", x, "../") for x in talks) + '</div></section>' if talks else ''}
+<section class="block"><h2>{t("其他研究領域")}</h2><ul class="linklist">{others}</ul></section></div>"""
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+          "url": f"{base}/{pretty(lang_url(lang(), 'field/' + pid + '.html'))}", "inLanguage": html_lang(),
+          "about": {"@type": "Thing", "name": fd},
+          "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"},
+          "mainEntity": {"@type": "ItemList", "numberOfItems": len(fac), "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "name": zh_name(f),
+               "url": f"{base}/{pretty(lang_url(lang(), 'faculty/' + fac_slug(f) + '.html'))}"}
+              for i, f in enumerate(fac)]}}
+    desc = tf("臺大心理學系{field}領域的全部 {n} 位教師、從共同基礎到進階與專題的修課路線、本學期開課與畢業出路。",
+              field=t(fd), n=len(fac))
+    return page(base, f"field/{pid}.html", title, desc, body, prefix="../", jsonld=ld,
+                crumbs=[(t("學術研究"), "research.html"), (t(fd), "")])
+
+
 def faculty_detail_page(data: dict, base: str, f: dict) -> str:
     name = zh_name(f)
     dirs = directions_of(f)
@@ -2508,7 +2596,7 @@ def faculty_detail_page(data: dict, base: str, f: dict) -> str:
 <div><h1 lang="zh-Hant">{esc(name)}</h1>
 <p class="meta-lg"><span lang="zh-Hant">{esc(f.get('name'))}</span><br>
 {esc(t(title_of(f)))}（{esc(t(ROLE_HEADINGS.get(role_of(f), role_of(f))))}）<br>
-{t("領域")}：{'、'.join(f'<a href="../people.html?direction={esc(d)}">{esc(t(d))}</a>' for d in dirs)}
+{t("領域")}：{'、'.join(f'<a href="../field/{FIELD_PATH[d]}.html">{esc(t(d))}</a>' for d in dirs if d in FIELD_PATH)}
 {('<br>' + t('研究領域') + '：<span lang="zh-Hant">' + esc(f['field']) + '</span>') if f.get('field') else ''}
 {('<br>' + t('辦公室') + '：' + esc(f['office'])) if f.get('office') else ''}</p>
 <p class="actions">{' '.join(links)} <button class="favbtn" type="button" data-fav="{esc(fac_slug(f))}">{t("加入比較")}</button></p>
@@ -2517,12 +2605,10 @@ def faculty_detail_page(data: dict, base: str, f: dict) -> str:
 <div class="facts">{''.join(facts)}</div>
 {rel_html}{related_html}{pn}</div>"""
     return page(base, f"faculty/{fac_slug(f)}.html",
-                tf("{name}：研究興趣、授課與實驗室", name=name),
-                tf("臺大心理學系{name}（{title}）的研究興趣、教授課程、學歷與代表著作。",
-                   name=name, title=t(title_of(f))), body, prefix="../",
-                jsonld={"@context": "https://schema.org", "@type": "Person",
-                        "name": name, "jobTitle": f.get("title") or "",
-                        "affiliation": "國立臺灣大學心理學系"},
+                tf("{name}｜臺大心理系{title}・{fields}", name=name, title=t(title_of(f)),
+                   fields="、".join(t(d) for d in dirs) or t("心理學")),
+                faculty_description(f, dirs), body, prefix="../",
+                jsonld=person_ld(base, f, dirs),
                 crumbs=[(t("師資"), "people.html"), (name, "")])
 
 
@@ -2756,6 +2842,8 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
         write(pre + "compare.html", compare_page(data, base))
         for f in data.get("faculty", []):
             write(pre + f"faculty/{fac_slug(f)}.html", faculty_detail_page(data, base, f))
+        for fd in FIELD_ORDER:
+            write(pre + f"field/{FIELD_PATH[fd]}.html", field_page(data, base, fd))
     _LANG[0] = "zh"
     # legacy aliases keep old links working
     write("faculty.html", people_page(data, base, "faculty.html"))
