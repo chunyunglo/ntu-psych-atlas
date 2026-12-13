@@ -6,14 +6,15 @@ name: crawl-build-deploy
 # 一個 GitHub token secret；Actions 一套就有 cron、Python 與資料變更的 git 歷史。
 #
 # 觸發方式：
-#   schedule  每日 22:17 UTC（台北 06:17）：消息／演講／榮譽＋歷史回溯一批＋詳細頁
+#   schedule  每日 22:17 UTC（台北 06:17）：消息／演講／榮譽＋臺大校務資訊（校園公佈欄、
+#             理學院、獎學金、臺大首頁活動、教務處）＋歷史回溯一批＋詳細頁
 #             每週一 22:23 UTC（台北週二 06:23）：師資、師資詳細頁、全欄目、欄目全文與子頁面、詳細頁、課程
 #   push      main 上的程式或介面改動（data/ 以外）：不爬取，只測試、建置、部署，
 #             讓介面改動不用等到隔天排程才上線
 #   workflow_dispatch  手動指定爬取群組與學期
 #
 # 學期設定：每週課程爬取讀 repo 變數 COURSE_SEMESTERS（Settings → Secrets and
-# variables → Actions → Variables），例如「114-2 115-1」。沒設就用下方預設值。
+# variables → Actions → Variables），例如「115-1 115-2」。沒設就用下方預設值。
 # 換學期只要改變數，不用改這個檔。
 on:
   schedule:
@@ -29,11 +30,11 @@ on:
       group:
         description: "Crawl group"
         type: choice
-        options: [daily, details, faculty, faculty-details, sections, section-pages, history, courses, all]
+        options: [daily, campus, details, faculty, faculty-details, sections, section-pages, history, courses, all]
         default: daily
       semesters:
-        description: "Semesters for courses, space-separated, e.g. 114-2 115-1"
-        default: "114-2 115-1"
+        description: "Semesters for courses, space-separated, e.g. 115-1 115-2"
+        default: "115-1 115-2"
 
 permissions:
   contents: write
@@ -50,7 +51,7 @@ jobs:
     env:
       # 放在 job 層級，step 的 if 才讀得到（step 自己的 env 在它的 if 裡不可靠）。
       HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
-      COURSE_SEMESTERS: ${{ vars.COURSE_SEMESTERS || '114-2 115-1' }}
+      COURSE_SEMESTERS: ${{ vars.COURSE_SEMESTERS || '115-1 115-2' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -73,6 +74,21 @@ jobs:
           python -m atlas.crawler daily
           python -m atlas.crawler history --batch-pages 10
           python -m atlas.crawler details
+
+      # 臺大校務來源抓不到時爬蟲保留上次成功的資料，這裡把失敗的來源列成警告。
+      - name: Report campus sources
+        if: steps.plan.outputs.plan == 'daily' || steps.plan.outputs.plan == 'manual'
+        run: |
+          python - <<'PY'
+          import json
+          src = json.load(open("data/atlas.json", encoding="utf-8")).get("campus", {}).get("sources", {})
+          for k, v in src.items():
+              n = len(v.get("items") or [])
+              if v.get("ok"):
+                  print(f"{k}: ok, {n} items")
+              else:
+                  print(f"::warning title=Campus source unavailable::{k} ({v.get('name')}): {v.get('error')}; kept {n} earlier items")
+          PY
 
       - name: Crawl (weekly faculty, sections, section pages, details)
         if: steps.plan.outputs.plan == 'weekly'

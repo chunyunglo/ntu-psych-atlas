@@ -49,7 +49,8 @@ python -m unittest discover -s tests -v
 python -m atlas.build --data data/sample.json --out dist
 
 # 爬官方公開來源（禮貌模式）
-python -m atlas.crawler daily                 # 消息/演講/榮譽
+python -m atlas.crawler daily                 # 消息/演講/榮譽＋臺大校務資訊
+python -m atlas.crawler campus                # 只抓臺大校務資訊（campus.html）
 python -m atlas.crawler faculty               # 師資/領域/FAQ
 python -m atlas.crawler section-pages         # 官網欄目全文/子頁面/行政人員表
 python -m atlas.crawler courses --semesters 114-2
@@ -58,6 +59,25 @@ python -m atlas.crawler all --semesters 114-2
 # 用爬到的資料建置
 python -m atlas.build --data data/atlas.json --out dist
 ```
+
+## 臺大校務資訊（`atlas/campus.py` → `campus.html`）
+
+目標是不用進系網或學校網頁也能拿到需要的資訊，所以每日排程也抓
+臺大層級的公開來源，整理成「臺大校務資訊」頁（截止日、可篩選的校園
+公告、獎學金表、入口連結、各來源更新狀態）。
+
+| 來源 | 抓法 | 備註 |
+|---|---|---|
+| 臺大校園公佈欄（學生／教職員／近期活動） | ann.cc.ntu.edu.tw RSS | |
+| 理學院公告、最新消息 | science.ntu.edu.tw WordPress REST API | |
+| 獎學金公告（學務處生輔組） | advisory.ntu.edu.tw 列表頁 1–3 頁 | |
+| 臺大首頁活動與截止日 | www.ntu.edu.tw 首頁連結 | |
+| 臺大焦點新聞 | www.ntu.edu.tw/spotlight | |
+| 教務處行事曆、最新消息 | www.aca.ntu.edu.tw | 開發環境連不到，需看 Actions 結果 |
+
+抓不到或不能抓的只放入口連結：課程網（robots.txt 禁止）、選課系統、
+myNTU（需登入）、輔系雙主修與學程、轉系、招生專區等教務處頁面。
+任一來源失敗時保留上次成功的資料，並在 Actions 摘要列出警告。
 
 ## 資料來源與非官方聲明
 
@@ -86,7 +106,7 @@ Cloudflare Workers Cron 觸發 `workflow_dispatch`，因為那樣要多維護一
 
 | 觸發 | 時間（台北） | 做什麼 |
 |---|---|---|
-| 每日排程 | 每天 06:17 | 最新消息、演講、榮譽；歷史回溯一批（每欄目 10 頁，增量續跑）；逐筆詳細頁 |
+| 每日排程 | 每天 06:17 | 最新消息、演講、榮譽；臺大校務資訊（見下節）；歷史回溯一批（每欄目 10 頁，增量續跑）；逐筆詳細頁 |
 | 每週排程 | 每週二 06:23 | 師資名單與詳細頁、全站欄目、欄目全文與子頁面（含行政人員表，`section-pages`）、詳細頁、課程 |
 | 推到 main | 推送當下 | 不爬取，只跑測試、建置與部署，讓介面改動立刻上線（只改 `data/` 或 `.md` 時不觸發） |
 | 手動 | 隨時 | Actions → crawl-build-deploy → Run workflow，選爬取群組與學期 |

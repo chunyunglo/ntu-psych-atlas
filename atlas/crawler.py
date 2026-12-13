@@ -6,7 +6,8 @@
 - Every record carries source_url + fetched_on (see parsers.py).
 
 Usage:
-    python -m atlas.crawler daily          # news / talks / awards
+    python -m atlas.crawler daily          # news / talks / awards + NTU campus sources
+    python -m atlas.crawler campus         # NTU campus sources only
     python -m atlas.crawler faculty        # faculty index + fields + FAQ
     python -m atlas.crawler courses --semesters 114-1 114-2
     python -m atlas.crawler details        # per-item detail + resources
@@ -24,7 +25,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import nol, parsers
+from . import campus, nol, parsers
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / ".cache"
@@ -694,7 +695,7 @@ def refetch_truncated(fetcher: PoliteFetcher, store: Store, today: str,
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("group", choices=["daily", "faculty", "faculty-details", "sections", "section-pages", "history", "courses", "details", "all"])
+    ap.add_argument("group", choices=["daily", "campus", "faculty", "faculty-details", "sections", "section-pages", "history", "courses", "details", "all"])
     ap.add_argument("--semesters", nargs="*", default=["114-2"])
     ap.add_argument("--delay", type=float, default=REQUEST_DELAY_SECONDS)
     ap.add_argument("--batch-pages", type=int, default=20,
@@ -718,6 +719,8 @@ def main() -> None:
     today = date.today().isoformat()
     if args.group in ("daily", "all"):
         crawl_daily(fetcher, store, today)
+    if args.group in ("campus", "daily", "all"):
+        campus.crawl_campus(fetcher, store, today)
     if args.group in ("faculty", "all"):
         crawl_faculty(fetcher, store, today)
     if args.group in ("faculty-details", "all"):
