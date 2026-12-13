@@ -1,5 +1,10 @@
 name: crawl-build-deploy
-# 台大心理地圖：定時爬取官方公開頁面 → 測試 → 建置 → 資料入庫 → 部署 Cloudflare Pages。
+# 台大心理地圖：定時爬取官方公開頁面 → 測試 → 試建置 → 資料入庫。
+#
+# 部署分工（2026-12-13 Yong 決定）：網站由 Cloudflare Pages 連 GitHub 自己建置。
+# 這個 workflow 不部署，只把新資料 commit 回 main；Cloudflare 看到 main 有新
+# commit 就會跑建置指令並上線。這裡的「試建置」只用來確認資料不會讓建置壞掉，
+# 建置壞掉就不 commit。
 #
 # 排程決定（2026-12-13）：直接用 GitHub Actions 跑 Python 爬蟲，不用
 # Cloudflare Workers Cron 觸發 workflow_dispatch。後者多一套系統，還要多維護
@@ -8,8 +13,8 @@ name: crawl-build-deploy
 # 觸發方式：
 #   schedule  每日 22:17 UTC（台北 06:17）：消息／演講／榮譽＋歷史回溯一批＋詳細頁
 #             每週一 22:23 UTC（台北週二 06:23）：師資、師資詳細頁、全欄目、欄目全文與子頁面、詳細頁、課程
-#   push      main 上的程式或介面改動（data/ 以外）：不爬取，只測試、建置、部署，
-#             讓介面改動不用等到隔天排程才上線
+#   push      main 上的程式或介面改動（data/ 以外）：不爬取，只跑測試與試建置，
+#             當作 CI 檢查（實際上線由 Cloudflare 處理）
 #   workflow_dispatch  手動指定爬取群組與學期
 #
 # 學期設定：每週課程爬取讀 repo 變數 COURSE_SEMESTERS（Settings → Secrets and
@@ -48,14 +53,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      # 放在 job 層級，step 的 if 才讀得到（step 自己的 env 在它的 if 裡不可靠）。
-      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
       COURSE_SEMESTERS: ${{ vars.COURSE_SEMESTERS || '114-2 115-1' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version-file: ".python-version"
 
       - name: Decide plan
         id: plan
@@ -108,7 +111,7 @@ jobs:
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
 
-      - name: Build static site
+      - name: Test build (not deployed; Cloudflare builds on its own)
         run: python -m atlas.build --data data/atlas.json --out dist
 
       # 資料有變才 commit。push 失敗（例如期間有人推了新 commit）就 rebase 後重試，
@@ -140,17 +143,3 @@ jobs:
           done
           echo "::error::push failed after 3 attempts"
           exit 1
-
-      # 只有兩個 secrets 都設了才部署；沒設時乾淨跳過，workflow 不失敗。
-      - name: Deploy to Cloudflare Pages
-        if: env.HAS_CF == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name ntu-psych-atlas --branch main
-
-      - name: Note skipped deploy
-        if: env.HAS_CF != 'true'
-        run: |
-          echo "::warning title=Deploy skipped::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 沒有設定，已完成爬取與建置但沒有部署。"
