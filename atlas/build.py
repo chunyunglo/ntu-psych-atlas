@@ -441,6 +441,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.14);margin-top:26px;padding-
 .career-faces small{color:var(--soft);font-weight:400}
 .career-out .more{margin:18px 0 0;font-weight:700}
 .bycourse{margin-top:20px;border-top:1px solid var(--line);padding-top:12px}.bycourse summary{cursor:pointer;font-weight:700;color:var(--crimson);font-size:15px}.bycourse[open] summary{margin-bottom:10px}
+.row .offered{font-size:14px;color:var(--muted);margin:4px 0 0}.row .offered.none{color:var(--soft);font-size:13px}
 .career-out .cnote{font-size:13.5px;color:var(--soft);margin:-4px 0 10px}
 .career-courses{margin:0;display:grid;grid-template-columns:5.5em 1fr;border-top:1px solid var(--line)}
 .career-courses dt,.career-courses dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -1032,6 +1033,18 @@ def offerings_index(data: dict) -> tuple[str, dict]:
     return latest, idx
 
 
+def latest_offering(data: dict) -> dict:
+    """{course key: most recent offering in any crawled semester}."""
+    out: dict[str, dict] = {}
+    for o in data.get("course_offerings", []):
+        if not o.get("title"):
+            continue
+        k = course_key(o["title"])
+        if k not in out or o.get("semester", "") > out[k].get("semester", ""):
+            out[k] = o
+    return out
+
+
 def course_route(data: dict, dirs: set, cl: str) -> list[dict]:
     """Course stages for one field, built from teachers' official course lists
     plus this semester's offerings taught by the field's teachers."""
@@ -1056,8 +1069,11 @@ def course_route(data: dict, dirs: set, cl: str) -> list[dict]:
         if not any(course_key(c) == key for x in stages for c in x):
             stages[st][key] = {"n": key, "u": f"{cl}?q={quote(key)}",
                                "by": sorted(teachers & field_names)}
+    anysem = latest_offering(data)
     for x in stages:
         for c, e in x.items():
+            if course_key(c) in anysem:
+                e["src"] = anysem[course_key(c)].get("source_url", "")
             offs = idx.get(course_key(c))
             if offs:
                 o = offs[0]
@@ -1081,10 +1097,12 @@ def course_catalog(data: dict) -> list[dict]:
                 entry["teachers"].append(f)
             entry["directions"].update(directions_of(f))
     verified = {c.get("title"): c for c in data.get("courses", [])}
+    anysem = latest_offering(data)
     out = []
     for title, e in by_title.items():
         e["directions"] = sorted(e["directions"])
         e["verified"] = verified.get(title)
+        e["offering"] = anysem.get(course_key(title))
         out.append(e)
     return sorted(out, key=lambda e: e["title"])
 
@@ -1953,12 +1971,22 @@ def course_row(e: dict, prefix: str = "") -> str:
     if v:
         extra = (f'<p lang="zh-Hant">{esc(v.get("overview_excerpt"))}（{esc(v.get("requirement"))}・'
                  f'{esc(v.get("credits"))} 學分・{esc(v.get("semester"))}）</p>')
+    o = e.get("offering")
+    if o:
+        title = f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(e["title"])}</a>'
+        off_line = (f'<p class="offered">{tf("最近開課：{sem}", sem=o.get("semester", ""))}　'
+                    f'<span lang="zh-Hant">{esc(o.get("teacher"))}　{esc(o.get("time"))}　'
+                    f'{esc(o.get("requirement"))} {esc(o.get("credits"))} {t("學分")}</span>　'
+                    f'<a href="{esc(o.get("source_url"))}" rel="noopener">{t("課程大綱")}</a></p>')
+    else:
+        title = esc(e["title"])
+        off_line = f'<p class="offered none">{t("近幾學期的課程查詢中找不到同名課程（可能未開課、改名或以英文課名開設）。")}</p>'
     search = " ".join([e["title"], " ".join(zh_name(f) for f in e["teachers"]),
                        " ".join(e["directions"]), " ".join(t(d) for d in e["directions"])])
     return (f'<div class="row" data-search="{esc(search)}" '
             f'data-direction="{esc("|".join(e["directions"]))}">'
             f'<div class="when">{esc("、".join(t(d) for d in e["directions"][:2]))}</div><div>'
-            f'<h3 lang="zh-Hant">{esc(e["title"])}</h3><p>{t("授課教師")}：{teachers}</p>{extra}</div></div>')
+            f'<h3 lang="zh-Hant">{title}</h3><p>{t("授課教師")}：{teachers}</p>{extra}{off_line}</div></div>')
 
 
 NOL_DEPT = ("https://nol.ntu.edu.tw/nol/coursesearch/search_for_02_dpt.php?alltime=yes&allproced=yes&cstype=1"

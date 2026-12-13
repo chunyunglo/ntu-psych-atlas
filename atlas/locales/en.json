@@ -608,5 +608,8 @@
  "開課單位": "Offered by",
  "在臺大課程查詢看完整清單：": "Full lists in NTU course search:",
  "心理學系": "Department of Psychology",
- "心理學研究所": "Graduate Institute of Psychology"
+ "心理學研究所": "Graduate Institute of Psychology",
+ "最近開課：{sem}": "Last offered: {sem}",
+ "課程大綱": "Syllabus",
+ "近幾學期的課程查詢中找不到同名課程（可能未開課、改名或以英文課名開設）。": "No course with this title in recent semesters of NTU course search (it may not have been offered, been renamed, or be listed under an English title)."
 }
