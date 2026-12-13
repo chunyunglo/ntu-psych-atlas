@@ -595,10 +595,100 @@ def crawl_resources(fetcher: PoliteFetcher, store: Store, today: str,
     return resources
 
 
+# Sections whose subpages are already crawled as resources, or that are
+# site chrome rather than content.
+SECTION_PAGE_SKIP = {"網站地圖", "隱私權規範"} | set(RESOURCE_SECTIONS)
+SECTION_LIST_MAX_PAGES = 15
+
+
+def crawl_section_pages(fetcher: PoliteFetcher, store: Store, today: str,
+                        force: bool = False, use_cache: bool = False) -> None:
+    """Full text of every official section + every same-section subpage.
+
+    Goal: the site carries all public official content, so a reader never
+    needs the official site. Sections keep their full cleaned text in
+    ``full_lines``; each subpage becomes a ``section_pages`` record with its
+    own detail page. The staff table is parsed into ``staff``.
+    """
+    existing = {r["source_url"]: r for r in store.data.get("section_pages", [])}
+    sections = {s["title"]: s for s in store.data.get("sections", [])}
+    pages, seen = [], set()
+    for group, items in SECTION_SOURCES.items():
+        for title, path in items:
+            url = OFFICIAL + path
+            html = fetcher.fetch(url, use_cache=use_cache)
+            if not html:
+                print(f"section page failed {title}")
+                continue
+            sec = sections.get(title)
+            if sec is not None:
+                sec["full_lines"] = parsers.full_page_lines(html, title)
+                sec["tables"] = parsers.parse_tables(html)
+            if title == "行政人員":
+                store.data["staff"] = parsers.parse_staff(html, url, today)
+                print(f"staff: {len(store.data['staff'])}")
+            if title in SECTION_PAGE_SKIP:
+                continue
+            links = parsers.parse_subpage_links(html, url, path)
+            start = 10
+            while start < 10 * SECTION_LIST_MAX_PAGES and \
+                    f"start={start}" in html:
+                more = fetcher.fetch(f"{url}?start={start}", use_cache=use_cache)
+                if not more:
+                    break
+                links += parsers.parse_subpage_links(more, url, path)
+                html = more
+                start += 10
+            for link in links:
+                if link["url"] in seen:
+                    continue
+                seen.add(link["url"])
+                old = existing.get(link["url"])
+                if old and old.get("detail_status") == "ok" and not force:
+                    pages.append({**old, "section": title, "group": group})
+                    continue
+                page = fetcher.fetch(link["url"], use_cache=use_cache)
+                if not page:
+                    continue
+                detail = parsers.parse_item_detail(page, link["url"], today)
+                pages.append({
+                    "id": parsers.record_id(link["url"], link["text"]),
+                    "section": title, "group": group, "title": link["text"],
+                    "date": link.get("date"),
+                    "body_lines": detail["body_lines"],
+                    "links": detail["links"], "downloads": detail["downloads"],
+                    "tables": parsers.parse_tables(page),
+                    "source_url": link["url"], "fetched_on": today,
+                    "detail_status": "ok",
+                })
+            print(f"section {title}: {sum(p['section'] == title for p in pages)} subpages")
+    store.data["section_pages"] = pages
+    store.data.setdefault("meta", {})["section_pages"] = {
+        "fetched_on": today, "count": len(pages)}
+
+
+def refetch_truncated(fetcher: PoliteFetcher, store: Store, today: str,
+                      old_cap: int = 3800) -> int:
+    """Re-parse item details that hit the former excerpt cap."""
+    n = 0
+    for category in DETAIL_CATEGORIES:
+        for record in store.data.get(category, []):
+            d = record.get("detail") or {}
+            lines = d.get("body_lines") or []
+            if sum(map(len, lines)) < old_cap and len(lines) < 60:
+                continue
+            html = fetcher.fetch(record["source_url"], use_cache=True)
+            if html:
+                record["detail"] = parsers.parse_item_detail(
+                    html, record["source_url"], today)
+                n += 1
+    print(f"refetched {n} long details")
+    return n
+
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("group", choices=["daily", "faculty", "faculty-details", "sections", "history", "courses", "details", "all"])
+    ap.add_argument("group", choices=["daily", "faculty", "faculty-details", "sections", "section-pages", "history", "courses", "details", "all"])
     ap.add_argument("--semesters", nargs="*", default=["114-2"])
     ap.add_argument("--delay", type=float, default=REQUEST_DELAY_SECONDS)
     ap.add_argument("--batch-pages", type=int, default=20,
@@ -639,6 +729,9 @@ def main() -> None:
                             save_every=args.save_every)
         print(f"saved {DATA_FILE}")
         return
+    if args.group in ("section-pages", "all"):
+        crawl_section_pages(fetcher, store, today, force=args.force,
+                            use_cache=args.use_cache)
     if args.group == "history":
         crawl_history(fetcher, store, today, batch_pages=args.batch_pages)
     if args.group in ("courses", "all"):

@@ -10,7 +10,7 @@ import hashlib
 import re
 from datetime import date
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 DATE_RE = re.compile(r"(\d{4})[/.-](\d{1,2})[/.-](\d{1,2})")
 ROC_DATE_RE = re.compile(r"(1\d{2})\.(\d{1,2})\.(\d{1,2})")
@@ -568,9 +568,9 @@ _BREADCRUMB_RE = re.compile(
     r"相關連結|系所活動|系友資訊|最新消息|演講訊息|系辦公告|榮譽榜)\b")
 _EMAIL_JUNK = "Email住址會使用灌水程式保護機制。你需要啟動Javascript才能觀看它"
 
-DETAIL_MAX_LINES = 60
-DETAIL_MAX_LINE_CHARS = 500
-DETAIL_MAX_TOTAL_CHARS = 4000
+DETAIL_MAX_LINES = 200
+DETAIL_MAX_LINE_CHARS = 1200
+DETAIL_MAX_TOTAL_CHARS = 20000
 DETAIL_MAX_LINKS = 30
 DETAIL_MAX_DOWNLOADS = 60
 
@@ -817,3 +817,88 @@ def parse_item_detail(html_text: str, url: str, today: str) -> dict:
         "detail_fetched_on": today,
         "detail_status": "ok",
     }
+
+
+_ROW_RE = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S | re.I)
+_CELL_RE = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.S | re.I)
+
+
+def parse_tables(html_text: str) -> list[list[list[str]]]:
+    """Every content table on an official page -> rows of clean cell text."""
+    region = _item_region(html_text or "", "item-page",
+                          ("ja-navhelper", "ja-footer")) or \
+        _item_region(html_text or "", "itemFullText",
+                     ("itemLinks", "itemBackToTop", "ja-navhelper"))
+    tables = []
+    for tbl in re.findall(r"<table\b.*?</table>", region, re.S | re.I):
+        rows = []
+        for row in _ROW_RE.findall(tbl):
+            cells = [_clean(_html.unescape(re.sub(r"<[^>]+>", " ", c)).replace("\xa0", " "))
+                     for c in _CELL_RE.findall(row)]
+            if any(cells):
+                rows.append(cells)
+        if rows:
+            tables.append(rows)
+    return tables
+
+
+def parse_staff(html_text: str, url: str, fetched_on: str) -> list[dict]:
+    """Official staff table (姓名／業務／辦公室／電話) -> records."""
+    out = []
+    for rows in parse_tables(html_text):
+        header = rows[0]
+        if "姓名" not in header:
+            continue
+        idx = {h: i for i, h in enumerate(header)}
+        for cells in rows[1:]:
+            get = lambda k: cells[idx[k]] if k in idx and idx[k] < len(cells) else ""
+            if not any(cells):
+                continue
+            out.append({"name": get("姓名"), "duty": get("業務"),
+                        "office": get("辦公室"), "phone": get("電話"),
+                        "source_url": url, "fetched_on": fetched_on})
+    return out
+
+
+def full_page_lines(html_text: str, title: str = "") -> list[str]:
+    """All clean content lines of a section page (no excerpt cap)."""
+    lines, _ = _detail_body_lines(html_text, title)
+    if lines:
+        return lines
+    out = []
+    for line in _content_lines(html_text):
+        if _is_boilerplate_line(line, title) or line in out:
+            continue
+        out.append(line)
+    return out
+
+
+_K2_ITEM_RE = re.compile(
+    r'class="catItemDateCreated">\s*([^<]*?)\s*</span>.*?'
+    r'class="catItemTitle">\s*<a href="([^"]+)">\s*(.*?)\s*</a>', re.S)
+
+
+def parse_subpage_links(html_text: str, url: str, section_path: str) -> list[dict]:
+    """Same-section subpage links (K2 listing items or in-body links)."""
+    out, seen = [], set()
+    for date_text, href, text in _K2_ITEM_RE.findall(html_text or ""):
+        full = urljoin(url, _html.unescape(href))
+        if full not in seen:
+            seen.add(full)
+            out.append({"url": full, "text": _clean(re.sub(r"<[^>]+>", " ", _html.unescape(text))),
+                        "date": _parse_date(date_text)})
+    for href, text in _ANCHOR_RE.findall(html_text or ""):
+        full = urljoin(url, _html.unescape(href))
+        path = urlparse(full).path.rstrip("/")
+        if "psy.ntu.edu.tw" not in urlparse(full).netloc:
+            continue
+        if not path.startswith(section_path.rstrip("/") + "/") or path in NAV_PATHS:
+            continue
+        if "start=" in full or "#" in full or full in seen:
+            continue
+        label = _clean(re.sub(r"<[^>]+>", " ", _html.unescape(text)))
+        if not label or label in ("TOP",) or len(label) < 2:
+            continue
+        seen.add(full)
+        out.append({"url": full, "text": label, "date": None})
+    return out

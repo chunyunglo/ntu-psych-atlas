@@ -91,8 +91,7 @@ class BuildTests(unittest.TestCase):
             for name in ["徐永豐", "陳品豪", "黃從仁", "葉素玲", "林耀盛"]:
                 self.assertIn(name, faculty)
             courses = (Path(tmp) / "courses.html").read_text(encoding="utf-8")
-            self.assertIn("心理與神經資訊學", courses)
-            self.assertIn("data-semester", courses)
+            self.assertIn("全部課程", courses)
             sitemap = (Path(tmp) / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("faculty.html", sitemap)
 
@@ -200,3 +199,56 @@ class ItemDetailParserTests(unittest.TestCase):
         audience, basis = infer_audience("書卷獎")
         self.assertEqual(audience, "全體")
         self.assertIn("預設全體", basis)
+
+
+class FairnessAndCompletenessTests(unittest.TestCase):
+    STAFF = """<div class="item-page"><table><tr><td>姓名</td><td>業務</td>
+    <td>辦公室</td><td>電話</td></tr><tr><td>王小明</td><td>教務、課務</td>
+    <td>N109</td><td>02-33663119</td></tr></table></div><div id="ja-navhelper"></div>"""
+
+    def test_staff_table_keeps_names(self):
+        staff = parsers.parse_staff(self.STAFF, "https://x/staff", "2026-12-14")
+        self.assertEqual(staff[0]["name"], "王小明")
+        self.assertEqual(staff[0]["duty"], "教務、課務")
+        self.assertEqual(staff[0]["phone"], "02-33663119")
+
+    def test_subpage_links_same_section_only(self):
+        html = ('<span class="catItemDateCreated"> 02/01/2021 </span>'
+                '<h3 class="catItemTitle"><a href="/index.php/activity/sunnycamps/1-a">營隊一</a></h3>'
+                '<a href="/index.php/activity/sport-team/2-b">別的欄目</a>'
+                '<a href="/index.php/activity/sunnycamps/3-c">營隊三</a>')
+        links = parsers.parse_subpage_links(
+            html, "https://www.psy.ntu.edu.tw/index.php/activity/sunnycamps",
+            "/index.php/activity/sunnycamps")
+        self.assertEqual([l["text"] for l in links], ["營隊一", "營隊三"])
+        self.assertEqual(links[0]["date"], "2021-02-01")
+
+    def test_spotlight_rotation_is_equal_exposure(self):
+        import re
+        from datetime import date, timedelta
+        faculty = [{"name": f"老師{i:02d}", "slug": f"t{i}"} for i in range(10)]
+        data = {"faculty": faculty}
+        seen = {}
+        start = date(2026, 1, 1)
+        k, n = 4, len(faculty)
+        cycle = -(-n // k)
+        for d in range(cycle * 6):
+            html = builder.spotlight_html(data, (start + timedelta(days=d)).isoformat(), k)
+            initial = html.split('id="spotlight"')[1].split("<script")[0]
+            for slug in re.findall(r'faculty/(t\d+)\.html', initial):
+                seen[slug] = seen.get(slug, 0) + 1
+        self.assertEqual(len(seen), n)
+        self.assertLessEqual(max(seen.values()) - min(seen.values()), 6)
+
+    def test_pathway_lists_every_teacher_in_field(self):
+        faculty = [{"name": f"老師{i}", "slug": f"t{i}", "direction": "臨床"}
+                   for i in range(11)]
+        path = next(p for p in builder.PATHWAYS if p["id"] == "clinical")
+        self.assertEqual(len(builder.pathway_teachers({"faculty": faculty}, path)), 11)
+
+    def test_no_single_teacher_named_in_curated_copy(self):
+        import json as _json
+        text = _json.dumps([builder.PATHWAYS, builder.FINDER], ensure_ascii=False)
+        data = _json.loads((ROOT / "data" / "atlas.json").read_text(encoding="utf-8"))
+        for f in data["faculty"]:
+            self.assertNotIn(builder.zh_name(f), text)
