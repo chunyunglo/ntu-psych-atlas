@@ -1942,7 +1942,9 @@ def research_page(data: dict, base: str) -> str:  # noqa: C901
         (t("儀器設備"), "#equipment"), (t("研究中心與相關連結"), "#centers")])
     body += f"""<div class="wrap">
 <section class="block" id="fields"><h2>{t("研究領域")}</h2>
-<p class="sub">{t("本系研究與教學涵蓋七個次領域（官方網站「研究領域」）：")}</p>
+<p class="sub">{t("每個領域都有一頁介紹，整理該領域全部教師、修課路線、本學期開課與畢業出路：")}</p>
+<ul class="extlinks">{"".join(f'<li><a href="{L("field/" + FIELD_PATH[d] + ".html")}">{esc(t(d))}</a><small>{tf("{n} 位教師", n=sum(1 for f in fac if d in directions_of(f)))}・{esc(t(FIELD_DESC[d]))}</small></li>' for d in FIELD_ORDER)}</ul>
+<p class="sub" style="margin-top:32px">{t("本系研究與教學涵蓋七個次領域（官方網站「研究領域」）：")}</p>
 <div class="tablewrap"><table class="data">{frows}</table></div>{src_line(fields[0]) if fields else ''}</section>
 <section class="block" id="by-field"><h2>{t("依領域瀏覽教師")}</h2>
 <p class="sub">{t("另加上跨領域的「計算與資訊」。教師可能同時屬於多個領域。")}</p>{field_index_html(data, "", "rfields")}</section>
@@ -2036,6 +2038,7 @@ def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
         sections.append(f"""<details class="pathway" id="{path['id']}"><summary><b>{esc(t(path['name']))}</b>
 <span>{esc(t(path['who']))}</span><em>{tf("{n} 位教師", n=len(teachers))}</em></summary><div class="inner">
 <p class="notice">{esc(t(path['truth']))}</p>
+<p><a href="{L('field/' + path['id'] + '.html')}">{t("領域介紹：教師、課程與出路")}</a></p>
 <h3>{t("建議修課順序")}</h3><ol class="steps">{steps}</ol>
 <h3>{t("畢業出路與進修方向")}</h3><p>{esc(t(path.get("careers", "")))}</p>
 {f'<h3>{t("此領域教師開授的課程")}</h3><div class="list">{course_rows}</div>' if course_rows else ''}
