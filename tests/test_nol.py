@@ -12,7 +12,7 @@ class NolTest(unittest.TestCase):
     def test_parse_by_header_names(self):
         recs, diag = nol.parse_offerings(nol.decode(PAGE.encode("big5")),
                                          nol.NOL_BASE + "x", "115-1", "2070", "2026-12-14")
-        self.assertEqual(diag, "header ok, 1 courses")
+        self.assertTrue(diag.startswith("header ok, 1 courses"))
         self.assertEqual(recs[0]["title"], "普通心理學上")
         self.assertEqual(recs[0]["teacher"], "周泰立")
         self.assertTrue(recs[0]["source_url"].endswith("print_table.php?x=1"))

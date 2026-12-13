@@ -77,7 +77,9 @@ def parse_offerings(page: str, url: str, semester: str, dept: str, today: str) -
             "fetched_on": today,
         }
         out.append(rec)
-    return out, f"header ok, {len(out)} courses"
+    sample = next((r for r in rows[head_i + 1:] if len(r) >= len(cols)), [])
+    return out, (f"header ok, {len(out)} courses; header={[text(c) for c in rows[head_i]]}; "
+                 f"first={[text(c)[:20] for c in sample]}")
 
 
 def crawl_offerings(fetcher, store, today: str, semesters: list[str]) -> list[str]:
