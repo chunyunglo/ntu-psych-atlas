@@ -51,6 +51,7 @@ python -m atlas.build --data data/sample.json --out dist
 # 爬官方公開來源（禮貌模式）
 python -m atlas.crawler daily                 # 消息/演講/榮譽
 python -m atlas.crawler faculty               # 師資/領域/FAQ
+python -m atlas.crawler section-pages         # 官網欄目全文/子頁面/行政人員表
 python -m atlas.crawler courses --semesters 114-2
 python -m atlas.crawler all --semesters 114-2
 
@@ -86,7 +87,7 @@ Cloudflare Workers Cron 觸發 `workflow_dispatch`，因為那樣要多維護一
 | 觸發 | 時間（台北） | 做什麼 |
 |---|---|---|
 | 每日排程 | 每天 06:17 | 最新消息、演講、榮譽；歷史回溯一批（每欄目 10 頁，增量續跑）；逐筆詳細頁 |
-| 每週排程 | 每週二 06:23 | 師資名單與詳細頁、全站欄目、詳細頁、課程 |
+| 每週排程 | 每週二 06:23 | 師資名單與詳細頁、全站欄目、欄目全文與子頁面（含行政人員表，`section-pages`）、詳細頁、課程 |
 | 推到 main | 推送當下 | 不爬取，只跑測試、建置與部署，讓介面改動立刻上線（只改 `data/` 或 `.md` 時不觸發） |
 | 手動 | 隨時 | Actions → crawl-build-deploy → Run workflow，選爬取群組與學期 |
 

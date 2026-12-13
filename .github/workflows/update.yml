@@ -7,7 +7,7 @@ name: crawl-build-deploy
 #
 # 觸發方式：
 #   schedule  每日 22:17 UTC（台北 06:17）：消息／演講／榮譽＋歷史回溯一批＋詳細頁
-#             每週一 22:23 UTC（台北週二 06:23）：師資、師資詳細頁、全欄目、詳細頁、課程
+#             每週一 22:23 UTC（台北週二 06:23）：師資、師資詳細頁、全欄目、欄目全文與子頁面、詳細頁、課程
 #   push      main 上的程式或介面改動（data/ 以外）：不爬取，只測試、建置、部署，
 #             讓介面改動不用等到隔天排程才上線
 #   workflow_dispatch  手動指定爬取群組與學期
@@ -29,7 +29,7 @@ on:
       group:
         description: "Crawl group"
         type: choice
-        options: [daily, details, faculty, faculty-details, sections, history, courses, all]
+        options: [daily, details, faculty, faculty-details, sections, section-pages, history, courses, all]
         default: daily
       semesters:
         description: "Semesters for courses, space-separated, e.g. 114-2 115-1"
@@ -74,12 +74,14 @@ jobs:
           python -m atlas.crawler history --batch-pages 10
           python -m atlas.crawler details
 
-      - name: Crawl (weekly faculty, sections, details)
+      - name: Crawl (weekly faculty, sections, section pages, details)
         if: steps.plan.outputs.plan == 'weekly'
         run: |
           python -m atlas.crawler faculty
           python -m atlas.crawler faculty-details
           python -m atlas.crawler sections
+          # 官網各欄目全文、子頁面與行政人員表
+          python -m atlas.crawler section-pages
           python -m atlas.crawler details
 
       # 課程網列表是 JS 載入，抓不到時爬蟲會印說明並跳過（不會報錯）。
