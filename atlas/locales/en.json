@@ -4,7 +4,7 @@
  "CAMPUS_LEDE": "University-level information relevant to psychology students and staff: the academic calendar, Office of Academic Affairs notices, College of Science news, scholarships, minors, double majors and programmes, and admissions. Updated automatically every day; every item links to its original source.",
  "CAREERS_NOTE": "According to the official Q&A, more than half of the department's undergraduates go on to graduate study; others work in many fields that draw on psychology. Common further-study and career directions by field are listed below.",
  "CORRECT_NOTE": "Every record cites its official source and retrieval date; where this site differs from the official website, the official website prevails. To report an error or request removal, open an issue on the GitHub project (chunyunglo/ntu-psych-atlas) with the page address and the correct information.",
- "COURSES_NOTE": "Compiled from the \"courses taught\" field on each faculty member's official page; search by course, teacher or field. For each semester's schedule and rooms, use the NTU course website (its robots.txt disallows crawling, which this site respects).",
+ "COURSES_NOTE": "Compiled from the “courses taught” field on each faculty member's official page; search by course, teacher or field. See “This semester” below for what is actually offered.",
  "HERO_LEDE": "Faculty, research fields, courses, talks, forms and department notices of NTU Psychology, together with NTU's academic calendar and study regulations, gathered in one place so you no longer need to page through the official sites.",
  "HOME_INTRO": "The Department of Psychology at National Taiwan University was founded in 1949 as part of the College of Science, added a master's programme in 1961 and a doctoral programme in 1971, and is the first psychology department in Taiwan. Research and teaching cover cognition and perception, biological, developmental, personality and social, quantitative, industrial-organisational and clinical psychology.",
  "HOME_SITE": "This site organises the department's public information along the official website's categories and adds filtering, search and cross-links. Every record cites its official source and the date it was retrieved.",
@@ -598,5 +598,15 @@
  "專題討論、獨立研究與實習，也是進入實驗室的入口。": "Seminars, independent study and practicum, which are also the way into a lab.",
  "課程依官網教師資料與課名整理；開課學期、先修與必選修規定以臺大課程網為準。": "Courses are arranged from the official faculty profiles and course titles. Check the NTU course website for semesters, prerequisites and requirements.",
  "本學期開課": "This semester",
- "課程依官網教師資料、臺大課程查詢的開課資料與課名整理，每週更新；標示「本學期開課」的課可點進課程大綱。先修與必選修規定以臺大課程網為準。": "Courses are arranged from the official faculty profiles, NTU course-search offerings and course titles, updated weekly. Courses marked “This semester” link to their syllabus. Check the NTU course website for prerequisites and requirements."
+ "課程依官網教師資料、臺大課程查詢的開課資料與課名整理，每週更新；標示「本學期開課」的課可點進課程大綱。先修與必選修規定以臺大課程網為準。": "Courses are arranged from the official faculty profiles, NTU course-search offerings and course titles, updated weekly. Courses marked “This semester” link to their syllabus. Check the NTU course website for prerequisites and requirements.",
+ "OFFERINGS_NOTE": "Courses offered this semester by the Department and Graduate Institute of Psychology, updated weekly from NTU course search. Select a course for its syllabus. Enrolment rules and quotas follow the NTU course website.",
+ "本學期開課（{sem}）": "Offered this semester ({sem})",
+ "課程名稱": "Course",
+ "時間教室": "Time and room",
+ "學分": "Credits",
+ "必／選修": "Required or elective",
+ "開課單位": "Offered by",
+ "在臺大課程查詢看完整清單：": "Full lists in NTU course search:",
+ "心理學系": "Department of Psychology",
+ "心理學研究所": "Graduate Institute of Psychology"
 }

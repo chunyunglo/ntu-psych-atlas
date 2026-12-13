@@ -1961,6 +1961,31 @@ def course_row(e: dict, prefix: str = "") -> str:
             f'<h3 lang="zh-Hant">{esc(e["title"])}</h3><p>{t("授課教師")}：{teachers}</p>{extra}</div></div>')
 
 
+NOL_DEPT = ("https://nol.ntu.edu.tw/nol/coursesearch/search_for_02_dpt.php?alltime=yes&allproced=yes&cstype=1"
+            "&dpt_sel=7000&dptname={d}&current_sem={s}&yearcode=0&selcode=-1&page_cnt=500")
+
+
+def offerings_html(data: dict) -> str:
+    """This semester's offerings (department and graduate institute) from NTU course search."""
+    latest, _ = offerings_index(data)
+    if not latest:
+        return ""
+    offs = [o for o in data.get("course_offerings", []) if o.get("semester") == latest
+            and not re.search(r"論文", o.get("title", ""))]
+    offs.sort(key=lambda o: (o.get("dept", ""), o.get("code", "")))
+    rows = "".join(
+        f'<div class="row"><div class="when">{esc(o.get("requirement"))}・{esc(o.get("credits"))} {t("學分")}</div><div>'
+        f'<h3 lang="zh-Hant"><a href="{esc(o.get("source_url"))}" rel="noopener">{esc(o["title"])}</a></h3>'
+        f'<p lang="zh-Hant">{esc(o.get("teacher"))}　{esc(o.get("time"))}　{esc(o.get("dept"))}</p></div></div>'
+        for o in offs)
+    links = "".join(f'<li><a href="{NOL_DEPT.format(d=d, s=latest)}" rel="noopener">{t(n)}</a></li>'
+                    for d, n in (("2070", "心理學系"), ("2270", "心理學研究所")))
+    return f"""<section class="block" id="offerings"><h2>{tf("本學期開課（{sem}）", sem=latest)}</h2>
+<p class="sub">{t("OFFERINGS_NOTE")}</p>
+<div class="list">{rows}</div>
+<p>{t("在臺大課程查詢看完整清單：")}</p><ul class="linklist">{links}</ul></section>"""
+
+
 def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
     catalog = course_catalog(data)
     sections = []
@@ -1993,7 +2018,7 @@ def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
              if section_by_title(data, s)]
     rule_links = "".join(f'<li><a href="{L(section_slug(section_by_title(data, s)))}">{t(s)}</a></li>' for s in rules)
     body = pagehead(t("課程與修業"), t("修業規範、各領域修課建議，以及依教師授課資料整理的全部課程。"), [
-        (t("修業規範"), "#rules"), (t("各領域修課建議"), "#pathways"), (t("全部課程"), "#courses")])
+        (t("修業規範"), "#rules"), (t("各領域修課建議"), "#pathways"), (t("全部課程"), "#courses"), (t("本學期開課"), "#offerings")])
     body += f"""<div class="wrap">
 <section class="block" id="rules"><h2>{t("修業規範")}</h2>
 <p>{t("RULES_NOTE")}</p><ul class="linklist">{rule_links}
@@ -2007,8 +2032,8 @@ def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
 <div class="toolbar"><input type="search" id="f-q" placeholder="{t("搜尋課名或教師")}" aria-label="{t("搜尋課程")}">
 <select data-filter="direction" aria-label="{t("領域")}"><option value="">{t("全部領域")}</option>{dir_opts}</select>
 <span class="count" id="f-count"></span></div>
-<div class="list" data-limit="40">{"".join(course_row(e) for e in catalog)}</div>
-<p><a href="https://course.ntu.edu.tw/" rel="noopener">{t("臺大課程網（查詢當學期開課）")}</a></p></section></div>
+<div class="list" data-limit="40">{"".join(course_row(e) for e in catalog)}</div></section>
+{offerings_html(data)}</div>
 <script>document.addEventListener('DOMContentLoaded',()=>{{const h=location.hash.slice(1).replace(/-teachers$/,'');
 const d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){{d.open=true;d.scrollIntoView();}}}});</script>"""
     return page(base, slug, t("臺大心理學系課程與修業：修業規範、各領域修課建議與全部課程"),
@@ -2565,7 +2590,7 @@ def completeness_page(data: dict, base: str) -> str:
                    f"／{len(data.get(c, []))} 筆有內文" for c, label in CATEGORIES.items())
     body = pagehead("資料完整性對照",
                     f"官方網站 {len(data.get('sections', []))} 個欄目皆已收錄；{dc}。"
-                    "課程網的 robots.txt 禁止爬取課程清單，因此本站改以每位教師官方頁面的授課資料整理課程。")
+                    "各學期開課資料由臺大課程查詢（NOL）每週抓取；課程網新版以程式載入且 robots.txt 不允許抓取其 /api/，本站不使用。")
     body += f'<div class="wrap"><div class="list">{"".join(rows)}</div></div>'
     return page(base, "completeness.html", "資料完整性對照", "官方網站欄目與本站收錄狀態對照。",
                 body, crumbs=[("資料完整性對照", "")])
