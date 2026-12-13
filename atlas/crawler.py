@@ -210,6 +210,12 @@ def crawl_daily(fetcher: PoliteFetcher, store: Store, today: str) -> None:
         if html and store.changed(url, html):
             records = parsers.parse_listing(html, url, category, today)
             print(f"{category}: {len(records)} records, {store.merge(category, records)} new")
+    home = fetcher.fetch(OFFICIAL + "/")
+    if home:
+        links = parsers.parse_homepage_links(home, OFFICIAL + "/", today)
+        if links:
+            store.data["homepage_links"] = links
+            print(f"homepage links: {len(links)}")
 
 
 def crawl_faculty(fetcher: PoliteFetcher, store: Store, today: str) -> None:

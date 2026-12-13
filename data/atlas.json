@@ -31619,5 +31619,55 @@
       "fetched_on": "2026-12-13",
       "detail_status": "ok"
     }
+  ],
+  "homepage_links": [
+    {
+      "title": "臺大心理學系 Facebook 粉絲專頁",
+      "url": "https://www.facebook.com/pages/%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E5%BF%83%E7%90%86%E5%AD%B8%E7%B3%BB/609592322435822",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    },
+    {
+      "title": "神經生物與認知科學研究中心",
+      "url": "http://neuroscience.ntu.edu.tw/",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    },
+    {
+      "title": "身體・心靈・文化整合影像研究中心",
+      "url": "http://mrimeg.psy.ntu.edu.tw/",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    },
+    {
+      "title": "情緒計畫",
+      "url": "http://ssnre.psy.ntu.edu.tw/ssnre/",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    },
+    {
+      "title": "台灣心理學會",
+      "url": "https://www.tpa-tw.org/",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    },
+    {
+      "title": "本土心理學研究",
+      "url": "https://indi-psychology.org/",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    },
+    {
+      "title": "臺灣大學理學院",
+      "url": "http://www.science.ntu.edu.tw/",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    },
+    {
+      "title": "國立臺灣大學",
+      "url": "http://www.ntu.edu.tw/",
+      "source_url": "https://www.psy.ntu.edu.tw/",
+      "fetched_on": "2026-12-13"
+    }
   ]
 }

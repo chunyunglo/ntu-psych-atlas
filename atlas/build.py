@@ -20,410 +20,415 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_NAME = "台大心理地圖"
 OFFICIAL_URL = "https://www.psy.ntu.edu.tw/"
 DEFAULT_BASE = "https://ntu-psych-atlas.pages.dev"
-NAV = [("我想讀心理系", "start.html"), ("老師與實驗室", "people.html"),
-       ("課程與路徑", "paths.html"), ("在學生專區", "student.html"),
-       ("表單與日期", "resources.html"),
-       ("系上動態", "updates.html"), ("系所資訊", "about.html")]
-CATEGORIES = {"news": "最新消息", "talks": "演講", "awards": "榮譽",
+# Navigation follows the official site's own menu groups, with the
+# department (people, research) as the core and audience guides as entries.
+NAV = [("最新消息", "updates.html"), ("系所簡介", "about.html"),
+       ("師資", "people.html"), ("學術研究", "research.html"),
+       ("課程與修業", "paths.html"), ("招生資訊", "start.html"),
+       ("常用資訊", "resources.html"), ("在學生", "student.html")]
+CATEGORIES = {"news": "最新消息", "talks": "演講訊息", "awards": "榮譽榜",
               "announcements": "系辦公告"}
 BOILERPLATE = {"研究所入學方法", "古典儀器", "現有儀器及教學設備一覽",
                "PsycINFO", "網站地圖", "隱私權規範"}
 
 CSS = """
-/* NTU Psych Atlas design system v3 — calm editorial x product.
-   Tokens: ink #0d1220, cobalt #2138e6, crimson #e63b2e, amber #ffb81c,
-   mint #19b98a, violet #6c3df4, paper #f6f4ef. Serif display + sans body.
-   Accent colours mark categories only; text always sits on solid fills. */
-:root{--paper:#f6f4ef;--card:#fff;--ink:#0d1220;--muted:#4c5568;--soft:#7c8499;
---cobalt:#2138e6;--cobalt-50:#eef0ff;--crimson:#d8382c;--amber:#ffb81c;--mint:#13a37a;
---violet:#6c3df4;--line:#e3dfd4;--radius:18px;--head:64px;
---shadow:0 18px 50px rgba(13,18,32,.12);--shadow-s:0 2px 10px rgba(13,18,32,.06)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);line-height:1.7;font-size:17px;
-font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
--webkit-font-smoothing:antialiased}
+/* NTU Psych Atlas design system v4 — plain academic.
+   One accent (department maroon #8a1c1c, as on the official site), white
+   paper, grey rules, system sans. No gradients, shadows, hover lifts, emoji
+   or scroll animation. Square-ish corners (3px). */
+:root{--bg:#fff;--band:#f5f4f1;--ink:#1f1f1f;--muted:#555;--soft:#767676;
+--line:#d9d6d0;--line2:#ebe8e3;--accent:#8a1c1c;--accent-d:#6a1414;--link:#1a4f8b;
+--head:60px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16.5px;
+font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Hiragino Sans","Noto Sans JP","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
 img{max-width:100%}
-a{color:var(--cobalt);text-decoration:none}a:hover{text-decoration:underline}
-.serif{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+a{color:var(--link)}a:hover{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.4;font-weight:700}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 14px}
-.topbar{background:var(--ink);color:#d9dce6;font-size:12.5px;padding:6px 20px;text-align:center}
-.topbar a{color:var(--amber)}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.topbar{background:var(--band);border-bottom:1px solid var(--line2);font-size:13px;color:var(--muted)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:5px;padding-bottom:5px;flex-wrap:wrap}
+.langs{display:flex;gap:2px;flex-wrap:wrap}
+.langs a{color:var(--muted);text-decoration:none;padding:0 6px;border-left:1px solid var(--line)}
+.langs a:first-child{border-left:0}.langs a.on{color:var(--ink);font-weight:700}
 /* header */
-.masthead{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
-.masthead-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;
-padding:0 20px;height:var(--head)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;white-space:nowrap}
-.brand:hover{text-decoration:none}
-.brand-mark{background:var(--crimson);color:#fff;width:34px;height:34px;border-radius:9px;
-display:grid;place-items:center;font-size:17px;font-weight:900}
-.brand small{display:block;font-weight:500;color:var(--soft);font-size:11px;line-height:1.2}
-nav.main{display:flex;gap:2px;margin-left:auto;align-items:center}
-nav.main a{color:var(--ink);padding:8px 11px;border-radius:10px;font-size:15px;font-weight:600;white-space:nowrap}
-nav.main a:hover{background:var(--cobalt-50);text-decoration:none}
-nav.main a.on{color:var(--cobalt);background:var(--cobalt-50)}
-.searchbox{display:flex;gap:6px;position:relative}
-.searchbox input{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;
-background:#f7f7fa;font-size:15px;width:190px;transition:border-color .16s,width .2s}
-.searchbox input:focus{border-color:var(--cobalt);background:#fff;outline:none;width:230px}
+.masthead{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--accent)}
+.masthead-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:0 20px;height:var(--head)}
+.brand{color:var(--ink);text-decoration:none;white-space:nowrap;line-height:1.25}
+.brand b{display:block;font-size:18px}.brand small{display:block;color:var(--soft);font-size:12px}
+.brand:hover{color:var(--ink)}
+nav.main{display:flex;margin-left:auto;align-items:stretch;height:100%}
+nav.main a{display:flex;align-items:center;color:var(--ink);text-decoration:none;padding:0 10px;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
+nav.main a:hover{color:var(--accent)}
+nav.main a.on{border-bottom-color:var(--ink);font-weight:700}
+.searchbox{display:flex;position:relative}
+.searchbox input{border:1px solid var(--line);border-radius:3px;padding:6px 10px;font-size:14.5px;width:170px;font-family:inherit}
+.searchbox input:focus{border-color:var(--ink);outline:none}
 .searchbox button{display:none}
-.menubtn{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);
-border-radius:10px;width:42px;height:40px;cursor:pointer;font-size:20px;color:var(--ink)}
-@media(max-width:1180px){
- nav.main{position:fixed;inset:var(--head) 0 auto 0;flex-direction:column;align-items:stretch;
-  background:#fff;padding:10px 16px 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
-  display:none;margin:0;max-height:calc(100vh - var(--head));overflow:auto}
+.menubtn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 12px;cursor:pointer;font-size:15px;color:var(--ink);font-family:inherit}
+@media(max-width:1100px){
+ nav.main{position:fixed;inset:calc(var(--head) + 3px) 0 auto 0;height:auto;flex-direction:column;background:#fff;
+  padding:4px 20px 12px;border-bottom:1px solid var(--line);display:none;margin:0;max-height:calc(100vh - var(--head));overflow:auto}
  nav.main.open{display:flex}
- nav.main a{padding:13px 12px;font-size:17px;border-bottom:1px solid #f0ede6;border-radius:0}
- .menubtn{display:block}
- .searchbox{margin-left:0}
+ nav.main a{padding:12px 0;font-size:16.5px;border-bottom:1px solid var(--line2);margin:0}
+ nav.main a.on{border-bottom-color:var(--line2);color:var(--accent)}
+ .menubtn{display:block}.searchbox{order:3}
 }
-@media(max-width:640px){
- .brand small{display:none}.searchbox input{width:120px}.searchbox input:focus{width:150px}
- .masthead-in{gap:8px;padding:0 14px}
-}
-/* buttons */
-.btn{background:var(--cobalt);color:#fff;border:0;border-radius:12px;
-padding:11px 20px;font-size:15.5px;font-weight:700;cursor:pointer;display:inline-flex;
-align-items:center;gap:6px;transition:transform .16s ease,background .16s ease;line-height:1.3}
-.btn:hover{background:#1629b8;text-decoration:none;transform:translateY(-1px)}
-.btn.light{background:#fff;color:var(--ink);border:1.5px solid #cfcabe}
-.btn.light:hover{border-color:var(--ink)}
-.btn.yellow{background:var(--amber);color:var(--ink)}
-.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
-.wrap{max-width:1240px;margin:auto;padding:0 20px}
-/* hero */
-.hero{padding-top:40px}
-.hero-band{background:var(--ink);color:#fff;border-radius:28px;padding:56px 52px;
-display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;overflow:hidden;position:relative}
-.hero-band:before{content:"";position:absolute;inset:0;pointer-events:none;
-background:radial-gradient(600px 360px at 92% 0%,rgba(33,56,230,.55),transparent 70%),
-radial-gradient(420px 300px at 0% 100%,rgba(216,56,44,.35),transparent 70%)}
-.hero-band>*{position:relative}
-.eyebrow{letter-spacing:.18em;font-size:12.5px;color:var(--crimson);font-weight:800}
-.hero .eyebrow{color:var(--amber)}
-.hero h1{font-size:clamp(34px,5.2vw,64px);line-height:1.18;margin:14px 0 18px;font-weight:900;letter-spacing:.01em}
-.hero h1 .hl{color:var(--amber)}
-.hero p.lede{font-size:clamp(16.5px,1.8vw,19.5px);color:#d4d9ea;max-width:620px;margin:0 0 28px}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
-.hero-cta .btn.light{background:#fff;border-color:#fff}
-.pillars{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
-.pillars span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 13px;font-size:14px;color:#e8ebf5}
-.spot{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px}
-.spot h2{font-size:15px;margin:0 0 4px;color:#fff;letter-spacing:.04em}
-.spot p.hint{font-size:13px;color:#aab3cc;margin:0 0 14px}
-.spot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.spot a.mini{background:#fff;color:var(--ink)}
-.spot .more{display:inline-block;margin-top:12px;color:var(--amber);font-weight:700;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px auto 0;gap:12px}
-.stat{padding:20px 22px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
-.stat b{font-size:34px;display:block;line-height:1.1;font-weight:900}
-.stat:nth-child(1) b{color:var(--crimson)}.stat:nth-child(2) b{color:var(--cobalt)}
-.stat:nth-child(3) b{color:var(--violet)}.stat:nth-child(4) b{color:var(--mint)}
-.stat span{font-size:14px;color:var(--muted)}
-@media(max-width:980px){.hero-band{grid-template-columns:1fr;padding:40px 30px}}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}
- .pillars span{font-size:13px;padding:3px 10px}.stat{padding:16px}.stat b{font-size:28px}
- .hero{padding-top:16px}.hero-band{padding:30px 20px;border-radius:22px;gap:26px}
- .hero-cta .btn{flex:1 1 auto;justify-content:center}}
+@media(max-width:640px){.brand small{display:none}.brand b{font-size:16px}.searchbox input{width:110px}
+ .masthead-in{gap:8px;padding:0 14px}.wrap{padding:0 16px}}
+/* breadcrumb + page head */
+.crumbs{font-size:13.5px;color:var(--soft);padding-top:18px}
+.crumbs a{color:var(--soft)}
+.pagehead{padding-top:6px;padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.pagehead h1{font-size:clamp(24px,3vw,32px);margin:6px 0 8px}
+.pagehead p{color:var(--muted);max-width:820px;margin:0 0 16px}
+.subnav{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:14.5px;margin:10px 0 0;padding:0 0 12px}
+.subnav a{white-space:nowrap}
+/* buttons + tags */
+.btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:3px;
+padding:7px 16px;font-size:15px;cursor:pointer;text-decoration:none;font-family:inherit;line-height:1.5}
+.btn:hover{background:var(--accent-d);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.light:hover{border-color:var(--ink);color:var(--ink)}
+.more-link{font-size:14.5px}
+.tag{display:inline-block;color:var(--muted);border:1px solid var(--line);border-radius:3px;
+padding:0 7px;font-size:12.5px;margin:0 5px 4px 0;line-height:1.7;background:#fff}
+.tag.yellow,.tag.red{color:var(--accent);border-color:#e3c7c7}
 /* sections */
-section.block{padding:60px 0 6px}
-section.block>h2{font-size:clamp(27px,3.6vw,42px);margin:6px 0 10px;line-height:1.25;font-weight:900}
-section.block>p.sub{color:var(--muted);font-size:18px;max-width:820px;margin:0 0 26px}
-.grid{display:grid;gap:16px}
-.grid.c3{grid-template-columns:repeat(3,1fr)}
-.grid.c2{grid-template-columns:repeat(2,1fr)}
-.grid.c4{grid-template-columns:repeat(4,1fr)}
+section.block{padding:30px 0 6px}
+section.block>h2,.h2{font-size:21px;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+section.block>p.sub{color:var(--muted);max-width:820px;margin:-4px 0 16px}
+.grid{display:grid;gap:14px 28px}
+.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid.c3,.grid.c4,.grid.c2{grid-template-columns:1fr}
- section.block{padding:42px 0 4px}section.block>p.sub{font-size:16.5px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
-box-shadow:var(--shadow-s);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfcabe}
-.card h3{margin:0 0 8px;font-size:20px;line-height:1.4}
-.card h3 a{color:var(--ink)}
-.card p{color:var(--muted);margin:0 0 12px}.card .go{font-weight:800}
-@media(max-width:600px){.card{padding:20px}}
-.tag{display:inline-block;background:var(--cobalt-50);color:var(--cobalt);border-radius:999px;
-padding:2px 10px;font-size:12.5px;font-weight:700;margin:0 5px 6px 0}
-.tag.yellow{background:#fff1cc;color:#7a5200}
-.tag.red{background:#fde8e6;color:#a1271e}
-/* finder */
-.finder{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px;box-shadow:var(--shadow-s)}
-.finder h2{margin-top:6px;font-size:clamp(26px,3.4vw,38px);line-height:1.3}
-.finder .eyebrow{color:var(--cobalt)!important}
-.finder .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.chip{background:#fff;color:var(--ink);border:1.5px solid #d5d0c4;border-radius:999px;
-padding:9px 16px;font-size:15.5px;cursor:pointer;transition:all .16s ease;font-weight:600;font-family:inherit}
-.chip:hover{border-color:var(--cobalt)}
-.chip.on{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
-.finder-result{background:var(--paper);border-radius:16px;padding:20px 22px;min-height:64px}
-.finder-result a{font-weight:800}
-.quiz-q{font-size:18px;font-weight:800;margin:18px 0 2px}
-@media(max-width:600px){.finder{padding:24px 18px;border-radius:20px}}
-/* page head + subnav */
-.pagehead{padding-top:52px;padding-bottom:8px}
-.pagehead h1{font-size:clamp(32px,4.8vw,56px);margin:8px 0 12px;line-height:1.2;font-weight:900}
-.pagehead p{color:var(--muted);font-size:19px;max-width:860px;margin:0}
-@media(max-width:600px){.pagehead{padding-top:30px;padding-bottom:4px}.pagehead p{font-size:16.5px}}
-.subnav{position:sticky;top:var(--head);z-index:40;background:rgba(246,244,239,.95);
-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:18px}
-.subnav .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.subnav .wrap::-webkit-scrollbar{display:none}
-.subnav a{color:var(--ink);padding:6px 14px;border-radius:999px;border:1px solid #d5d0c4;
-background:#fff;font-size:14.5px;font-weight:600;white-space:nowrap;flex:none}
-.subnav a:hover{border-color:var(--cobalt);color:var(--cobalt);text-decoration:none}
+@media(max-width:640px){.grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}section.block{padding:24px 0 4px}}
+.card{border-top:1px solid var(--line);padding:12px 0 4px}
+.card h3{margin:0 0 4px;font-size:17px}.card h3 a{color:var(--ink)}
+.card p{color:var(--muted);margin:0 0 8px;font-size:15.5px}
+.card .go{font-size:14.5px}
+/* home */
+.intro{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;padding-top:26px;padding-bottom:10px;align-items:start}
+.intro .kicker{font-size:14px;color:var(--soft);margin:0}
+.intro h1{font-size:clamp(24px,3.2vw,34px);margin:6px 0 12px}
+.intro p{margin:0 0 12px;color:#333}
+.quick{background:var(--band);border:1px solid var(--line2);padding:16px 20px}
+.quick h2{font-size:16px;margin:0 0 6px}
+.quick ul{list-style:none;margin:0;padding:0}.quick li{border-top:1px solid var(--line2);padding:7px 0}
+.quick li:first-child{border-top:0}
+@media(max-width:860px){.intro{grid-template-columns:1fr;gap:18px;padding-top:16px}}
+.boards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 36px}
+@media(max-width:860px){.boards{grid-template-columns:1fr}}
+.board h2{font-size:18px;margin:22px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline}
+.board h2 a{font-size:13.5px;font-weight:400}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;gap:12px;border-bottom:1px solid var(--line2);padding:8px 0;font-size:15.5px;line-height:1.6}
+.board li time{flex:0 0 92px;white-space:nowrap;color:var(--soft);font-size:13.5px;padding-top:2px;font-variant-numeric:tabular-nums}
+.board li a{color:var(--ink);text-decoration:none}.board li a:hover{text-decoration:underline}.board li a:hover{color:var(--accent)}
+/* field index */
+.fields{border-top:1px solid var(--line)}
+.fields details{border-bottom:1px solid var(--line)}
+.fields summary{cursor:pointer;padding:12px 4px;display:flex;gap:14px;align-items:baseline;list-style:none}
+.fields summary::-webkit-details-marker{display:none}
+.fields summary:before{content:"+";width:14px;color:var(--accent);font-weight:700}
+.fields details[open] summary:before{content:"−"}
+.fields summary b{min-width:120px}.fields summary span{color:var(--muted);font-size:15px;flex:1}
+.fields summary em{font-style:normal;color:var(--soft);font-size:14px;white-space:nowrap}
+.fields .inner{padding:2px 4px 16px 32px}
+@media(max-width:640px){.fields summary{flex-wrap:wrap;gap:2px 10px}.fields summary span{flex-basis:100%;order:3;padding-left:24px}.fields .inner{padding-left:4px}}
 /* toolbar */
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0 16px}
-.toolbar input[type=search],.toolbar select{border:1.5px solid #d5d0c4;border-radius:12px;
-padding:10px 14px;background:#fff;font-size:16px;font-family:inherit;color:var(--ink)}
-.toolbar input[type=search]{flex:1;min-width:220px}
-.toolbar input:focus,.toolbar select:focus{border-color:var(--cobalt);outline:none}
-.count{color:var(--muted);font-size:14.5px;font-weight:700}
-@media(max-width:600px){.toolbar select{flex:1 1 40%}.toolbar input[type=search]{min-width:100%}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+.toolbar input[type=search],.toolbar select{border:1px solid var(--line);border-radius:3px;padding:7px 10px;background:#fff;font-size:15.5px;font-family:inherit;color:var(--ink)}
+.toolbar input[type=search]{flex:1;min-width:200px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--ink);outline:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.seg button{background:#fff;border:0;border-left:1px solid var(--line);padding:7px 12px;font-family:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.seg button:first-child{border-left:0}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.count{color:var(--muted);font-size:14px}
+.facets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.facets button{background:#fff;border:1px solid var(--line);border-radius:3px;padding:4px 10px;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.facets button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:640px){.toolbar select{flex:1 1 40%}.toolbar input[type=search]{min-width:100%}}
 /* people */
-.people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media(max-width:1060px){.people{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.people{grid-template-columns:repeat(2,1fr);gap:12px}}
-.person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-s);
-overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
-.person:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.photo{aspect-ratio:3/4;background:#e6e8f3;position:relative;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
-transition:transform .35s ease}
-.person:hover .photo img{transform:scale(1.03)}
-.photo .initial{display:none;position:absolute;inset:0;place-items:center;
-font-size:56px;color:var(--cobalt);font-weight:900}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 22px}
+@media(max-width:1000px){.people{grid-template-columns:repeat(3,1fr)}}
+.groupname{grid-column:1/-1;font-size:18px;margin:14px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.person{display:flex;flex-direction:column}
+.photo{aspect-ratio:3/4;background:#eceae6;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.photo .initial{display:none;position:absolute;inset:0;place-items:center;font-size:44px;color:#999}
 .photo.broken img{display:none}.photo.broken .initial{display:grid}
-.person .body{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.person h3{margin:0;font-size:20px}.person h3 a{color:var(--ink)}
+.person .body{padding:10px 0 0;display:flex;flex-direction:column;gap:2px;flex:1}
+.person h3{margin:0;font-size:17.5px}.person h3 a{color:var(--ink);text-decoration:none}.person h3 a:hover{color:var(--accent)}
 .person .meta{color:var(--muted);font-size:14px}
-.person .interests{font-size:14.5px;color:#2c3448;flex:1;margin:6px 0 0}
-.person .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.person .actions .btn{padding:8px 14px;font-size:14px}
-.person .src{margin:6px 0 0}
-@media(max-width:760px){.person .body{padding:12px}.person h3{font-size:17px}
- .person .interests{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
- .person .src,.person .actions .btn.light{display:none}.person .actions .btn,.favbtn{padding:7px 10px;font-size:13px}}
-.favbtn{background:#fff;border:1.5px solid #d5d0c4;border-radius:12px;
-padding:7px 12px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;color:var(--ink)}
-.favbtn.on{background:var(--amber);border-color:var(--amber)}
-/* compact teacher chips (fair, everyone listed) */
-.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-a.mini{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);
-border-radius:14px;padding:8px 12px 8px 8px;color:var(--ink);transition:border-color .16s,transform .16s}
-a.mini:hover{border-color:var(--cobalt);text-decoration:none;transform:translateY(-1px)}
-a.mini .photo{width:46px;height:46px;aspect-ratio:auto;border-radius:50%;flex:none}
-a.mini .photo .initial{font-size:20px}
+.person .interests{font-size:14px;color:#444;margin:4px 0 0;flex:1}
+.person .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:14px;align-items:center}
+.person .src{display:none}
+.favbtn{background:#fff;border:1px solid var(--line);border-radius:3px;padding:3px 9px;cursor:pointer;font-size:13.5px;font-family:inherit;color:var(--ink)}
+.favbtn.on{border-color:var(--accent);color:var(--accent)}
+.people.as-list{grid-template-columns:1fr;gap:0}
+.people.as-list .person{flex-direction:row;gap:16px;border-bottom:1px solid var(--line2);padding:10px 0}
+.people.as-list .photo{width:64px;flex:none}
+.people.as-list .person .body{padding:0}
+.people.as-list .groupname{margin-top:20px}
+@media(max-width:700px){
+ .people{grid-template-columns:1fr;gap:0}
+ .people .person{flex-direction:row;gap:14px;border-bottom:1px solid var(--line2);padding:12px 0}
+ .people .photo{width:76px;flex:none}.person .body{padding:0}
+ .person .interests{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .groupname{margin-top:18px}}
+/* compact teacher list */
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 20px}
+a.mini{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:1px solid var(--line2)}
+a.mini:hover b{color:var(--accent)}
+a.mini .photo{width:40px;height:52px;aspect-ratio:auto;flex:none}
+a.mini .photo .initial{font-size:18px}
 a.mini b{display:block;font-size:15.5px;line-height:1.3}
-a.mini small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
-@media(max-width:600px){.minis{grid-template-columns:1fr 1fr}a.mini{padding:6px 8px 6px 6px;gap:8px}
- a.mini .photo{width:38px;height:38px}a.mini small{display:none}}
-.src{font-size:12.5px;color:var(--soft)}.src a{color:var(--soft);text-decoration:underline}
+a.mini small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+@media(max-width:640px){.minis{grid-template-columns:1fr 1fr}}
+.src{font-size:12.5px;color:var(--soft)}.src a{color:var(--soft)}
 /* rows */
-.list{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.list{border-top:1px solid var(--line)}
 .list:empty{display:none}
-.row{display:flex;gap:20px;padding:16px 20px;border-bottom:1px solid var(--line);
-align-items:baseline;transition:background .15s ease}
-.row:last-child{border-bottom:0}
-.row:hover{background:#fbfaf7}
-.row .when{flex:0 0 112px;color:var(--crimson);font-weight:800;font-size:14.5px}
-.row h3{margin:0 0 4px;font-size:17.5px;line-height:1.5}
-.row h3 a{color:var(--ink)}
-.row p{margin:0;color:var(--muted);font-size:15px}
-@media(max-width:600px){.row{flex-direction:column;gap:2px;padding:14px 16px}.row .when{flex:none;font-size:13.5px}
- .row h3{font-size:16.5px}}
-.countdown{background:#fff1cc;border-radius:999px;padding:1px 9px;font-size:12.5px;
-font-weight:800;color:#7a5200;white-space:nowrap}
-.countdown.past{background:#efece4;color:var(--soft)}
+.row{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+.row .when{flex:0 0 100px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.row h3{margin:0;font-size:16px;font-weight:500;line-height:1.6}
+.row h3 a{color:var(--ink);text-decoration:none}.row h3 a:hover{text-decoration:underline}.row h3 a:hover{color:var(--accent)}
+.row p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.row .kind{font-size:13px;color:var(--soft)}
+@media(max-width:640px){.row{flex-direction:column;gap:0;padding:10px 0}.row .when{flex:none;font-size:13px}}
+.countdown{font-size:13px;color:var(--accent);white-space:nowrap;margin-left:6px}
+.countdown.past{color:var(--soft)}
 /* tables */
-.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:16px 0}
-table.data,table.compare{width:100%;border-collapse:collapse;font-size:15.5px}
-table.data th,table.data td,table.compare th,table.compare td{border-bottom:1px solid var(--line);
-padding:12px 16px;text-align:left;vertical-align:top}
-table.data tr:first-child td,table.data th,table.compare th{background:#f3f4fb;font-weight:700}
-table.compare{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
-.step{padding:20px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;border-top:4px solid var(--cobalt)}
-.step:nth-child(1){border-top-color:var(--crimson)}.step:nth-child(2){border-top-color:var(--amber)}
-.step:nth-child(3){border-top-color:var(--mint)}.step:nth-child(4){border-top-color:var(--violet)}
-.step b.num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
-background:var(--ink);color:#fff;margin-bottom:10px;font-weight:900;font-size:14px}
-.step h4{margin:0 0 6px;font-size:16.5px}.step p{margin:0;color:var(--muted);font-size:14.5px}
-@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table.data,table.compare{width:100%;border-collapse:collapse;font-size:15px}
+table.data th,table.data td,table.compare th,table.compare td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+table.data tr:first-child td,table.data th,table.compare th{background:var(--band);font-weight:700}
+/* steps (ordered) */
+.steps{list-style:none;counter-reset:s;margin:12px 0;padding:0;border-top:1px solid var(--line)}
+.step{counter-increment:s;display:grid;grid-template-columns:34px 170px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.step:before{content:counter(s);color:var(--accent);font-weight:700}
+.step b.num{display:none}
+.step h4{margin:0;font-size:15.5px}.step p{margin:0;color:#444;font-size:15px}
+@media(max-width:640px){.step{grid-template-columns:28px 1fr}.step p{grid-column:2}}
 /* detail */
-.detail-hero{display:grid;grid-template-columns:280px 1fr;gap:36px;padding-top:44px;padding-bottom:6px;align-items:start}
-@media(max-width:760px){.detail-hero{grid-template-columns:120px 1fr;gap:18px;padding-top:24px}
- .detail-hero h1{font-size:30px!important}.detail-hero .meta-lg{font-size:15px!important}}
-.detail-hero .photo{border-radius:var(--radius)}
-.detail-hero h1{font-size:clamp(34px,4.6vw,54px);margin:6px 0;line-height:1.15;font-weight:900}
-.meta-lg{font-size:18px;color:var(--muted)}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.detail-hero{display:grid;grid-template-columns:200px 1fr;gap:30px;padding-top:14px;align-items:start}
+@media(max-width:640px){.detail-hero{grid-template-columns:96px 1fr;gap:16px}.detail-hero h1{font-size:24px!important}}
+.detail-hero h1{font-size:30px;margin:2px 0 6px}
+.meta-lg{color:var(--muted);margin:0 0 10px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:18px 0;align-items:start}
 @media(max-width:700px){.facts{grid-template-columns:1fr}}
-.fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fact{border-top:1px solid var(--line);padding:10px 0 8px}
 .fact.wide{grid-column:1/-1}
-.fact h4{margin:0 0 8px;color:var(--cobalt);font-size:14px;letter-spacing:.06em}
-.fact p,.fact li{font-size:15.5px}.fact ul{margin:0;padding-left:18px}.fact li{margin:3px 0}
-.prose{max-width:820px;font-size:17.5px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;margin:18px 0}
-.prose p{margin:0 0 14px}.prose p:last-child{margin:0}
-@media(max-width:600px){.prose{padding:20px;font-size:16.5px}}
-.notice{background:#fff8e6;border:1px solid #f1d58c;border-radius:16px;padding:18px 22px;margin:22px 0}
-details.more{margin-top:10px}details.more summary{cursor:pointer;color:var(--cobalt);font-weight:700}
-.comparebar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;
-background:var(--ink);color:#fff;border-radius:999px;padding:8px 10px 8px 20px;
-display:none;gap:12px;align-items:center;box-shadow:var(--shadow);white-space:nowrap}
+.fact h4{margin:0 0 4px;font-size:15px}
+.fact p,.fact li{font-size:15px}.fact ul{margin:0;padding-left:20px}.fact li{margin:2px 0}
+.prose{max-width:820px;margin:14px 0}
+.prose p{margin:0 0 12px}
+.notice{background:var(--band);border-left:3px solid var(--accent);padding:12px 16px;margin:16px 0;font-size:15.5px}
+details.more{margin-top:6px}details.more summary{cursor:pointer;color:var(--link)}
+.comparebar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:2px solid var(--ink);
+padding:8px 20px;display:none;gap:14px;align-items:center;justify-content:center;font-size:15px}
 .comparebar.show{display:flex}
-footer{background:var(--ink);color:#c9cede;margin-top:80px;padding:56px 0 36px;font-size:15px}
-footer a{color:#fff}
-.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
-@media(max-width:800px){.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}}
-footer h4{color:#fff;margin:0 0 12px}
-footer ul{list-style:none;margin:0;padding:0}footer li{margin:6px 0}
-.empty{padding:36px;text-align:center;color:var(--muted)}
-.cal-month{margin:30px 0 10px;font-size:24px;font-weight:900}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}
-*{transition:none!important;scroll-behavior:auto}}
-/* field network */
-.network{background:var(--ink);border-radius:26px;padding:30px;color:#fff}
-.network svg{width:100%;height:auto;display:block;max-height:460px}
-.network .node{cursor:pointer}
-.network .node circle{transition:r .18s ease}
-.network .node:hover circle,.network .node:focus circle{r:36}
-.network text{fill:#fff;font-weight:800;font-size:15px}
-.network .edge{stroke:rgba(255,255,255,.25);stroke-width:1.5}
-.network-hint{color:#aab3cc;font-size:14px}
-.fieldchips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
-.fieldchips a{border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px;color:#fff}
-@media(max-width:700px){.network{padding:22px 18px}.network svg{display:none}}
-@media(min-width:701px){.fieldchips{display:none}}
-/* timeline */
-.timeline{position:relative;margin:24px 0 10px;padding-left:30px}
-.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;
-background:linear-gradient(var(--crimson),var(--amber),var(--mint),var(--cobalt));border-radius:3px}
-.tl-item{position:relative;padding:10px 0 10px 8px}
-.tl-item:before{content:"";position:absolute;left:-27px;top:20px;width:13px;height:13px;
-border-radius:50%;background:#fff;border:3px solid var(--cobalt)}
-.tl-item .when{color:var(--crimson);font-weight:800;font-size:13.5px}
-.tl-item h3{margin:2px 0;font-size:17.5px}.tl-item h3 a{color:var(--ink)}
-.tl-year{font-size:28px;font-weight:900;margin:28px 0 4px;color:var(--cobalt)}
-/* instant search dropdown */
-.searchwrap{position:relative}
-.searchdrop{position:absolute;right:0;top:calc(100% + 8px);width:min(440px,92vw);
-background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
-padding:6px;display:none;z-index:70;max-height:60vh;overflow:auto}
+footer{background:var(--band);border-top:1px solid var(--line);margin-top:56px;padding:32px 0 24px;font-size:14.5px;color:#444}
+.footgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+@media(max-width:800px){.footgrid{grid-template-columns:1fr}}
+footer h4{margin:0 0 6px;font-size:15px;color:var(--ink)}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin:3px 0}
+footer .fine{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:13px;color:var(--soft)}
+.empty{padding:16px 0;color:var(--muted)}
+.cal-month{margin:20px 0 4px;font-size:17px}
+/* search dropdown */
+.searchdrop{position:absolute;right:0;top:calc(100% + 6px);width:min(420px,92vw);background:#fff;border:1px solid var(--ink);
+display:none;z-index:70;max-height:60vh;overflow:auto}
 .searchdrop.show{display:block}
-.searchdrop a{display:block;padding:9px 12px;border-radius:10px;color:var(--ink);line-height:1.45}
-.searchdrop a:hover,.searchdrop a.sel{background:var(--cobalt-50);text-decoration:none}
-.searchdrop .kind{font-size:12px;font-weight:800;color:var(--crimson);letter-spacing:.06em}
-/* directory of official sections */
-.dir-group{margin:0 0 8px}
-.dir-links{display:flex;flex-wrap:wrap;gap:8px}
-.dir-links a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:600;font-size:15px}
-.dir-links a:hover{border-color:var(--cobalt);color:var(--cobalt);text-decoration:none}
-.dir-links a small{color:var(--soft);font-weight:500;margin-left:4px}
+.searchdrop a{display:block;padding:8px 12px;color:var(--ink);line-height:1.45;text-decoration:none;border-bottom:1px solid var(--line2)}
+.searchdrop a:hover,.searchdrop a.sel{background:var(--band)}
+.searchdrop .kind{font-size:12px;color:var(--soft)}
+/* directory */
+.dir-group{margin:0 0 14px}.dir-group h3{font-size:16px;margin:0 0 4px}
+.dir-links{display:flex;flex-wrap:wrap;gap:2px 18px}
+.dir-links a small{color:var(--soft);margin-left:3px}
+.linklist{padding-left:20px;margin:6px 0}.linklist li{margin:4px 0;break-inside:avoid}
+
+.finder .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:5px 11px;font-size:14.5px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.quiz-q{font-weight:700;margin:10px 0 0}
+.finder-result{background:var(--band);padding:12px 16px;min-height:48px}
+.trnote{font-size:13px;color:var(--soft);background:var(--band);padding:6px 10px;margin:10px 0}
+/* v4 additions: university-style chrome */
+h1,h2,.pagehead h1,.intro h1,.board h2{font-family:"Noto Serif TC","Songti TC","PMingLiU","Noto Serif JP","Noto Serif KR",Georgia,serif}
+.topbar .aud{display:flex;gap:2px 14px;flex-wrap:wrap}.topbar .aud a{color:var(--muted);text-decoration:none}
+.topbar .aud a:hover,.langs a:hover{color:var(--accent);text-decoration:underline}
+.masthead-in{height:72px}
+:root{--head:72px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-box{background:var(--accent);color:#fff;font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;
+font-size:18px;padding:12px 14px;line-height:1.1;letter-spacing:.04em}
+.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.45}
+nav.main .navitem{position:relative;display:flex}
+nav.main .navitem>a{display:flex;align-items:center;color:var(--ink);text-decoration:none;padding:0 11px;font-size:15.5px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px}
+nav.main .navitem>a:hover,nav.main .navitem:focus-within>a{color:var(--accent)}
+nav.main .navitem>a.on{border-bottom-color:var(--ink);font-weight:700}
+nav.main .drop{display:none;position:absolute;top:100%;left:0;min-width:210px;background:#fff;border:1px solid var(--line);
+border-top:3px solid var(--accent);padding:6px 0;z-index:60}
+nav.main .drop a{display:block;padding:7px 16px;color:var(--ink);text-decoration:none;font-size:14.5px;white-space:nowrap;border:0;margin:0}
+nav.main .drop a:hover{background:var(--band);color:var(--accent)}
+nav.main .navitem:hover .drop,nav.main .navitem:focus-within .drop{display:block}
+nav.main .navitem:last-child .drop,nav.main .navitem:nth-last-child(2) .drop{left:auto;right:0}
+@media(max-width:1100px){
+ nav.main{inset:calc(var(--head) + 3px) 0 auto 0}
+ nav.main .navitem{flex-direction:column;border-bottom:1px solid var(--line2)}
+ nav.main .navitem>a{padding:12px 0 4px;font-size:17px;border:0;margin:0;font-weight:700}
+ nav.main .drop{display:flex;flex-wrap:wrap;position:static;border:0;padding:0 0 10px;min-width:0}
+ nav.main .drop a{padding:4px 14px 4px 0;font-size:14.5px;color:var(--muted)}
+}
+@media(max-width:640px){.brand small{display:none}.menubtn{white-space:nowrap;padding:6px 9px}.searchbox input{width:96px}.board li{flex-direction:column;gap:0}.board li time{flex:none}.brand-box{font-size:15px;padding:9px 10px}.masthead-in{height:62px}:root{--head:62px}
+ .topbar .aud{display:none}.topbar .wrap{justify-content:flex-end}}
+.officialnote{font-size:12.5px;color:var(--soft);margin:6px auto 0}
+.crumbs{padding-top:8px}
+.figures{list-style:none;padding:0;margin:18px 0 0;display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figures li{flex:1;padding:10px 14px;border-left:1px solid var(--line2)}.figures li:first-child{border-left:0;padding-left:0}
+.figures b{display:block;font-family:"Noto Serif TC",Georgia,serif;font-size:26px;color:var(--accent);line-height:1.2}
+.figures span{font-size:13px;color:var(--muted)}
+@media(max-width:640px){.figures{flex-wrap:wrap}.figures li{flex:1 1 50%;border-left:0;padding-left:0}.figures b{font-size:22px}}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 14px 7px;font-size:16px;
+font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;color:var(--soft);cursor:pointer;white-space:nowrap}
+.tabs button:first-child{padding-left:0}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:hover{color:var(--accent)}
+.boardmore{text-align:right;font-size:14px;margin:8px 0 0}
+.extlinks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}
+.extlinks li{border-top:1px solid var(--line);padding:10px 0}.extlinks a{font-weight:700;text-decoration:none;color:var(--ink)}
+.extlinks a:hover{color:var(--accent);text-decoration:underline}.extlinks small{display:block;color:var(--soft);font-size:12.5px}
+@media(max-width:900px){.extlinks{grid-template-columns:repeat(2,1fr)}}
+.prevnext{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:36px;padding-top:12px;font-size:15px}
+.toolrow{margin:0 0 8px;text-align:right}.btn.small{padding:3px 10px;font-size:13.5px}
+.fields .pathway summary b{min-width:150px}
+.fields .inner h3{font-size:16px;margin:18px 0 6px}
+.countdown-label{font-size:13px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.fieldlinks{font-size:14px;margin:10px 0 0}
+.spot .minis{grid-template-columns:repeat(4,1fr)}@media(max-width:800px){.spot .minis{grid-template-columns:1fr 1fr}}
+.row h3 .kind{display:inline-block;font-size:12.5px;color:var(--accent);border:1px solid #e3c7c7;padding:0 6px;margin-right:6px;font-weight:400;vertical-align:1px}
+.faq summary b,.faq summary{font-weight:500}
+.loadmore{text-align:center;margin:14px 0}
+@media(max-width:640px){footer li a,.langs a,.crumbs a,.subnav a{display:inline-block;padding:5px 0}.langs a{padding:5px 6px}}
+@media print{.masthead,.topbar,footer,.comparebar,.toolbar{display:none}}
 """
 
-JS = """
+JS = r"""
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const T=Object.assign({shown:'顯示 {n} 筆',add:'加入比較',added:'已加入比較',menu:'選單',close:'關閉',
+ today:'今天',more:'再顯示更多（尚有 {n} 筆）',after:'{n} 天後',before:'{n} 天前',all:'看全部搜尋結果'},window.ATLAS_T||{});
+const fmt=(s,n)=>s.replace('{n}',n);
 function favs(){try{return JSON.parse(localStorage.getItem('atlas-favs')||'[]')}catch(e){return[]}}
 function setFavs(v){localStorage.setItem('atlas-favs',JSON.stringify(v));paintFavs()}
 function paintFavs(){const f=favs();$$('[data-fav]').forEach(b=>{
- const on=f.includes(b.dataset.fav);b.classList.toggle('on',on);
- b.textContent=on?'★ 已收藏':'☆ 收藏比較';});
+ const on=f.includes(b.dataset.fav);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+ b.textContent=on?T.added:T.add;});
  const bar=$('#comparebar');if(bar){bar.classList.toggle('show',f.length>0);
  $('#compare-count').textContent=f.length;
- $('#compare-link').href='compare.html?ids='+f.map(encodeURIComponent).join(',');}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;
- let f=favs();const id=b.dataset.fav;
- f=f.includes(id)?f.filter(x=>x!==id):[...f,id];setFavs(f);});
-function applyFilters(){const q=($('#f-q')?.value||'').trim().toLowerCase();
- const vals={};$$('[data-filter]').forEach(s=>vals[s.dataset.filter]=s.value);
+ const l=$('#compare-link');l.href=l.getAttribute('href').split('?')[0]+'?ids='+f.map(encodeURIComponent).join(',');}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(b){
+ let f=favs();const id=b.dataset.fav;f=f.includes(id)?f.filter(x=>x!==id):[...f,id];setFavs(f);}
+ const c=e.target.closest('#compare-clear');if(c){setFavs([]);}});
+/* filtering: search box, <select data-filter>, facet buttons; state kept in the URL */
+function filterState(){const st={};$$('[data-filter]').forEach(s=>{if(s.value)st[s.dataset.filter]=s.value});
+ $$('.facets').forEach(g=>{const on=$('button[aria-pressed=true]',g);if(on&&on.dataset.value)st[g.dataset.facet]=on.dataset.value;});
+ return st;}
+function applyFilters(){const qi=$('#f-q');const q=(qi?.value||'').trim().toLowerCase();const st=filterState();
  let n=0;$$('[data-search]').forEach(el=>{let ok=!q||el.dataset.search.toLowerCase().includes(q);
-  for(const k in vals){if(vals[k]&&!(el.dataset[k]||'').split('|').includes(vals[k]))ok=false;}
-  el.style.display=ok?'':'none';if(ok)n++;});
- const c=$('#f-count');if(c)c.textContent='顯示 '+n+' 筆';}
-document.addEventListener('input',e=>{if(e.target.matches('#f-q,[data-filter]'))applyFilters()});
+  for(const k in st){if(!(el.dataset[k]||'').split('|').includes(st[k]))ok=false;}
+  el.hidden=!ok;if(ok)n++;});
+ $$('[data-limit]').forEach(box=>{const lim=+box.dataset.shown||+box.dataset.limit;let k=0;
+  [...box.children].forEach(el=>{if(el.dataset.search===undefined||el.hidden)return;k++;if(k>lim)el.hidden=true;});
+  let more=box.nextElementSibling;if(!more||!more.classList.contains('loadmore')){more=document.createElement('p');
+   more.className='loadmore';more.innerHTML='<button class="btn light" type="button"></button>';box.after(more);
+   more.firstChild.addEventListener('click',()=>{box.dataset.shown=(+box.dataset.shown||+box.dataset.limit)+(+box.dataset.limit);applyFilters();});}
+  more.hidden=k<=lim;more.firstChild.textContent=fmt(T.more,k-lim);});
+ $$('[data-group-head]').forEach(h=>{let el=h.nextElementSibling,any=false;
+  while(el&&!el.hasAttribute('data-group-head')){if(!el.hidden&&el.dataset.search!==undefined)any=true;el=el.nextElementSibling;}
+  h.hidden=!any;});
+ const c=$('#f-count');if(c)c.textContent=fmt(T.shown,n);
+ const u=new URL(location.href);['q',...$$('[data-filter]').map(s=>s.dataset.filter),...$$('.facets').map(g=>g.dataset.facet)]
+  .forEach(k=>u.searchParams.delete(k));if(q)u.searchParams.set('q',qi.value.trim());
+ for(const k in st)u.searchParams.set(k,st[k]);history.replaceState(null,'',u);}
+document.addEventListener('input',e=>{if(e.target.matches('#f-q,[data-filter]')){$$('[data-limit]').forEach(b=>delete b.dataset.shown);applyFilters()}});
 document.addEventListener('change',e=>{if(e.target.matches('[data-filter]'))applyFilters()});
+document.addEventListener('click',e=>{const b=e.target.closest('.facets button');if(!b)return;
+ $$('button',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',x===b&&b.getAttribute('aria-pressed')!=='true'?'true':'false'));
+ if(!$('button[aria-pressed=true]',b.parentElement))$('button',b.parentElement).setAttribute('aria-pressed','true');
+ $$('[data-limit]').forEach(x=>delete x.dataset.shown);applyFilters();});
 function countdowns(){const today=new Date();today.setHours(0,0,0,0);
  $$('[data-date]').forEach(el=>{const d=new Date(el.dataset.date+'T00:00:00');
   if(isNaN(d))return;const diff=Math.round((d-today)/864e5);
-  el.textContent=diff===0?'今天':diff>0?diff+' 天後':Math.abs(diff)+' 天前';
+  if(diff<-14){el.textContent='';return;}
+  el.textContent='（'+(diff===0?T.today:diff>0?fmt(T.after,diff):fmt(T.before,-diff))+'）';
   el.classList.toggle('past',diff<0);});}
-document.addEventListener('DOMContentLoaded',()=>{paintFavs();countdowns();
- const p=new URLSearchParams(location.search);
- const dir=p.get('direction'),q=p.get('q');
- if(dir){const s=$('[data-filter="direction"]');if(s)s.value=dir;}
- if(q&&$('#f-q'))$('#f-q').value=q;
- if($('#f-q')||$('[data-filter]'))applyFilters();});
-// scroll narrative reveal
 document.addEventListener('DOMContentLoaded',()=>{
- const els=$$('section.block,.card,.person,.step');
- els.forEach(el=>el.classList.add('reveal'));
- if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{
-   if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),
-   {threshold:.08});
-  els.forEach(el=>io.observe(el));
- }else els.forEach(el=>el.classList.add('in'));
- // instant site search dropdown (keyboard navigable)
- const form=$('.searchbox'); if(!form)return;
- const input=form.querySelector('input');
- const drop=document.createElement('div');drop.className='searchdrop';
- drop.setAttribute('role','listbox');form.classList.add('searchwrap');
- form.appendChild(drop);
- const base=(document.querySelector('link[rel=stylesheet]')?.getAttribute('href')||'')
-   .replace('assets/style.css','');
- let idx=null,sel=-1;
- async function load(){if(idx)return idx;
-  try{idx=await(await fetch(base+'search-index.json')).json();}catch(e){idx=[];}
-  return idx;}
- input.addEventListener('input',async()=>{
-  const q=input.value.trim().toLowerCase();
-  if(q.length<1){drop.classList.remove('show');return;}
-  const data=await load();
-  const hits=data.filter(e=>(e.title+' '+e.text+' '+e.kind).toLowerCase().includes(q)).slice(0,8);
-  sel=-1;
-  drop.innerHTML=hits.map(e=>'<a role="option" href="'+base+e.url+'">'
-   +'<span class="kind">'+e.kind+'</span><br>'+e.title+'</a>').join('')
-   ||'<a href="'+base+'search.html?q='+encodeURIComponent(q)+'">看全部搜尋結果 →</a>';
-  drop.classList.add('show');});
- input.addEventListener('keydown',e=>{
-  const links=$$('a',drop); if(!links.length)return;
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
-   sel=(sel+(e.key==='ArrowDown'?1:-1)+links.length)%links.length;
-   links.forEach((a,i)=>a.classList.toggle('sel',i===sel));}
-  if(e.key==='Enter'&&sel>=0){e.preventDefault();location.href=links[sel].href;}
-  if(e.key==='Escape')drop.classList.remove('show');});
- document.addEventListener('click',e=>{if(!form.contains(e.target))
-  drop.classList.remove('show');});
-});
-
-// mobile menu + current page highlight
-document.addEventListener('DOMContentLoaded',()=>{
- const btn=$('.menubtn'),nav=$('nav.main');
- if(btn&&nav)btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded',o);btn.textContent=o?'✕':'☰';});
- const here=location.pathname.split('/').pop()||'index.html';
- $$('nav.main a').forEach(a=>{if(a.getAttribute('href').split('/').pop()===here)a.classList.add('on');});
- // fair daily rotation: every teacher appears equally often over a cycle
- const spot=$('#spotlight');
- if(spot){try{const all=JSON.parse($('#spotlight-data').textContent);
-  const k=+spot.dataset.k||4,n=all.length;
-  const day=Math.floor((Date.now()+8*36e5)/864e5),cycle=Math.ceil(n/k);
-  const startIdx=(day%cycle)*k;
-  const pick=[];for(let i=0;i<k;i++)pick.push(all[(startIdx+i)%n]);
-  spot.innerHTML=pick.join('');}catch(e){}}
- // stroke-order sort for teacher grids
+ /* official order: appointment type and rank, then name strokes */
  $$('[data-sort-stroke]').forEach(box=>{try{const col=new Intl.Collator('zh-Hant-TW-u-co-stroke');
   [...box.children].sort((x,y)=>((+x.dataset.rank||0)-(+y.dataset.rank||0))||col.compare(x.dataset.name||'',y.dataset.name||''))
    .forEach(el=>box.appendChild(el));}catch(e){}});
+ paintFavs();countdowns();
+ const p=new URLSearchParams(location.search);
+ $$('[data-filter]').forEach(s=>{const v=p.get(s.dataset.filter);if(v)s.value=v;});
+ $$('.facets').forEach(g=>{const v=p.get(g.dataset.facet);if(v){const b=$$('button',g).find(x=>x.dataset.value===v);
+  if(b){$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));}}});
+ if(p.get('q')&&$('#f-q'))$('#f-q').value=p.get('q');
+ if($('#f-q')||$('[data-filter]')||$('.facets'))applyFilters();
+ /* tabs */
+ $$('[role=tablist]').forEach(list=>{const tabs=$$('[role=tab]',list);
+  function show(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+   const pn=document.getElementById(x.getAttribute('aria-controls'));if(pn)pn.hidden=!on;});if(focus)t.focus();}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));
+   t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();
+    show(tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length],true);}});});});
+ /* photo / list view toggle */
+ $$('[data-view-for]').forEach(seg=>{const box=document.getElementById(seg.dataset.viewFor);if(!box)return;
+  const set=v=>{box.classList.toggle('as-list',v==='list');$$('button',seg).forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+   try{localStorage.setItem('atlas-view',v)}catch(e){}};
+  let v='grid';try{v=localStorage.getItem('atlas-view')||'grid'}catch(e){}set(v);
+  $$('button',seg).forEach(b=>b.addEventListener('click',()=>set(b.dataset.view)));});
+ /* expand / collapse all */
+ $$('[data-toggle-all]').forEach(b=>b.addEventListener('click',()=>{const box=document.getElementById(b.dataset.toggleAll);
+  const ds=$$('details',box);const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);}));
+ /* instant site search dropdown (keyboard navigable, "/" focuses) */
+ const form=$('.searchbox');if(form){
+ const input=form.querySelector('input');
+ const drop=document.createElement('div');drop.className='searchdrop';drop.setAttribute('role','listbox');form.appendChild(drop);
+ const base=form.dataset.base||'';let idx=null,sel=-1;
+ async function load(){if(idx)return idx;try{idx=await(await fetch(base+'search-index.json')).json();}catch(e){idx=[];}return idx;}
+ input.addEventListener('input',async()=>{const q=input.value.trim().toLowerCase();
+  if(!q){drop.classList.remove('show');return;}const data=await load();
+  const hits=data.filter(e=>(e.title+' '+e.text+' '+e.kind).toLowerCase().includes(q)).slice(0,8);sel=-1;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  drop.innerHTML=hits.map(e=>'<a role="option" href="'+base+e.url+'"><span class="kind">'+esc(e.kind)+'</span><br>'+esc(e.title)+'</a>').join('')
+   +'<a href="'+form.getAttribute('action')+'?q='+encodeURIComponent(input.value.trim())+'">'+T.all+'</a>';
+  drop.classList.add('show');});
+ input.addEventListener('keydown',e=>{const links=$$('a',drop);if(!links.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+links.length)%links.length;
+   links.forEach((a,i)=>a.classList.toggle('sel',i===sel));}
+  if(e.key==='Enter'&&sel>=0){e.preventDefault();location.href=links[sel].href;}
+  if(e.key==='Escape')drop.classList.remove('show');});
+ document.addEventListener('click',e=>{if(!form.contains(e.target))drop.classList.remove('show');});
+ document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();input.focus();}});}
+ /* mobile menu + current page */
+ const btn=$('.menubtn'),nav=$('nav.main');
+ if(btn&&nav)btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded',o);btn.textContent=o?T.close:T.menu;});
+ const here=location.pathname.split('/').pop()||'index.html';
+ $$('nav.main .navitem>a').forEach(a=>{if(a.getAttribute('href').split('/').pop()===here)a.classList.add('on');});
+ /* fair daily rotation: every teacher appears equally often over a cycle */
+ const spot=$('#spotlight');
+ if(spot){try{const all=JSON.parse($('#spotlight-data').textContent);
+  const k=+spot.dataset.k||4,n=all.length;const day=Math.floor((Date.now()+8*36e5)/864e5),cycle=Math.ceil(n/k);
+  const startIdx=(day%cycle)*k;const pick=[];for(let i=0;i<k;i++)pick.push(all[(startIdx+i)%n]);
+  spot.innerHTML=pick.join('');}catch(e){}}
 });
-
 """
 
 def esc(v) -> str:
@@ -467,15 +472,6 @@ def directions_of(f: dict) -> list[str]:
         if d and d not in out:
             out.append(d)
     return [d for d in out if d]
-
-
-def src_line(rec: dict) -> str:
-    bits = []
-    if rec.get("source_url"):
-        bits.append(f'來源：<a href="{esc(rec["source_url"])}" rel="noopener">台大心理系官方網站</a>')
-    if rec.get("fetched_on"):
-        bits.append(f"抓取日期 {esc(rec['fetched_on'])}")
-    return f'<p class="src">{"・".join(bits)}</p>' if bits else ""
 
 
 def photo_html(f: dict, prefix: str = "") -> str:
@@ -529,301 +525,160 @@ def rank_sorted(fac: list[dict]) -> list[dict]:
     return sorted(fac, key=lambda f: (rank_key(f), zh_name(f)))
 
 
-def mini_card(f: dict, prefix: str = "") -> str:
-    """Compact teacher chip: used wherever several teachers are listed, so
-    every teacher in a group is shown (no top-N selection)."""
-    name = zh_name(f)
-    sub = "・".join(x for x in [title_of(f), "、".join(directions_of(f)[:2])] if x)
-    return (f'<a class="mini" data-name="{esc(name)}" data-rank="{rank_key(f)}" href="{prefix}faculty/{esc(fac_slug(f))}.html">'
-            f'{photo_html(f, prefix)}<span><b>{esc(name)}</b>'
-            f'<small>{esc(sub)}</small></span></a>')
-
-
-def person_card(f: dict, prefix: str = "") -> str:
-    name = zh_name(f)
-    dirs = directions_of(f)
-    search = " ".join([f.get("name", ""), f.get("title", ""), f.get("field", ""),
-                       " ".join(dirs), f.get("interests", ""), f.get("focus", ""),
-                       f.get("courses_taught", "")])
-    tags = "".join(f'<span class="tag">{esc(d)}</span>' for d in dirs)
-    lab = ""
-    if f.get("lab_url"):
-        lab = f'<a class="btn light" href="{esc(f["lab_url"])}" rel="noopener">實驗室</a>'
-    elif f.get("personal_url"):
-        lab = f'<a class="btn light" href="{esc(f["personal_url"])}" rel="noopener">個人頁</a>'
-    interests = (f.get("interests") or f.get("focus") or f.get("field") or "")
-    return f"""<article class="person" data-name="{esc(name)}" data-rank="{rank_key(f)}" data-search="{esc(search)}"
- data-direction="{esc('|'.join(dirs))}" data-title="{esc(role_of(f))}">
- {photo_html(f, prefix)}
- <div class="body">
-  <div>{tags}</div>
-  <h3><a href="{prefix}faculty/{esc(fac_slug(f))}.html">{esc(name)}</a></h3>
-  <div class="meta">{esc(title_of(f))}{('・' + esc(f['field'])) if f.get('field') else ''}</div>
-  <p class="interests">{esc(interests[:150])}</p>
-  <div class="actions"><a class="btn" href="{prefix}faculty/{esc(fac_slug(f))}.html">看詳細</a>{lab}
-  <button class="favbtn" data-fav="{esc(fac_slug(f))}">☆ 收藏比較</button></div>
-  <p class="src">照片來源：台大心理系官方網站</p>
- </div></article>"""
-
-
-def item_row(cat: str, rec: dict, prefix: str = "") -> str:
-    lines = body_lines(rec)
-    snippet = lines[0][:110] if lines else ""
-    d = detail_of(rec)
-    extra = ""
-    if d.get("location"):
-        extra += f' <span class="tag">{esc(d["location"])}</span>'
-    if d.get("deadline"):
-        extra += f' <span class="countdown" data-date="{esc(d["deadline"])}"></span>'
-    elif rec.get("date") and cat in ("talks", "news"):
-        extra += f' <span class="countdown" data-date="{esc(rec["date"])}"></span>'
-    search = " ".join([rec.get("title", ""), snippet, str(d.get("location") or "")])
-    year = (rec.get("date") or "")[:4]
-    return f"""<div class="row" data-search="{esc(search)}" data-year="{esc(year)}"
- data-category="{esc(cat)}">
- <div class="when">{esc(rec.get('date') or '日期未標')}</div>
- <div><span class="tag">{esc(CATEGORIES[cat])}</span>{extra}
- <h3><a href="{prefix}{item_path(cat, rec)}">{esc(rec.get('title'))}</a></h3>
- {f'<p>{esc(snippet)}</p>' if snippet else ''}</div></div>"""
-
-
-def page(base: str, slug: str, title: str, description: str, body: str,
-         prefix: str = "", jsonld: dict | None = None) -> str:
-    nav = "".join(f'<a href="{prefix}{href}">{esc(label)}</a>' for label, href in NAV)
-    ld = ""
-    if jsonld:
-        ld = ('<script type="application/ld+json">'
-              + json.dumps(jsonld, ensure_ascii=False) + "</script>")
-    return f"""<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}｜{SITE_NAME}（非官方）</title>
-<meta name="description" content="{esc(description)}（非官方學生專案，資料整理自台大心理系官方公開頁面）">
-<link rel="canonical" href="{base}/{slug}">
-<meta property="og:title" content="{esc(title)}｜{SITE_NAME}（非官方）">
-<meta property="og:description" content="{esc(description)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{base}/{slug}">
-<meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="{prefix}assets/style.css">{ld}</head>
-<body>
-<a class="skip" href="#main">跳到主要內容</a>
-<div class="topbar">非官方學生專案，與國立臺灣大學心理學系無隸屬關係；正式資訊以<a href="{OFFICIAL_URL}" rel="noopener">官方網站</a>為準。</div>
-<header class="masthead"><div class="masthead-in">
-<a class="brand" href="{prefix}index.html"><span class="brand-mark">心</span>
-<span>{SITE_NAME}<small>NTU Psychology Atlas・非官方</small></span></a>
-<nav class="main" id="mainnav">{nav}</nav>
-<form class="searchbox" action="{prefix}search.html" method="get" role="search">
-<input type="search" name="q" placeholder="搜尋老師、課程、表單" aria-label="全站搜尋">
-<button type="submit">搜尋</button></form>
-<button class="menubtn" type="button" aria-controls="mainnav" aria-expanded="false" aria-label="開啟選單">☰</button>
-</div></header>
-<main id="main">{body}</main>
-<div class="comparebar" id="comparebar"><span>已收藏 <b id="compare-count">0</b> 位老師</span>
-<a class="btn yellow" id="compare-link" href="{prefix}compare.html">開始比較</a></div>
-<footer><div class="wrap"><div class="footgrid">
-<div><h4>{SITE_NAME}（非官方）</h4>
-<p>把台大心理系的公開資訊，重新整理成找得到、用得上的地圖。
-本站與國立臺灣大學心理學系無隸屬關係；每筆資料附官方來源與抓取日期。</p></div>
-<div><h4>依任務找</h4><ul>
-{''.join(f'<li><a href="{prefix}{h}">{esc(l)}</a></li>' for l, h in NAV)}</ul></div>
-<div><h4>工具</h4><ul>
-<li><a href="{prefix}search.html">全站搜尋</a></li>
-<li><a href="{prefix}compare.html">老師比較</a></li>
-<li><a href="{prefix}completeness.html">資料完整性對照</a></li>
-<li><a href="{prefix}contact.html">聯絡與更正</a></li></ul></div>
-<div><h4>官方來源</h4><ul>
-<li><a href="{OFFICIAL_URL}" rel="noopener">台大心理系官方網站</a></li>
-<li><a href="https://course.ntu.edu.tw/" rel="noopener">臺大課程網</a></li>
-<li>系辦電話 02-3366-3111</li><li>psych@ntu.edu.tw</li></ul></div>
-</div></div></footer>
-<script src="{prefix}assets/app.js"></script>
-</body></html>"""
-
-
-def pagehead(eyebrow: str, title: str, lede: str) -> str:
-    return (f'<div class="wrap pagehead"><div class="eyebrow">{esc(eyebrow)}</div>'
-            f'<h1 class="serif">{esc(title)}</h1><p>{esc(lede)}</p></div>')
-
-
-def subnav(items: list[tuple[str, str]]) -> str:
-    links = "".join(f'<a href="{href}">{esc(label)}</a>' for label, href in items)
-    return f'<div class="subnav"><div class="wrap">{links}</div></div>'
-
-# Curated pathways: only facts verified from official pages / course catalog
-# checks recorded 2026-12-13. Course catalog robots.txt blocks crawling, so
-# course entries are the individually verified ones; limits are stated.
+# Field guides. Facts are limited to what official pages and the
+# psychologist licensing rules state; the course catalog cannot be crawled
+# (robots.txt), so course lists come from each teacher's official page.
 PATHWAYS = [
     {
-        "id": "clinical", "name": "臨床心理師之路",
-        "who": "想陪人走出困境、做心理衡鑑與治療的人",
-        "truth": "大學部畢業不能直接當心理師。台灣沒有「心理醫生」職稱；"
-                 "要先取得臨床心理碩士學位，才有資格參加臨床心理師證照考試，"
-                 "取得證照後才能在醫療單位執業。這是一條至少六到八年的長路。",
+        "id": "clinical", "name": "臨床心理學",
+        "who": "關心心理疾病的評估、病理與治療。",
+        "truth": "大學部畢業無法直接成為心理師。依《心理師法》，臨床心理師須取得臨床心理相關"
+                 "碩士以上學位並完成至少一年實習，再通過專門職業及技術人員高等考試，"
+                 "大學與碩士合計通常需要七年左右。台灣沒有「心理醫生」這個法定職稱。",
         "steps": [
-            ("大學部打底", "普通心理學、變態心理學、心理測驗、心理實驗法；"
-             "大三起進臨床相關實驗室累積研究經驗。"),
-            ("考臨床碩士", "研究所臨床組甄試／考試；碩士班先修生甄選可提前銜接"
-             "（見資源庫）。"),
-            ("碩士訓練＋實習", "臨床衡鑑、心理治療課程與督導實習；"
-             "實習是證照考試資格的一部分。"),
-            ("證照考試", "取得臨床心理碩士學位後，參加臨床心理師專門職業"
-             "及技術人員高等考試。"),
-            ("執業與專科", "醫院、診所、學校、社區機構執業；持續教育與"
-             "專科訓練（神經心理、健康心理等）。"),
+            ("大學部基礎課程", "普通心理學、變態心理學、心理測驗、心理實驗法等；可參與臨床相關實驗室的研究工作。"),
+            ("報考臨床心理研究所", "研究所臨床組甄試或考試；本系另有碩士班先修生甄選，相關辦法見常用資訊。"),
+            ("碩士課程與實習", "修習心理衡鑑、心理治療等課程，並完成至少一年的臨床心理實習。"),
+            ("心理師考試", "取得碩士學位後，報考專門職業及技術人員高等考試臨床心理師考試。"),
+            ("執業與繼續教育", "於醫療機構、心理治療所、學校或社區機構執業；執業後須依規定完成繼續教育。"),
         ],
         "directions": ["臨床"], "course_titles": [],
-        "careers": '臨床心理師（醫院、診所、學校、社區機構）；臨床／諮商研究所；健康心理與神經心理專科。',
-        "talk_keywords": ['臨床', '治療', '衡鑑', '創傷', '憂鬱'],
+        "careers": "臨床心理師（醫療機構、心理治療所、學校、社區機構）；臨床心理或諮商心理相關研究所。",
+        "talk_keywords": ["臨床", "治療", "衡鑑", "創傷", "憂鬱"],
         "faq_q": "心理系出來是能當心理醫生嗎？",
     },
     {
         "id": "cognitive", "name": "認知與知覺",
-        "who": "想理解知覺、意識、記憶與大腦機制的人",
-        "truth": "從心理物理、注意力與記憶到意識與腦造影，"
-                 "實驗法與統計是共同地板。",
+        "who": "關心知覺、注意、意識、記憶與決策等心智歷程。",
+        "truth": "研究範圍從心理物理學、注意力與記憶到意識與腦造影；實驗設計與統計是主要的研究工具。",
         "steps": [
-            ("普通心理學＋生理心理學", "建立認知與腦的共同語言。"),
-            ("知覺／認知心理學", "古典教科書打底，注意力、記憶、語言、決策。"),
-            ("實驗法＋程式", "PsychoPy 設計實驗；補 Python 做資料分析。"),
-            ("進實驗室", "從下方「這條路上的老師」依研究興趣挑選實驗室，"
-             "收藏後並排比較再聯繫。"),
-            ("研究所", "認知神經科學、心理學研究所；跨到神經科學學程。"),
+            ("普通心理學、生理心理學", "建立認知與大腦研究的基礎概念。"),
+            ("知覺心理學、認知心理學", "注意力、記憶、語言與決策等主題的核心課程。"),
+            ("實驗方法與程式", "以 PsychoPy 等工具設計實驗，並學習 Python 或 R 進行資料分析。"),
+            ("參與實驗室研究", "依研究興趣瀏覽此領域的全部教師，聯繫實驗室擔任研究助理。"),
+            ("研究所", "心理學、認知神經科學或相關跨領域研究所。"),
         ],
-        "directions": ["認知與知覺"],
-        "course_titles": [],
-        "careers": '認知神經科學／心理學研究所、人因與 UX、AI 產品研究。',
-        "talk_keywords": ['知覺', '注意', '意識', '認知', '視覺'],
-        "faq_q": "",
+        "directions": ["認知與知覺"], "course_titles": [],
+        "careers": "心理學或認知神經科學研究所、人因與使用者經驗研究、研究機構。",
+        "talk_keywords": ["知覺", "注意", "意識", "認知", "視覺"], "faq_q": "",
     },
     {
-        "id": "neuroscience", "name": "生物與神經科學",
-        "who": "想從腦與身體機制理解情緒、記憶與行為的人",
-        "truth": "生物心理學研究腦組織處理情緒與記憶的神經機制；"
-                 "需要生理、統計與程式的跨域地板，實驗室多與醫院、"
-                 "神經科學學程連結。",
+        "id": "neuroscience", "name": "生物與神經",
+        "who": "關心情緒、記憶與行為的神經機制。",
+        "truth": "生物心理學研究大腦處理情緒與記憶的神經機制，需要生理學、統計與程式等跨領域基礎，"
+                 "部分研究與醫院及神經科學學程合作。",
         "steps": [
-            ("普通心理學＋生理心理學", "腦與行為的共同語言先建立。"),
-            ("認知／知覺心理學", "注意力、記憶、意識的行為層次問題。"),
-            ("方法補強", "心理實驗法、統計、Python；腦造影與生理訊號分析。"),
-            ("進實驗室", "從下方「這條路上的老師」依研究興趣挑選實驗室，"
-             "收藏後並排比較再聯繫。"),
-            ("研究所", "神經科學、心理學研究所；跨醫學與生醫領域。"),
+            ("普通心理學、生理心理學", "建立腦與行為的基礎概念。"),
+            ("認知與知覺相關課程", "注意力、記憶與意識在行為層次的研究。"),
+            ("方法課程", "心理實驗法、統計與程式；腦造影與生理訊號分析。"),
+            ("參與實驗室研究", "依研究興趣瀏覽此領域的全部教師，聯繫實驗室擔任研究助理。"),
+            ("研究所", "神經科學、心理學或生醫相關研究所。"),
         ],
         "directions": ["生物與神經"], "course_titles": [], "faq_q": "",
-        "careers": "研究所（神經科學／心理學）、生醫研究、神經科技產業、"
-                   "醫院研究單位。",
+        "careers": "神經科學或心理學研究所、生醫研究、醫院研究單位、神經科技相關產業。",
         "talk_keywords": ["神經", "腦", "neuro", "EEG", "fMRI", "記憶"],
     },
     {
-        "id": "development", "name": "發展與教育",
-        "who": "關心兒童、親子、學習與成長的人",
-        "truth": "從嬰幼兒語言、親子關係到青少年發展，"
-                 "研究直接連到教育與司法實務。",
+        "id": "development", "name": "發展心理學",
+        "who": "關心兒童語言與情緒發展、親子關係與畢生發展。",
+        "truth": "研究範圍從嬰幼兒語言、親子關係到青少年與老年發展，與教育及司法實務有密切關聯。",
         "steps": [
-            ("發展心理學", "兒童語言與情緒發展、親子關係的理論地板。"),
-            ("實驗與觀察方法", "嬰幼兒實驗、訪談與縱貫設計。"),
-            ("進實驗室", "從下方「這條路上的老師」依研究興趣挑選實驗室，"
-             "收藏後並排比較再聯繫。"),
-            ("跨域補強", "教育、語言學、社會工作課程依興趣選修。"),
-            ("出路", "研究所、教育研究、兒童發展相關機構。"),
+            ("發展心理學", "兒童語言、情緒發展與親子關係的理論基礎。"),
+            ("研究方法", "嬰幼兒實驗、觀察、訪談與縱貫研究設計。"),
+            ("參與實驗室研究", "依研究興趣瀏覽此領域的全部教師，聯繫實驗室擔任研究助理。"),
+            ("相關選修", "可依興趣選修教育、語言學或社會工作相關課程。"),
+            ("研究所與就業", "發展或教育相關研究所，或兒童發展相關機構。"),
         ],
         "directions": ["發展"], "course_titles": [], "faq_q": "",
-        "careers": "發展／教育研究所、兒童發展機構、教育研究、司法心理相關工作。",
+        "careers": "發展或教育相關研究所、兒童發展機構、教育研究、司法心理相關工作。",
         "talk_keywords": ["兒童", "發展", "親子", "語言", "青少年"],
     },
     {
-        "id": "social", "name": "社會與人格",
-        "who": "關心人際、文化、組織與職場的人",
-        "truth": "本土心理學重鎮：華人關係、面子、組織行為——"
-                 "概念從華人社會長出來，再用現代方法檢驗。",
+        "id": "social", "name": "人格與社會心理學",
+        "who": "關心個體差異、人際關係、文化與情緒。",
+        "truth": "本系長期發展本土社會心理學，研究華人社會中的人際關係、面子與組織行為，並以實驗、"
+                 "問卷與網絡分析等方法檢驗。",
         "steps": [
-            ("社會／性格心理學", "群際關係、權力、文化與情緒。"),
-            ("研究方法", "問卷、實驗與社會網絡分析；補統計與程式。"),
-            ("進實驗室", "從下方「這條路上的老師」依研究興趣挑選實驗室，"
-             "收藏後並排比較再聯繫。"),
-            ("實務連結", "人資、使用者經驗、組織顧問的實習與專題。"),
-            ("出路", "工商企業人才甄選與開發、UX 研究、研究所。"),
+            ("社會心理學、人格心理學", "群際關係、權力、文化與情緒等主題。"),
+            ("研究方法", "問卷、實驗與社會網絡分析；統計與程式。"),
+            ("參與實驗室研究", "依研究興趣瀏覽此領域的全部教師，聯繫實驗室擔任研究助理。"),
+            ("實務經驗", "可透過實習接觸人力資源、使用者經驗或組織顧問等工作。"),
+            ("研究所與就業", "社會或人格心理學研究所，或相關產業。"),
         ],
         "directions": ["社會與人格"], "course_titles": [],
-        "careers": '社會／人格研究所、UX 與市場研究、公共政策與非營利組織。',
-        "talk_keywords": ['社會', '文化', '人格', '關係', '群際'],
+        "careers": "社會或人格心理學研究所、使用者經驗與市場研究、公共政策與非營利組織。",
+        "talk_keywords": ["社會", "文化", "人格", "關係", "群際"],
         "faq_q": "請問本系畢業生出路？",
     },
     {
         "id": "io", "name": "工商心理學",
-        "who": "關心組織、領導、職場健康與人才甄選的人",
-        "truth": "工商心理學是心理學進企業的正門：本土企業人事與組織、"
-                 "經營管理方式的研究，直接連到人資與顧問實務。",
+        "who": "關心組織、領導、職場健康與人才甄選。",
+        "truth": "工商心理學研究本土企業的人事、組織與經營管理方式，與人力資源及組織顧問實務直接相關。",
         "steps": [
-            ("社會／性格心理學", "人際、權力、文化與個體差異的地板。"),
-            ("組織心理學相關課程", "組織行為、人力資源管理、職場健康。"),
-            ("研究方法", "問卷設計、測量與統計；補資料分析程式。"),
-            ("進實驗室／實習", "從下方「這條路上的老師」挑選實驗室，"
-             "或到企業人資、使用者經驗部門實習。"),
-            ("出路", "人資、組織顧問、使用者經驗研究、工商研究所。"),
+            ("社會心理學、人格心理學", "人際、權力、文化與個體差異的基礎。"),
+            ("組織相關課程", "組織行為、人力資源管理與職場健康。"),
+            ("研究方法", "問卷設計、測量與統計；資料分析程式。"),
+            ("參與實驗室研究或實習", "依研究興趣聯繫實驗室，或到企業人資、使用者經驗部門實習。"),
+            ("研究所與就業", "工商心理或管理相關研究所，或人資、組織顧問等工作。"),
         ],
         "directions": ["工商"], "course_titles": [], "faq_q": "請問本系畢業生出路？",
-        "careers": "企業人資與人才開發、組織顧問、UX 研究、工商／管理研究所。",
+        "careers": "企業人力資源與人才發展、組織顧問、使用者經驗研究、工商心理或管理相關研究所。",
         "talk_keywords": ["組織", "領導", "職場", "人力", "管理"],
-    },    {
-        "id": "psychometrics", "name": "心理計量與測量",
-        "who": "想追問「量表量到的到底是什麼」的人",
-        "truth": "台大心理計量有深厚傳統：從測驗編製、試題反應理論，"
-                 "到質疑 Likert 量表能否支撐算術推論的數理心理學。",
-        "steps": [
-            ("微積分＋心理統計", "大一地板；心理統計實習用 R。"),
-            ("心理測驗", "古典測驗理論、現代測驗理論／IRT、因素分析。"),
-            ("數理方法", "心理學數理方法、進階統計與測量相關選修。"),
-            ("進實驗室", "從下方「這條路上的老師」依研究興趣挑選實驗室，"
-             "收藏後並排比較再聯繫。"),
-            ("研究所深造", "計量組與測驗統計相關研究所；出路含測驗機構、"
-             "教育評量、資料科學。"),
-        ],
-        "directions": ["心理計量"], "course_titles": [],
-        "careers": '測驗與評量機構、教育評量、資料科學、計量／統計研究所。',
-        "talk_keywords": ['測量', '量表', '計量', '測驗', 'IRT'],
-        "faq_q": "",
     },
     {
-        "id": "computational", "name": "計算與 AI 心理學",
-        "who": "想用模型、程式與 AI 理解行為的人",
-        "truth": "計算取向橫跨認知、神經、社會、發展與計量等領域：用數學模型、"
-                 "程式與資料分析回答心理學問題。系內沒有程式設計入門課，"
-                 "部分進階選修要求先修 Python，建議及早自學並跨系選課。",
+        "id": "psychometrics", "name": "計量心理學",
+        "who": "關心心理特質如何測量，以及測驗如何編製與檢驗。",
+        "truth": "本系計量心理學有長期傳統，研究範圍包括測驗編製、試題反應理論與數理心理學。",
         "steps": [
-            ("自學 Python", "NumPy、Matplotlib、pandas 基礎；這是所有前沿課的入場券。"),
-            ("統計與實驗地板", "心理統計（R 實習）、心理實驗法（PsychoPy）、"
-             "微積分與線性代數。"),
-            ("進階選修", "計算建模、資訊學與資料分析相關選修；"
-             "實際開課以當學期課程網為準。"),
-            ("進實驗室", "從下方「這條路上的老師」依研究興趣挑選實驗室，"
-             "收藏後並排比較再聯繫。"),
-            ("做出作品", "模型模擬、資料分析專題、公開程式碼——研究所申請最有力的證據。"),
+            ("微積分、心理統計", "大一的數學與統計基礎；心理統計實習使用 R。"),
+            ("心理測驗", "古典測驗理論、試題反應理論與因素分析。"),
+            ("數理方法", "心理學數理方法、進階統計與測量相關選修。"),
+            ("參與實驗室研究", "依研究興趣瀏覽此領域的全部教師，聯繫實驗室擔任研究助理。"),
+            ("研究所與就業", "計量或測驗統計相關研究所；測驗與評量機構、資料科學。"),
         ],
-        "directions": ["計算與資訊"],
-        "course_titles": [],
-        "careers": '計算心理學／認知科學研究所、AI 與資料科學產業、UX 研究、研究機構。',
-        "talk_keywords": ['AI', '模型', '計算', 'LLM', '機器學習', '人工智慧'],
-        "faq_q": "",
-    }
+        "directions": ["心理計量"], "course_titles": [],
+        "careers": "測驗與評量機構、教育評量、資料科學、計量或統計相關研究所。",
+        "talk_keywords": ["測量", "量表", "計量", "測驗", "IRT"], "faq_q": "",
+    },
+    {
+        "id": "computational", "name": "計算與資訊",
+        "who": "以數學模型、程式與資料分析研究心智與行為。",
+        "truth": "計算取向橫跨認知、神經、社會、發展與計量等領域。系內沒有程式設計入門課，"
+                 "部分進階選修要求先具備 Python 能力，建議及早自學或跨系選修。",
+        "steps": [
+            ("程式基礎", "Python（NumPy、pandas、Matplotlib）或 R 的資料處理與繪圖。"),
+            ("統計與實驗方法", "心理統計、心理實驗法，以及微積分與線性代數。"),
+            ("進階選修", "計算建模、資料分析相關選修；實際開課以當學期課程網為準。"),
+            ("參與實驗室研究", "依研究興趣瀏覽此領域的全部教師，聯繫實驗室擔任研究助理。"),
+            ("研究成果", "以模型模擬、資料分析專題或公開程式碼累積研究經驗。"),
+        ],
+        "directions": ["計算與資訊"], "course_titles": [],
+        "careers": "計算心理學或認知科學研究所、資料科學與人工智慧相關產業、使用者經驗研究、研究機構。",
+        "talk_keywords": ["AI", "模型", "計算", "LLM", "機器學習", "人工智慧"], "faq_q": "",
+    },
 ]
 
 FINDER = [
-    ("幫助人走出困境", "clinical", "臨床心理師之路：學士是起點，"
-     "臨床碩士、督導實習與證照考試才是完整路線。"),
-    ("理解大腦與意識", "cognitive", "認知與知覺：知覺、注意力、記憶、"
-     "意識與腦造影。"),
-    ("從身體與神經看行為", "neuroscience", "生物與神經科學：情緒、記憶與行為的"
-     "神經機制。"),
-    ("陪孩子長大", "development", "發展與教育：嬰幼兒語言、親子關係、"
-     "青少年發展與司法實務。"),
-    ("理解人際與文化", "social", "社會與人格：華人關係、文化、群際與人格。"),
-    ("讓組織與職場更好", "io", "工商心理學：領導、組織行為、職場健康與人才甄選。"),
-    ("追問測量本身", "psychometrics", "心理計量：量表量到的是什麼、"
-     "測驗如何編製與檢驗。"),
-    ("用模型與 AI 理解行為", "computational", "計算與 AI 心理學：以模型、"
-     "程式與資料分析研究心智。"),
+    ("心理困擾的評估與治療", "clinical", "臨床心理學：大學部是起點，之後需要臨床心理碩士、實習與心理師考試。"),
+    ("大腦、意識與知覺", "cognitive", "認知與知覺：知覺、注意、記憶、意識與腦造影。"),
+    ("情緒與記憶的神經機制", "neuroscience", "生物與神經：情緒、記憶與行為的神經機制。"),
+    ("兒童與青少年發展", "development", "發展心理學：嬰幼兒語言、親子關係與青少年發展。"),
+    ("人際關係與文化", "social", "人格與社會心理學：人際關係、文化、群際與人格。"),
+    ("組織與職場", "io", "工商心理學：領導、組織行為、職場健康與人才甄選。"),
+    ("心理測量與測驗", "psychometrics", "計量心理學：測驗編製、試題反應理論與數理方法。"),
+    ("數學模型與人工智慧", "computational", "計算與資訊：以模型、程式與資料分析研究心智與行為。"),
+]
+
+# Psychologist and related professions in Taiwan (心理師法、醫師法).
+LICENSURE = [
+    ("臨床心理師", "取得臨床心理相關碩士以上學位並完成至少一年實習，通過專門職業及技術人員高等考試。",
+     "心理衡鑑、心理治療；於醫療機構、心理治療所等場所執業。"),
+    ("諮商心理師", "取得諮商心理相關碩士以上學位並完成至少一年實習，通過專門職業及技術人員高等考試。",
+     "心理諮商與心理治療；於學校、心理諮商所、社區機構等場所執業。"),
+    ("精神科醫師", "醫學系畢業取得醫師資格後，完成精神科住院醫師訓練並取得專科醫師證書。",
+     "精神疾病的診斷與藥物治療。"),
+    ("學校專任輔導教師", "依教師資格與學生輔導法相關規定取得資格。",
+     "各級學校的學生輔導工作。"),
 ]
 
 
@@ -900,271 +755,6 @@ def upcoming(data: dict, today: str) -> list[tuple[str, dict]]:
                                        or x[1].get("date") or ""))
 
 
-def finder_html() -> str:
-    chips = "".join(
-        f'<button class="chip" data-path="{pid}" data-desc="{esc(desc)}">{esc(label)}</button>'
-        for label, pid, desc in FINDER)
-    styles = [("陪人、做實務", "people"), ("做研究、進實驗室", "lab"),
-              ("做產品與資料", "product"), ("還不確定，先探索", "explore")]
-    style_chips = "".join(
-        f'<button class="chip" data-style="{k}">{esc(label)}</button>'
-        for label, k in styles)
-    return f"""<div class="finder"><div class="eyebrow">引導式方向探索</div>
-<h2 class="serif">兩個問題，找到你的方向。</h2>
-<p>不用先懂心理學的分類。回答你真正在乎的問題與想過的生活，
-我們把領域、老師和路徑排給你。</p>
-<div class="quiz-q">1. 你關心什麼問題？</div>
-<div class="chips" role="group" aria-label="關心的問題">{chips}</div>
-<div class="quiz-q">2. 你想怎麼工作？</div>
-<div class="chips" role="group" aria-label="工作方式">{style_chips}</div>
-<div class="finder-result" id="finder-result" aria-live="polite">選完兩個問題，這裡會出現你的下一步。</div></div>
-<script>
-(function(){{let path=null,desc='',style=null;
-const styleText={{people:'你的下一步：先看這條路的實務長路與實習節點，再找有實務連結的老師。',
-lab:'你的下一步：直接看這條路上的老師與實驗室，收藏 2-3 位比較研究興趣。',
-product:'你的下一步：補程式與資料能力，把領域知識做成作品與專題。',
-explore:'你的下一步：先讀路徑總覽與相關演講，用一個學期探索再決定。'}};
-function render(){{const box=document.getElementById('finder-result');
- if(!path){{box.textContent='先選第 1 題：你關心什麼問題？';return;}}
- box.innerHTML='<p style="margin:0 0 8px">'+desc+'</p>'
-  +(style?'<p style="margin:0 0 12px">'+styleText[style]+'</p>':'')
-  +'<a href="paths.html#'+path+'">看完整路徑（先修鏈・老師・出路）→</a>'
-  +'&nbsp;&nbsp;<a href="paths.html#'+path+'-teachers">這條路上的全部老師 →</a>';}}
-document.querySelectorAll('.chip[data-path]').forEach(c=>c.addEventListener('click',()=>{{
- document.querySelectorAll('.chip[data-path]').forEach(x=>x.classList.remove('on'));
- c.classList.add('on');path=c.dataset.path;desc=c.dataset.desc;render();}}));
-document.querySelectorAll('.chip[data-style]').forEach(c=>c.addEventListener('click',()=>{{
- document.querySelectorAll('.chip[data-style]').forEach(x=>x.classList.remove('on'));
- c.classList.add('on');style=c.dataset.style;render();}}));
-}})();
-</script>"""
-
-
-def spotlight_html(data: dict, today: str, k: int = 4) -> str:
-    """Daily teacher spotlight with equal exposure.
-
-    Teachers are put in a fixed order (by id hash, not by name or rank) and
-    the visible window advances k slots per day, so over one cycle of
-    ceil(n/k) days every teacher is featured the same number of times. The
-    static HTML shows the build day's window; JS recomputes for the visitor's
-    day so a stale build still rotates.
-    """
-    import hashlib
-    fac = sorted(data.get("faculty", []),
-                 key=lambda f: hashlib.sha256(fac_slug(f).encode()).hexdigest())
-    if not fac:
-        return ""
-    cards = [mini_card(f) for f in fac]
-    n = len(cards)
-    from datetime import date as _d
-    day = _d.fromisoformat(today).toordinal()
-    cycle = -(-n // k)
-    start = (day % cycle) * k
-    initial = "".join(cards[(start + i) % n] for i in range(min(k, n)))
-    payload = json.dumps(cards, ensure_ascii=False).replace("</", "<\\/")
-    return (f'<div class="spot"><h2>今日認識的老師</h2>'
-            f'<p class="hint">每天輪替 {k} 位，{cycle} 天內 {n} 位老師都會出現同樣次數。</p>'
-            f'<div class="spot-grid" id="spotlight" data-k="{k}">{initial}</div>'
-            f'<script type="application/json" id="spotlight-data">{payload}</script>'
-            f'<a class="more" href="people.html">看全部 {n} 位老師 →</a></div>')
-
-
-def home_page(data: dict, base: str, today: str) -> str:
-    fac = data.get("faculty", [])
-    up = upcoming(data, today)[:5]
-    latest = sorted_items(data, "news")[:4]
-    finder = finder_html()
-    up_rows = "".join(item_row(c, r) for c, r in up) or \
-        '<p class="empty">目前沒有已排定的未來活動。</p>'
-    news_rows = "".join(item_row("news", r) for r in latest)
-    n_pages = len(data.get("section_pages", [])) + len(data.get("resources", []))
-    body = f"""
-<div class="wrap hero"><div class="hero-band">
- <div>
- <div class="eyebrow">國立臺灣大學心理學系・非官方資訊站</div>
- <h1 class="serif">AI 時代下，<br><span class="hl">身體、心靈與文化</span><br>的整合。</h1>
- <div class="pillars"><span>身體：腦與神經</span><span>心靈：認知、情緒與發展</span>
- <span>文化：人際、社會與組織</span><span>方法：測量、模型與 AI</span></div>
- <p class="lede">台大心理系的老師、實驗室、課程、演講、表單與系所資訊，
- 全部整理在這裡。依你要完成的事情找資料，不需要再回官網逐頁翻找。</p>
- <div class="hero-cta"><a class="btn yellow" href="start.html">我想讀心理系</a>
- <a class="btn light" href="people.html">找老師與實驗室</a>
- <a class="btn ghost" href="resources.html">表單與截止日</a></div>
- </div>
- {spotlight_html(data, today)}
-</div>
- <div class="stats">
-  <div class="stat"><b>{len(fac)}</b><span>位老師的研究興趣、課程與著作</span></div>
-  <div class="stat"><b>{len(data.get('talks', []))}</b><span>場演講紀錄（2013 年起）</span></div>
-  <div class="stat"><b>{len(data.get('awards', [])) + len(data.get('news', []))}</b><span>筆榮譽與消息</span></div>
-  <div class="stat"><b>{len(data.get('sections', []))}</b><span>個官網欄目，含 {n_pages} 個子頁面全文</span></div>
- </div>
-</div>
-<div class="wrap"><section class="block">{finder}</section></div>
-<div class="wrap"><section class="block">
- <div class="eyebrow">依你的身分</div><h2 class="serif">你想完成什麼事？</h2>
- <p class="sub">每一種使用者進站後，都能在三十秒內找到下一步。</p>
- <div class="grid c3">
-  <div class="card"><h3>高中生與家長</h3><p>心理系在學什麼、畢業後做什麼、臨床心理師需要走哪些步驟，以及各種入學管道。</p><a class="go" href="start.html">從這裡開始 →</a></div>
-  <div class="card"><h3>想找指導教授的人</h3><p>{len(fac)} 位老師的研究興趣、授課、學經歷與著作，可依領域篩選、收藏並排比較。</p><a class="go" href="people.html">找老師與實驗室 →</a></div>
-  <div class="card"><h3>在學學生</h3><p>表單、法規、獎學金與修業規定整理成可搜尋的資源庫，截止日自動倒數。</p><a class="go" href="student.html">在學生專區 →</a></div>
-  <div class="card"><h3>規劃修課方向的人</h3><p>八條領域路徑，各自整理先修順序、相關課程、出路與該領域的全部老師。</p><a class="go" href="paths.html">課程與路徑 →</a></div>
-  <div class="card"><h3>想了解系所的人</h3><p>系史、發展年表、行政人員、實驗室、儀器、系友與活動，官網每個欄目都有完整內容。</p><a class="go" href="about.html">系所資訊 →</a></div>
-  <div class="card"><h3>校友與公眾</h3><p>演講、榮譽與系上消息逐筆在本站閱讀，演講紀錄可回溯至 2013 年。</p><a class="go" href="updates.html">系上動態 →</a></div>
- </div></section></div>
-<div class="wrap"><section class="block">
- <div class="eyebrow">即將發生</div><h2 class="serif">近期活動與截止日</h2>
- <p class="sub">演講與有截止日的消息依時間排序，倒數天數自動計算。</p>
- <div class="list">{up_rows}</div>
- <p style="margin-top:18px"><a class="btn light" href="updates.html">全部動態與行事曆 →</a></p>
-</section></div>
-<div class="wrap"><section class="block">
- <div class="eyebrow">最新消息</div><h2 class="serif">系上最近公告</h2>
- <div class="list">{news_rows}</div>
-</section></div>"""
-    return page(base, "index.html", "台大心理系老師、實驗室、課程路徑與演講地圖",
-                "非官方整理的台大心理系資訊站：依任務找老師與實驗室、課程路徑、"
-                "表單截止日、演講、榮譽與完整系所資訊。", body,
-
-                jsonld={"@context": "https://schema.org", "@type": "WebSite",
-                        "name": f"{SITE_NAME}（非官方）", "url": base + "/",
-                        "description": "非官方學生專案，與台大心理系無隸屬關係"})
-
-
-def start_page(data: dict, base: str) -> str:
-    faq = {q.get("question"): q for q in data.get("faq", [])}
-    def faq_card(qtext: str) -> str:
-        q = faq.get(qtext)
-        if not q:
-            return ""
-        return (f'<div class="card"><h3>{esc(qtext)}</h3>'
-                f'<p>{esc(q.get("excerpt"))}</p>{src_line(q)}</div>')
-    admissions = clean_lines(section_by_title(data, "招生資訊"))
-    adm = "".join(f"<p>{esc(x)}</p>" for x in admissions)
-    body = pagehead("我想讀心理系", "先講真相，再談夢想。",
-                    "心理系不是讀心術，也不是心理醫生的直達車。"
-                    "這一頁把適配、臨床長路、畢業出路與入學管道一次講清。")
-    body += subnav([("適不適合", "#fit"), ("臨床真相", "#clinical-truth"),
-                    ("畢業出路", "#careers"), ("怎麼入學", "#admission"),
-                    ("常見問題", "#faq")])
-    body += f"""<div class="wrap">
-<section class="block" id="fit"><h2 class="serif">你適不適合？</h2>
-<p class="sub">三個問題，比任何人格測驗都準。</p>
-<div class="grid c3">
-<div class="card"><h3>你喜歡追問證據嗎？</h3><p>心理學是實驗科學：統計、實驗設計、
-測量理論是地板。喜歡「憑什麼這樣說」的人會如魚得水。</p></div>
-<div class="card"><h3>你能接受長路嗎？</h3><p>想當臨床心理師要碩士＋實習＋證照；
-想做研究通常也要研究所。大學部是起點，不是終點。</p></div>
-<div class="card"><h3>你願意主動探索嗎？</h3><p>各領域都有實驗室與進階課程，
-但選課規劃、聯繫老師與加入研究都需要自己主動。</p></div>
-</div><div style="margin-top:26px">{finder_html()}</div></section>
-<section class="block" id="clinical-truth"><h2 class="serif">臨床的真相</h2>
-<p class="sub">台灣沒有「心理醫生」職稱；精神科醫師是醫學系出身。
-心理系畢業要接續取得臨床心理碩士學位，才有資格參加臨床心理師證照考試。</p>
-<div class="grid c2">{faq_card("心理系出來是能當心理醫生嗎？")}
-<div class="card"><h3>完整長路長什麼樣？</h3><p>學士打底→臨床碩士→督導實習→
-證照考試→執業。我們把每一步與對應老師排成一條路。</p>
-<a class="go" href="paths.html#clinical">看臨床路徑 →</a></div></div></section>
-<section class="block" id="careers"><h2 class="serif">畢業之後呢？</h2>
-<p class="sub">系上 FAQ 的原話：大學部畢業生繼續深造逾五成；
-「目前社會並無任何專業純粹為心理系大學畢業生設計」——
-但很多職業需要心理學知識。</p>
-<div class="grid c3">
-<div class="card"><h3>繼續深造</h3><p>臨床、認知神經、計量、發展、工商等研究所；
-出國交換與研究實習是常見加分項。</p><a class="go" href="paths.html">八條路徑 →</a></div>
-<div class="card"><h3>工商與 UX</h3><p>人才甄選、人力潛能開發、產品推廣、
-人因工程與使用者經驗研究。</p><a class="go" href="paths.html#social">社會與工商路徑 →</a></div>
-<div class="card"><h3>研究與教育</h3><p>研究助理、助教與教育研究；
-研究方法、統計與資料分析能力是各領域共通的基礎。</p>
-<a class="go" href="paths.html">各領域路徑 →</a></div>
-</div><div style="margin-top:18px">{faq_card("請問本系畢業生出路？")}</div></section>
-<section class="block" id="admission"><h2 class="serif">怎麼入學？</h2>
-<div class="prose">{adm or '<p>大學部與研究所入學管道整理中。</p>'}</div>
-<p><a class="btn" href="resources.html?q=招生">招生相關表單與規定</a>
-<a class="btn light" href="about.html">認識這個系</a></p></section>
-<section class="block" id="faq"><h2 class="serif">常見問題</h2>
-<div class="grid c2">
-{''.join(faq_card(q.get('question')) for q in data.get('faq', []))}
-</div></section></div>"""
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
-              "mainEntity": [{"@type": "Question", "name": q.get("question"),
-                              "acceptedAnswer": {"@type": "Answer",
-                                                 "text": q.get("excerpt", "")}}
-                             for q in data.get("faq", [])]}
-    return page(base, "start.html", "我想讀台大心理系：適配、臨床真相、畢業出路與入學",
-                "高中生與家長指南：台大心理系適不適合、臨床心理師長路、"
-                "畢業出路與入學管道。", body, jsonld=faq_ld)
-
-
-FIELD_COLORS = {"臨床": "#e63b2e", "認知與知覺": "#2138e6", "生物與神經": "#19b98a",
-                "發展": "#ffb81c", "社會與人格": "#6c3df4", "工商": "#ff7a1a",
-                "心理計量": "#0ea5b7", "計算與資訊": "#101828"}
-
-
-def network_html(data: dict) -> str:
-    """Clickable field network: node size = faculty count, click filters."""
-    import math
-    fac = data.get("faculty", [])
-    counts: dict[str, int] = {}
-    for f in fac:
-        for d in directions_of(f):
-            counts[d] = counts.get(d, 0) + 1
-    fields = sorted(counts, key=lambda d: -counts[d])
-    cx, cy, radius = 400, 240, 165
-    nodes, edges = [], []
-    for i, field in enumerate(fields):
-        ang = 2 * math.pi * i / max(len(fields), 1) - math.pi / 2
-        x, y = cx + radius * math.cos(ang), cy + radius * math.sin(ang)
-        r = 26 + min(counts[field], 14)
-        color = FIELD_COLORS.get(field, "#2138e6")
-        edges.append(f'<line class="edge" x1="{cx}" y1="{cy}" x2="{x:.0f}" y2="{y:.0f}"/>')
-        nodes.append(
-            f'<a class="node" href="people.html?direction={esc(field)}" '
-            f'aria-label="{esc(field)}，{counts[field]} 位老師">'
-            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{color}"/>'
-            f'<text x="{x:.0f}" y="{y-2:.0f}" text-anchor="middle">{esc(field)}</text>'
-            f'<text x="{x:.0f}" y="{y+17:.0f}" text-anchor="middle" '
-            f'style="font-size:13px;opacity:.9">{counts[field]} 位</text></a>')
-    return f"""<div class="network"><div class="eyebrow" style="color:var(--amber)">領域關係圖</div>
-<h2 class="serif" style="color:#fff;margin:6px 0">八個領域，一張地圖。</h2>
-<p class="network-hint">圓圈大小＝老師人數（含跨領域）。點任一領域，直接篩選該領域老師；
-鍵盤 Tab 也可操作。</p>
-<svg viewBox="0 0 800 480" role="img" aria-label="研究領域關係圖">
-{''.join(edges)}
-<circle cx="{cx}" cy="{cy}" r="46" fill="#fff"/>
-<text x="{cx}" y="{cy-2}" text-anchor="middle" style="fill:#0d1220">台大</text>
-<text x="{cx}" y="{cy+18}" text-anchor="middle" style="fill:#0d1220">心理系</text>
-{''.join(nodes)}</svg>
-<div class="fieldchips">{''.join(f'<a href="people.html?direction={esc(fd)}" style="background:{FIELD_COLORS.get(fd, "#2138e6")}">{esc(fd)} {counts[fd]}</a>' for fd in fields)}</div></div>"""
-
-
-
-def people_page(data: dict, base: str, slug: str = "people.html") -> str:
-    fac = rank_sorted(data.get("faculty", []))
-    dirs = sorted({d for f in fac for d in directions_of(f)})
-    titles = [r for _, r in ROLE_BY_PATH if any(role_of(f) == r for f in fac)]
-    dir_opts = "".join(f'<option value="{esc(d)}">{esc(d)}</option>' for d in dirs)
-    title_opts = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in titles)
-    cards = "".join(person_card(f) for f in fac)
-    body = pagehead("找老師與實驗室", "誰在研究你關心的問題？",
-                    f"{len(fac)} 位老師的研究興趣、課程、著作與實驗室連結，"
-                    "可依領域與身分篩選、關鍵字搜尋、收藏並排比較。")
-    body += f"""<div class="wrap"><section class="block">{network_html(data)}</section>
-<div class="toolbar">
-<input type="search" id="f-q" placeholder="搜尋關鍵字：意識、AI、創傷、測量…">
-<select data-filter="direction"><option value="">全部領域</option>{dir_opts}</select>
-<select data-filter="title"><option value="">全部身分（專任、合聘、兼任…）</option>{title_opts}</select>
-<span class="count" id="f-count"></span></div>
-<div class="people" data-sort-stroke>{cards}</div>
-<div class="notice">老師依官網慣例排列：先依聘任類別（專任、合聘、兼任、名譽等），再依職等，同職等依姓名筆畫，沒有其他加權。找不到方向？先用首頁的<a href="index.html">引導式選擇</a>，
-或看<a href="paths.html">八條課程路徑</a>各自對應的全部老師。
-收藏老師後，頁面下方會出現比較入口，比較連結可分享。</div>
-</div>"""
-    return page(base, slug, "台大心理系老師與實驗室：依領域找指導教授",
-                "40 位台大心理系老師的研究興趣、課程、著作與實驗室，"
-                "可篩選、收藏與比較。", body)
-
-
 def pathway_teachers(data: dict, path: dict) -> list[dict]:
     """Every teacher whose primary or secondary field matches (no cap)."""
     out = []
@@ -1198,196 +788,6 @@ def course_catalog(data: dict) -> list[dict]:
         e["verified"] = verified.get(title)
         out.append(e)
     return sorted(out, key=lambda e: e["title"])
-
-
-def course_row(e: dict, prefix: str = "") -> str:
-    teachers = "、".join(
-        f'<a href="{prefix}faculty/{esc(fac_slug(f))}.html">{esc(zh_name(f))}</a>'
-        for f in e["teachers"])
-    v = e.get("verified") or {}
-    extra = ""
-    if v:
-        extra = (f'<p>{esc(v.get("overview_excerpt"))}（{esc(v.get("requirement"))}・'
-                 f'{esc(v.get("credits"))} 學分・{esc(v.get("semester"))}）</p>')
-    search = " ".join([e["title"], " ".join(zh_name(f) for f in e["teachers"]),
-                       " ".join(e["directions"])])
-    return (f'<div class="row" data-search="{esc(search)}" '
-            f'data-direction="{esc("|".join(e["directions"]))}">'
-            f'<div class="when">{esc("、".join(e["directions"][:2]))}</div><div>'
-            f'<h3>{esc(e["title"])}</h3><p>授課老師：{teachers}</p>{extra}</div></div>')
-
-
-def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
-    catalog = course_catalog(data)
-    sections = []
-    for path in PATHWAYS:
-        steps = "".join(
-            f'<div class="step"><b class="num">{i+1}</b><h4>{esc(t)}</h4><p>{esc(d)}</p></div>'
-            for i, (t, d) in enumerate(path["steps"]))
-        teachers = pathway_teachers(data, path)
-        kws = path.get("talk_keywords") or []
-        rel_talks = [t for t in sorted_items(data, "talks")
-                     if any(k.lower() in (t.get("title") or "").lower() for k in kws)][:4]
-        talks_html = ""
-        if rel_talks:
-            talks_html = ('<h3>相關演講</h3><div class="list">'
-                          + "".join(item_row("talks", t) for t in rel_talks) + "</div>")
-        careers_html = (f'<div class="fact" style="margin:18px 0"><h4>畢業出路／研究所方向</h4>'
-                        f'<p>{esc(path.get("careers"))}</p></div>'
-                        if path.get("careers") else "")
-        tcards = "".join(mini_card(f) for f in teachers)
-        course_rows = "".join(
-            course_row(e) for e in catalog
-            if set(e["directions"]) & set(path["directions"]))
-        sections.append(f"""<section class="block" id="{path['id']}">
-<div class="eyebrow">路徑</div><h2 class="serif">{esc(path['name'])}</h2>
-<p class="sub">{esc(path['who'])}</p>
-<div class="notice">{esc(path['truth'])}</div>
-<div class="steps">{steps}</div>
-{f'<h3>這個領域老師開授的課程</h3><div class="list">{course_rows}</div>' if course_rows else ''}
-{careers_html}{talks_html}
-<h3 id="{path['id']}-teachers">這條路上的老師（共 {len(teachers)} 位，依職等排列）</h3>
-<div class="minis" data-sort-stroke>{tcards}</div>
-<p style="margin-top:16px"><a class="btn light" href="people.html?direction={esc(path['directions'][0])}">
-在老師頁篩選{esc(path['directions'][0])} →</a></p></section>""")
-    dir_opts = "".join(f'<option value="{esc(d)}">{esc(d)}</option>'
-                       for d in sorted({d for e in catalog for d in e["directions"]}))
-    all_courses = "".join(course_row(e) for e in catalog)
-    body = pagehead("課程與路徑", "八條路，先選方向再選課。",
-                    "每條路整理先修順序、該領域老師開授的課程、畢業出路，"
-                    "以及該領域的全部老師。")
-    body += subnav([(p["name"], f"#{p['id']}") for p in PATHWAYS]
-                   + [("全部課程", "#courses")])
-    body += '<div class="wrap">' + "".join(sections)
-    body += f"""<section class="block" id="courses"><h2 class="serif">全部課程（{len(catalog)} 門）</h2>
-<p class="sub">依每位老師官方頁面的「教授課程」彙整，可依課名、老師或領域搜尋。
-各學期實際開課時間與教室請查詢臺大課程網（課程網 robots.txt 禁止爬取，本站不繞過）。</p>
-<div class="toolbar"><input type="search" id="f-q" placeholder="搜尋課名或老師…">
-<select data-filter="direction"><option value="">全部領域</option>{dir_opts}</select>
-<span class="count" id="f-count"></span></div>
-<div class="list">{all_courses}</div>
-<p style="margin-top:14px"><a class="btn light" href="https://course.ntu.edu.tw/" rel="noopener">到臺大課程網查當學期開課 →</a></p></section></div>"""
-    return page(base, slug, "台大心理系課程與八條領域路徑",
-                "八條領域路徑：臨床、認知與知覺、生物與神經、發展、社會與人格、"
-                "工商、心理計量、計算與 AI，含先修順序、課程與各領域全部老師。", body)
-
-
-def resources_page(data: dict, base: str, today: str) -> str:
-    resources = derive_resources(data)
-    cats = sorted({r.get("category") for r in resources if r.get("category")})
-    auds = sorted({r.get("audience") for r in resources if r.get("audience")})
-    cat_opts = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in cats)
-    aud_opts = "".join(f'<option value="{esc(a)}">{esc(a)}</option>' for a in auds)
-    cards = []
-    for r in resources:
-        downloads = r.get("downloads") or []
-        dl = "".join(f'<a class="btn light" href="{esc(d.get("url"))}" rel="noopener">'
-                     f'下載：{esc(d.get("text") or "檔案")}</a> ' for d in downloads[:3])
-        summary = r.get("summary") or " ".join((r.get("body_lines") or [])[:1])
-        search = " ".join([r.get("title", ""), r.get("category", ""),
-                           r.get("audience", ""), summary])
-        cards.append(f"""<div class="card" data-search="{esc(search)}"
- data-category="{esc(r.get('category'))}" data-audience="{esc(r.get('audience'))}">
- <span class="tag">{esc(r.get('category'))}</span><span class="tag yellow">{esc(r.get('audience'))}</span>
- <h3><a href="resources/{esc(r.get('id'))}.html">{esc(r.get('title'))}</a></h3>
- <p>{esc(summary[:160])}</p><p>{dl}<a class="go" href="resources/{esc(r.get('id'))}.html">看說明 →</a></p>
- {src_line(r)}</div>""")
-    up = upcoming(data, today)
-    cal = "".join(item_row(c, r) for c, r in up) or \
-        '<p class="empty">目前沒有未來日期的活動或截止日。</p>'
-    body = pagehead("重要日期與表單", "在學學生的一站式櫃檯。",
-                    f"{len(resources)} 筆表單、法規、獎學金與修業規定，"
-                    "依分類與適用對象搜尋；即將到來的演講與截止日附倒數。")
-    body += subnav([("即將到期／發生", "#calendar"), ("資源庫", "#library")])
-    body += f"""<div class="wrap">
-<section class="block" id="calendar"><h2 class="serif">即將發生</h2>
-<p class="sub">演講日期與消息截止日，依時間排序。</p>
-<div class="list">{cal}</div></section>
-<section class="block" id="library"><h2 class="serif">資源庫</h2>
-<div class="toolbar"><input type="search" id="f-q" placeholder="搜尋表單、法規、獎學金…">
-<select data-filter="category"><option value="">全部分類</option>{cat_opts}</select>
-<select data-filter="audience"><option value="">全部對象</option>{aud_opts}</select>
-<span class="count" id="f-count"></span></div>
-<div class="grid c3">{''.join(cards)}</div></section></div>"""
-    return page(base, "resources.html", "台大心理系表單、法規、獎學金與重要日期",
-                "可搜尋的資源庫：表單、法規、獎學金、修業規定與截止日倒數。",
-                body)
-
-
-def updates_page(data: dict, base: str, today: str) -> str:
-    up = upcoming(data, today)
-    cal_parts, last_month = [], ""
-    for cat, rec in up:
-        d = detail_of(rec).get("deadline") or rec.get("date") or ""
-        month = d[:7]
-        if month != last_month:
-            cal_parts.append(f'<h3 class="cal-month serif">{esc(month)}</h3>')
-            last_month = month
-        cal_parts.append(item_row(cat, rec))
-    years = sorted({(r.get("date") or "")[:4]
-                    for cat in CATEGORIES for r in data.get(cat, [])
-                    if r.get("date")}, reverse=True)
-    year_opts = "".join(f'<option value="{y}">{y}</option>' for y in years)
-    cat_opts = "".join(f'<option value="{c}">{label}</option>'
-                        for c, label in CATEGORIES.items())
-    all_rows = []
-    for cat in CATEGORIES:
-        for rec in sorted_items(data, cat):
-            all_rows.append((rec.get("date") or "", item_row(cat, rec)))
-    all_rows.sort(key=lambda x: x[0], reverse=True)
-    body = pagehead("系上動態", "演講、榮譽與消息，在本站讀完。",
-                    "逐筆本站詳細頁：內文、地點、時間與截止資訊；"
-                    "歷史演講回溯至 2013 年，可依年份與關鍵字搜尋。")
-    body += subnav([("時間軸", "#timeline"), ("行事曆", "#calendar"), ("全部紀錄", "#archive"),
-                    ("演講", "talks.html"), ("榮譽", "awards.html"),
-                    ("最新消息", "news.html")])
-    # Timeline: most recent 40 records grouped by year
-    recent = []
-    for cat in CATEGORIES:
-        recent += [(r.get("date") or "", cat, r) for r in data.get(cat, []) if r.get("date")]
-    recent.sort(key=lambda x: x[0], reverse=True)
-    tl_parts, last_year = [], ""
-    for dstr, cat, rec in recent[:40]:
-        if dstr[:4] != last_year:
-            tl_parts.append(f'<div class="tl-year serif">{esc(dstr[:4])}</div>')
-            last_year = dstr[:4]
-        tl_parts.append(
-            f'<div class="tl-item"><div class="when">{esc(dstr)}・{esc(CATEGORIES[cat])}</div>'
-            f'<h3><a href="{item_path(cat, rec)}">{esc(rec.get("title"))}</a></h3></div>')
-    timeline = "".join(tl_parts)
-    body += f"""<div class="wrap">
-<section class="block" id="timeline"><h2 class="serif">時間軸</h2>
-<p class="sub">最近的演講、榮譽與消息，沿時間往下讀；完整歷史在下方搜尋。</p>
-<div class="timeline">{timeline}</div></section>
-<section class="block" id="calendar"><h2 class="serif">行事曆</h2>
-{''.join(cal_parts) or '<p class="empty">目前沒有未來活動。</p>'}</section>
-<section class="block" id="archive"><h2 class="serif">全部紀錄</h2>
-<div class="toolbar"><input type="search" id="f-q" placeholder="搜尋講者、主題、老師姓名…">
-<select data-filter="category"><option value="">全部類型</option>{cat_opts}</select>
-<select data-filter="year"><option value="">全部年份</option>{year_opts}</select>
-<span class="count" id="f-count"></span></div>
-<div class="list">{''.join(r for _, r in all_rows)}</div></section></div>"""
-    return page(base, "updates.html", "台大心理系演講、榮譽與最新消息",
-                "系上動態行事曆與歷史紀錄：演講、榮譽、消息逐筆本站詳細頁。",
-                body)
-
-
-def listing_page(data: dict, base: str, cat: str) -> str:
-    label = CATEGORIES[cat]
-    recs = sorted_items(data, cat)
-    years = sorted({(r.get("date") or "")[:4] for r in recs if r.get("date")},
-                   reverse=True)
-    year_opts = "".join(f'<option value="{y}">{y}</option>' for y in years)
-    rows = "".join(item_row(cat, r) for r in recs)
-    body = pagehead(label, f"{label}，逐筆在本站讀。",
-                    f"共 {len(recs)} 筆；點標題進本站詳細頁看內文、地點與時間。")
-    body += f"""<div class="wrap"><div class="toolbar">
-<input type="search" id="f-q" placeholder="搜尋{label}…">
-<select data-filter="year"><option value="">全部年份</option>{year_opts}</select>
-<span class="count" id="f-count"></span></div>
-<div class="list">{rows}</div></div>"""
-    return page(base, f"{cat}.html", f"台大心理系{label}",
-                f"台大心理系{label}紀錄，逐筆本站詳細頁。", body)
 
 
 def section_slug(sec: dict) -> str:
@@ -1486,21 +886,21 @@ def section_page(data: dict, base: str, sec: dict) -> str:
         rows.append(f'<div class="row"><div class="when">{esc(r.get("date") or r.get("category") or "")}</div>'
                     f'<div><h3><a href="{href}">{esc(r.get("title"))}</a></h3>'
                     f'{f"<p>{esc(first)}</p>" if first else ""}</div></div>')
-    kids_html = (f'<section class="block"><h2 class="serif">本欄目的全部頁面（{len(rows)}）</h2>'
+    kids_html = (f'<section class="block"><h2>本欄目的全部頁面（{len(rows)}）</h2>'
                  f'<div class="list">{"".join(rows)}</div></section>') if rows else ""
     if sec.get("title") == "行政人員":
         prose = ""
     body = f"""<div class="wrap">
 <div class="pagehead"><span class="tag">{esc(sec.get('group'))}</span>
-<h1 class="serif">{esc(sec.get('title'))}</h1>{src_line(sec)}</div>
+<h1>{esc(sec.get('title'))}</h1>{src_line(sec)}</div>
 {f'<div class="prose">{prose}</div>' if prose else ''}{extra}
 {links_html(sec.get('links'), sec.get('downloads'))}
 {kids_html}
-<p style="margin-top:24px"><a class="btn light" href="../about.html#directory">回系所資訊總覽 →</a></p>
+<p style="margin-top:24px"><a href="../about.html#directory">回官網全部欄目</a></p>
 </div>"""
     return page(base, section_slug(sec), f"{sec.get('title')}｜{sec.get('group')}",
-                (lines[0][:120] if lines else f"台大心理系{sec.get('title')}。"),
-                body, prefix="../")
+                (lines[0][:120] if lines else f"臺大心理學系{sec.get('title')}。"),
+                body, prefix="../", crumbs=[(sec.get("group") or "", ""), (sec.get("title") or "", "")])
 
 
 def subpage_page(data: dict, base: str, sp: dict) -> str:
@@ -1509,242 +909,933 @@ def subpage_page(data: dict, base: str, sp: dict) -> str:
              and str(x).strip() not in cells]
     prose = "".join(f"<p>{esc(x)}</p>" for x in lines)
     sec = next((x for x in data.get("sections", []) if x.get("title") == sp.get("section")), None)
-    back = (f'<a class="btn light" href="../../{section_slug(sec)}">回「{esc(sec.get("title"))}」→</a>'
+    back = (f'<a href="../../{section_slug(sec)}">回「{esc(sec.get("title"))}」</a>'
             if sec else "")
     body = f"""<div class="wrap">
 <div class="pagehead"><span class="tag">{esc(sp.get('group'))}</span><span class="tag yellow">{esc(sp.get('section'))}</span>
-<h1 class="serif" style="font-size:clamp(28px,4.2vw,46px)">{esc(sp.get('title'))}</h1>
+<h1>{esc(sp.get('title'))}</h1>
 {f'<p>{esc(sp.get("date"))}</p>' if sp.get('date') else ''}{src_line(sp)}</div>
 {f'<div class="prose">{prose}</div>' if prose else ''}{tables_html(sp.get('tables'))}
 {links_html(sp.get('links'), sp.get('downloads'))}
 <p style="margin-top:24px">{back}</p></div>"""
     return page(base, subpage_slug(sp), sp.get("title") or "系所資訊",
-                (lines[0][:120] if lines else f"台大心理系{sp.get('section')}。"),
-                body, prefix="../../")
+                (lines[0][:120] if lines else f"臺大心理學系{sp.get('section')}。"),
+                body, prefix="../../", crumbs=[(sp.get("section") or "", "info/" + str(sec.get("id")) + ".html" if sec else ""), ((sp.get("title") or "")[:30], "")])
+
+
+
+# ---------------------------------------------------------------------------
+# Localisation. Chinese is the source language. Other languages translate the
+# interface and this site's own explanatory text; crawled official records
+# (announcements, talks, teacher CVs) stay in the original Chinese and are
+# marked as such. Missing keys fall back to Chinese.
+# ---------------------------------------------------------------------------
+from atlas.i18n import LANGS, TR, JS_T  # noqa: E402
+
+_LANG = ["zh"]
+TRANSLATED = {"index.html", "people.html", "research.html", "paths.html",
+              "start.html", "student.html", "resources.html", "updates.html",
+              "about.html", "contact.html", "search.html", "compare.html"}
+
+
+def lang() -> str:
+    return _LANG[0]
+
+
+def t(s: str) -> str:
+    if lang() != "zh":
+        v = TR.get(lang(), {}).get(s)
+        if v:
+            return v
+    return TR["zh"].get(s, s)
+
+
+def tf(s: str, **kw) -> str:
+    return t(s).format(**kw)
+
+
+def root(prefix: str) -> str:
+    """Relative path from the current page to the site root."""
+    return prefix + ("" if lang() == "zh" else "../")
+
+
+def L(path: str, prefix: str = "") -> str:
+    """Link to a page: same-language copy when it exists, else the Chinese page."""
+    bare = path.split("#")[0].split("?")[0]
+    if lang() == "zh" or bare in TRANSLATED or bare.startswith("faculty/") or bare == "":
+        return prefix + path
+    return root(prefix) + path
+
+
+def lang_url(code: str, slug: str) -> str:
+    return slug if code == "zh" else f"{code}/{slug}"
+
+
+def html_lang() -> str:
+    return dict((c, h) for c, _, h in LANGS)[lang()]
+
+
+def field_name(d: str) -> str:
+    return t(d)
+
+
+def nav_tree(data: dict) -> list[tuple[str, str, list[tuple[str, str]]]]:
+    def sec(title: str) -> str:
+        s = section_by_title(data, title)
+        return section_slug(s) if s else "about.html"
+    roles = [r for r in ROLE_ORDER if any(role_of(f) == r for f in data.get("faculty", []))]
+    return [
+        ("最新消息", "updates.html", [
+            ("最新消息", "news.html"), ("演講訊息", "talks.html"), ("榮譽榜", "awards.html"),
+            ("系辦公告", "announcements.html"), ("海外教育計畫", sec("海外教育計畫")),
+            ("普心實驗", sec("普心實驗")), ("系友捐款", sec("系友捐款")),
+            ("臺大心理學系季報", sec("臺大心理學系季報"))]),
+        ("系所簡介", "about.html", [
+            ("系所現況", "about.html#overview"), ("系所簡史", sec("系所簡史")),
+            ("發展年表", sec("發展年表")), ("系史資料", sec("系史資料")),
+            ("行政人員", "about.html#staff"), ("系所活動", "about.html#activities"),
+            ("系友資訊", "about.html#alumni"), ("官網全部欄目", "about.html#directory")]),
+        ("師資", "people.html", [(ROLE_HEADINGS.get(r, r), f"people.html?title={r}")
+                                for r in roles] + [("教師比較", "compare.html")]),
+        ("學術研究", "research.html", [
+            ("研究領域", "research.html#fields"), ("依領域瀏覽教師", "research.html#by-field"),
+            ("實驗室", "research.html#labs"), ("儀器設備", "research.html#equipment"),
+            ("研究中心與相關連結", "research.html#centers")]),
+        ("課程與修業", "paths.html", [
+            ("修業規範", "paths.html#rules"), ("各領域修課建議", "paths.html#pathways"),
+            ("全部課程", "paths.html#courses")]),
+        ("招生資訊", "start.html", [
+            ("學系介紹", "start.html#intro"), ("入學管道", "start.html#admission"),
+            ("心理師與相關職業", "start.html#licensure"), ("畢業出路", "start.html#careers"),
+            ("常見問題", "start.html#faq")]),
+        ("常用資訊", "resources.html", [
+            ("常用表單", "resources.html?category=表單#library"),
+            ("常用法規", "resources.html?category=法規#library"),
+            ("獎學金／獎勵金", "resources.html?category=獎學金#library"),
+            ("修業相關", "resources.html?category=修業#library"),
+            ("評鑑專區", sec("評鑑專區")), ("近期截止日", "resources.html#calendar")]),
+        ("在學生", "student.html", [
+            ("修課規劃", "student.html#years"), ("研究助理與專題", "student.html#ra"),
+            ("近期截止與活動", "student.html#forms"), ("修業與畢業規定", "student.html#graduation")]),
+    ]
+
+
+NAV_TREE: list = []
+ROLE_HEADINGS = {"專任": "專任教師", "合聘": "合聘教師", "專案教師": "專案教師",
+                 "兼任": "兼任教師", "客座": "客座教授", "名譽教授": "名譽教授",
+                 "退休": "退休教師", "其他": "其他"}
+LAST_CRAWL = [""]
+
+
+def src_line(rec: dict, prefix: str = "") -> str:
+    bits = []
+    if rec.get("source_url"):
+        bits.append(f'{t("來源")}：<a href="{esc(rec["source_url"])}" rel="noopener">'
+                    f'{t("臺大心理學系官方網站")}</a>')
+    if rec.get("fetched_on"):
+        bits.append(f"{t('抓取日期')} {esc(rec['fetched_on'])}")
+    return f'<p class="src">{"・".join(bits)}</p>' if bits else ""
+
+
+def zh_block(inner: str) -> str:
+    """Wrap original-language (Chinese) content on translated pages."""
+    if lang() == "zh":
+        return inner
+    return f'<div lang="zh-Hant">{inner}</div>'
+
+
+def page(base: str, slug: str, title: str, description: str, body: str,
+         prefix: str = "", jsonld: dict | None = None, crumbs: list | None = None) -> str:
+    r = root(prefix)
+    navhtml = []
+    for label, href, kids in NAV_TREE:
+        sub = "".join(f'<a href="{L(h, prefix)}">{esc(t(l))}</a>' for l, h in kids)
+        navhtml.append(f'<div class="navitem"><a href="{L(href, prefix)}">{esc(t(label))}</a>'
+                       f'<div class="drop">{sub}</div></div>')
+    ld = ""
+    if jsonld:
+        ld = ('<script type="application/ld+json">'
+              + json.dumps(jsonld, ensure_ascii=False) + "</script>")
+    translated = slug in TRANSLATED or slug.startswith("faculty/")
+    langs = "".join(
+        f'<a href="{r}{lang_url(c, slug if translated else "index.html")}" hreflang="{h}" '
+        f'lang="{h}"{" class=on" if c == lang() else ""}>{esc(n)}</a>'
+        for c, n, h in LANGS)
+    alternates = ""
+    if translated:
+        alternates = "".join(f'<link rel="alternate" hreflang="{h}" href="{base}/{lang_url(c, slug)}">'
+                             for c, _, h in LANGS)
+    here = lang_url(lang(), slug)
+    trnote = ""
+    if lang() != "zh":
+        trnote = f'<div class="wrap"><p class="trnote">{t("TRNOTE")}</p></div>'
+    crumb = ""
+    if crumbs is not None:
+        parts = [f'<a href="{prefix}index.html">{t("首頁")}</a>'] + [
+            (f'<a href="{L(h, prefix)}">{esc(l)}</a>' if h else esc(l)) for l, h in crumbs]
+        crumb = f'<nav class="wrap crumbs" aria-label="{t("麵包屑")}">{" / ".join(parts)}</nav>'
+    audience = [("未來學生", "start.html"), ("在學生", "student.html"),
+                ("研究所申請", "research.html#labs"), ("系友", "about.html#alumni"),
+                ("聯絡系辦", "contact.html")]
+    aud = "".join(f'<a href="{L(h, prefix)}">{esc(t(l))}</a>' for l, h in audience)
+    foot_nav = "".join(f'<li><a href="{L(h, prefix)}">{esc(t(l))}</a></li>' for l, h, _ in NAV_TREE)
+    jsT = json.dumps(JS_T.get(lang(), {}), ensure_ascii=False)
+    return f"""<!DOCTYPE html>
+<html lang="{html_lang()}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}｜{t(SITE_NAME)}（{t("非官方")}）</title>
+<meta name="description" content="{esc(description)}（{t("非官方學生專案，資料整理自臺大心理學系官方公開頁面")}）">
+<link rel="canonical" href="{base}/{here}">{alternates}
+<meta property="og:title" content="{esc(title)}｜{t(SITE_NAME)}（{t("非官方")}）">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{base}/{here}">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="{r}assets/style.css">{ld}
+<script>window.ATLAS_T={jsT}</script></head>
+<body>
+<a class="skip" href="#main">{t("跳到主要內容")}</a>
+<div class="topbar"><div class="wrap"><nav class="aud" aria-label="{t("依身分")}">{aud}</nav>
+<nav class="langs" aria-label="Language">{langs}</nav></div></div>
+<header class="masthead"><div class="masthead-in">
+<a class="brand" href="{prefix}index.html"><span class="brand-box">{t(SITE_NAME)}</span>
+<small>{t("國立臺灣大學心理學系資訊整理")}<br>{t("非官方學生專案")}</small></a>
+<nav class="main" id="mainnav" aria-label="{t("主選單")}">{''.join(navhtml)}</nav>
+<form class="searchbox" action="{prefix}search.html" method="get" role="search" data-base="{r}">
+<input type="search" name="q" placeholder="{t("搜尋教師、課程、表單")}" aria-label="{t("全站搜尋")}">
+<button type="submit">{t("搜尋")}</button></form>
+<button class="menubtn" type="button" aria-controls="mainnav" aria-expanded="false">{t("選單")}</button>
+</div></header>
+<p class="officialnote wrap">{t("非官方學生專案，與國立臺灣大學心理學系無隸屬關係；正式資訊以")}<a href="{OFFICIAL_URL}" rel="noopener">{t("官方網站")}</a>{t("為準。")}</p>
+{crumb}{trnote}
+<main id="main">{body}</main>
+<div class="comparebar" id="comparebar"><span>{t("已選")} <b id="compare-count">0</b> {t("位教師")}</span>
+<a class="btn" id="compare-link" href="{prefix}compare.html">{t("並排比較")}</a>
+<button class="btn light" id="compare-clear" type="button">{t("清除")}</button></div>
+<footer><div class="wrap"><div class="footgrid">
+<div><h4>{t("國立臺灣大學心理學系（官方聯絡資訊）")}</h4>
+<p>{t("地址")}：{t("10617 臺北市大安區羅斯福路四段一號")}<br>{t("電話")}：02-3366-3111<br>
+{t("傳真")}：02-2362-9909<br>Email：psych@ntu.edu.tw</p>
+<p><a href="{OFFICIAL_URL}" rel="noopener">{t("官方網站")}</a>・<a href="https://www.facebook.com/pages/%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E5%BF%83%E7%90%86%E5%AD%B8%E7%B3%BB/609592322435822" rel="noopener">Facebook</a></p></div>
+<div><h4>{t("網站導覽")}</h4><ul>{foot_nav}</ul></div>
+<div><h4>{t("關於本站")}</h4><ul>
+<li><a href="{prefix}search.html">{t("全站搜尋")}</a></li>
+<li><a href="{prefix}compare.html">{t("教師比較")}</a></li>
+<li><a href="{r}completeness.html">{t("資料完整性對照")}</a></li>
+<li><a href="{prefix}contact.html">{t("聯絡與更正")}</a></li></ul></div>
+</div><p class="fine">{t(SITE_NAME)}{t("是非官方學生專案，與國立臺灣大學心理學系無隸屬關係。每筆資料附官方來源與抓取日期。")}
+{t("資料最後更新")}：{esc(LAST_CRAWL[0])}</p></div></footer>
+<script src="{r}assets/app.js"></script>
+</body></html>"""
+
+
+def pagehead(title: str, lede: str = "", links: list | None = None) -> str:
+    sub = ""
+    if links:
+        sub = '<nav class="subnav">' + "".join(
+            f'<a href="{h}">{esc(l)}</a>' for l, h in links) + "</nav>"
+    return (f'<div class="wrap pagehead"><h1>{esc(title)}</h1>'
+            + (f"<p>{esc(lede)}</p>" if lede else "") + sub + "</div>")
+
+
+def mini_card(f: dict, prefix: str = "") -> str:
+    name = zh_name(f)
+    sub = "・".join(x for x in [t(title_of(f)), "、".join(t(d) for d in directions_of(f)[:2])] if x)
+    return (f'<a class="mini" data-name="{esc(name)}" data-rank="{rank_key(f)}" '
+            f'href="{prefix}faculty/{esc(fac_slug(f))}.html">'
+            f'{photo_html(f, prefix)}<span><b lang="zh-Hant">{esc(name)}</b>'
+            f'<small>{esc(sub)}</small></span></a>')
+
+
+def person_card(f: dict, prefix: str = "") -> str:
+    name = zh_name(f)
+    dirs = directions_of(f)
+    search = " ".join([f.get("name", ""), f.get("title", ""), f.get("field", ""),
+                       " ".join(dirs), " ".join(t(d) for d in dirs), f.get("interests", ""),
+                       f.get("focus", ""), f.get("courses_taught", "")])
+    lab = ""
+    if f.get("lab_url"):
+        lab = f'<a href="{esc(f["lab_url"])}" rel="noopener">{t("實驗室網站")}</a>'
+    elif f.get("personal_url"):
+        lab = f'<a href="{esc(f["personal_url"])}" rel="noopener">{t("個人網頁")}</a>'
+    interests = (f.get("interests") or f.get("focus") or f.get("field") or "")
+    url = f"{prefix}faculty/{esc(fac_slug(f))}.html"
+    return f"""<article class="person" data-name="{esc(name)}" data-rank="{rank_key(f)}" data-search="{esc(search)}"
+ data-direction="{esc('|'.join(dirs))}" data-title="{esc(role_of(f))}">
+ <a href="{url}" tabindex="-1" aria-hidden="true">{photo_html(f, prefix)}</a>
+ <div class="body">
+  <h3><a href="{url}" lang="zh-Hant">{esc(name)}</a></h3>
+  <div class="meta">{esc(t(title_of(f)))}・{esc('、'.join(t(d) for d in dirs))}</div>
+  <p class="interests" lang="zh-Hant">{esc(interests[:120])}</p>
+  <div class="actions"><a href="{url}">{t("詳細資料")}</a>{lab}
+  <button class="favbtn" type="button" data-fav="{esc(fac_slug(f))}">{t("加入比較")}</button></div>
+ </div></article>"""
+
+
+def item_row(cat: str, rec: dict, prefix: str = "", show_kind: bool = False) -> str:
+    """One record, shown the way the official site lists it: date and the
+    official title (with its own [徵才]/[榮譽] prefix); nothing invented."""
+    d = detail_of(rec)
+    extra = ""
+    if cat == "talks" and rec.get("date"):
+        extra = f'<span class="countdown" data-date="{esc(rec["date"])}"></span>'
+    elif d.get("deadline"):
+        extra = (f'<span class="countdown-label">{t("截止")} {esc(d["deadline"])}</span>'
+                 f'<span class="countdown" data-date="{esc(d["deadline"])}"></span>')
+    lines = body_lines(rec)
+    search = " ".join([rec.get("title", ""), lines[0][:110] if lines else "",
+                       str(d.get("location") or "")])
+    year = (rec.get("date") or "")[:4]
+    kind = f'<span class="kind">{esc(t(CATEGORIES[cat]))}</span> ' if show_kind else ""
+    return f"""<div class="row" data-search="{esc(search)}" data-year="{esc(year)}" data-category="{esc(cat)}">
+ <div class="when">{esc(rec.get('date') or t('日期未標'))}</div>
+ <div><h3>{kind}<a href="{L(item_path(cat, rec), prefix)}" lang="zh-Hant">{esc(rec.get('title'))}</a>{extra}</h3></div></div>"""
+
+
+def board_items(recs: list[tuple[str, dict, str]], prefix: str, n: int = 6) -> str:
+    """recs: (date, title, href) triples for a homepage board."""
+    lis = "".join(f'<li><time>{esc(dt or "")}</time><a href="{h}" lang="zh-Hant">{esc(tt)}</a></li>'
+                  for dt, tt, h in recs[:n])
+    return f"<ul>{lis}</ul>" if lis else f'<p class="empty">{t("目前沒有資料。")}</p>'
+
+
+def tabs_html(tid: str, panels: list[tuple[str, str, str]]) -> str:
+    """Accessible tab set: (label, more-href, html)."""
+    btns, bodies = [], []
+    for i, (label, more, inner) in enumerate(panels):
+        pid = f"{tid}-{i}"
+        btns.append(f'<button role="tab" id="{pid}-t" aria-controls="{pid}" '
+                    f'aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">'
+                    f'{esc(label)}</button>')
+        bodies.append(f'<div role="tabpanel" id="{pid}" aria-labelledby="{pid}-t"{"" if i == 0 else " hidden"}>'
+                      f'{inner}<p class="boardmore"><a href="{more}">{t("更多")}：{esc(label)}</a></p></div>')
+    return (f'<div class="board"><div class="tabs" role="tablist">{"".join(btns)}</div>'
+            + "".join(bodies) + "</div>")
+
+
+# Field order follows the official 研究領域 page, then the cross-cutting
+# computational field. Descriptions paraphrase the official field summaries.
+FIELD_ORDER = ["認知與知覺", "生物與神經", "發展", "社會與人格", "心理計量", "工商",
+               "臨床", "計算與資訊"]
+FIELD_DESC = {
+    "認知與知覺": "感覺、知覺、注意、意識、學習、記憶、語言、思考與決策。",
+    "生物與神經": "腦組織處理情緒與記憶的神經心理機制。",
+    "發展": "兒童語言與情緒發展、親子關係與畢生發展。",
+    "社會與人格": "個體差異、本土社會心理學、文化與情緒。",
+    "心理計量": "人類行為的度量方法與心理測驗編製。",
+    "工商": "本土企業人事與組織、經營管理方式。",
+    "臨床": "精神異常症狀的評估、病理與治療。",
+    "計算與資訊": "以數學模型、程式與資料分析研究心智與行為（跨領域）。",
+}
+FIELD_PATH = {"臨床": "clinical", "認知與知覺": "cognitive", "生物與神經": "neuroscience",
+              "發展": "development", "社會與人格": "social", "工商": "io",
+              "心理計量": "psychometrics", "計算與資訊": "computational"}
+
+
+def field_index_html(data: dict, prefix: str = "", tid: str = "fieldidx") -> str:
+    fac = data.get("faculty", [])
+    rows = []
+    for fd in FIELD_ORDER:
+        members = rank_sorted([f for f in fac if fd in directions_of(f)])
+        if not members:
+            continue
+        rows.append(
+            f'<details><summary><b>{esc(t(fd))}</b><span>{esc(t(FIELD_DESC[fd]))}</span>'
+            f'<em>{tf("{n} 位教師", n=len(members))}</em></summary><div class="inner">'
+            f'<div class="minis" data-sort-stroke>{"".join(mini_card(f, prefix) for f in members)}</div>'
+            f'<p class="fieldlinks"><a href="{prefix}people.html?direction={esc(fd)}">{t("在師資頁篩選此領域")}</a>'
+            f'・<a href="{prefix}paths.html#{FIELD_PATH[fd]}">{t("此領域的修課建議")}</a></p></div></details>')
+    return (f'<p class="toolrow"><button class="btn light small" type="button" data-toggle-all="{tid}">'
+            f'{t("全部展開／收合")}</button></p><div class="fields" id="{tid}">{"".join(rows)}</div>')
+
+
+def spotlight_html(data: dict, today: str, k: int = 4, prefix: str = "") -> str:
+    """Daily teacher spotlight with equal exposure.
+
+    Teachers are put in a fixed order (by id hash, not by name or rank) and
+    the visible window advances k slots per day, so over one cycle of
+    ceil(n/k) days every teacher is featured the same number of times. The
+    static HTML shows the build day's window; JS recomputes for the visitor's
+    day so a stale build still rotates.
+    """
+    import hashlib
+    fac = sorted(data.get("faculty", []),
+                 key=lambda f: hashlib.sha256(fac_slug(f).encode()).hexdigest())
+    if not fac:
+        return ""
+    cards = [mini_card(f, prefix) for f in fac]
+    n = len(cards)
+    from datetime import date as _d
+    day = _d.fromisoformat(today).toordinal()
+    cycle = -(-n // k)
+    start = (day % cycle) * k
+    initial = "".join(cards[(start + i) % n] for i in range(min(k, n)))
+    payload = json.dumps(cards, ensure_ascii=False).replace("</", "<\\/")
+    return (f'<div class="spot"><div class="minis spot-grid" id="spotlight" data-k="{k}">{initial}</div>'
+            f'<script type="application/json" id="spotlight-data">{payload}</script>'
+            f'<p class="src">{tf("每天輪替 {k} 位，{c} 天內 {n} 位教師出現次數相同。", k=k, c=cycle, n=n)}'
+            f' <a href="{prefix}people.html">{tf("全部 {n} 位教師", n=n)}</a></p></div>')
+
+
+def section_items(data: dict, title: str, prefix: str) -> list[tuple[str, str, str]]:
+    out = []
+    for sp in data.get("section_pages", []):
+        if sp.get("section") == title:
+            out.append((sp.get("date") or "", sp.get("title") or "", L(subpage_slug(sp), prefix)))
+    return out
+
+
+def rec_items(data: dict, cat: str, prefix: str) -> list[tuple[str, str, str]]:
+    return [(r.get("date") or "", r.get("title") or "", L(item_path(cat, r), prefix))
+            for r in sorted_items(data, cat)]
+
+
+def home_page(data: dict, base: str, today: str) -> str:
+    fac = data.get("faculty", [])
+    sec = lambda x: L(section_slug(section_by_title(data, x) or {"id": ""}), "")  # noqa: E731
+    left = tabs_html("b1", [
+        (t("最新消息"), L("news.html"), board_items(rec_items(data, "news", ""), "")),
+        (t("演講訊息"), L("talks.html"), board_items(rec_items(data, "talks", ""), "")),
+        (t("系辦公告"), sec("系辦公告"),
+         board_items(rec_items(data, "announcements", "") or section_items(data, "系辦公告", ""), "")),
+    ])
+    right = tabs_html("b2", [
+        (t("榮譽榜"), L("awards.html"), board_items(rec_items(data, "awards", ""), "")),
+        (t("臺大心理學系季報"), sec("臺大心理學系季報"),
+         board_items(section_items(data, "臺大心理學系季報", ""), "")),
+        (t("海外教育計畫"), sec("海外教育計畫"),
+         board_items(sorted(section_items(data, "海外教育計畫", ""), reverse=True), "")),
+    ])
+    links = data.get("homepage_links") or []
+    link_html = "".join(
+        f'<li><a href="{esc(x["url"])}" rel="noopener">{esc(t(x["title"]))}</a>'
+        f'<small>{esc(x["url"].split("//")[-1].split("/")[0])}</small></li>' for x in links)
+    n_talks = len(data.get("talks", []))
+    body = f"""<div class="wrap intro">
+<div><p class="kicker">{t("國立臺灣大學心理學系")}・{t("理學院")}</p>
+<h1>{t("AI 時代下，身體、心靈與文化的整合")}</h1>
+<p>{t("HOME_INTRO")}</p>
+<p>{t("HOME_SITE")}</p>
+<ul class="figures">
+<li><b>1949</b><span>{t("創系年份")}</span></li>
+<li><b>{len(fac)}</b><span>{t("位教師資料")}</span></li>
+<li><b>{len(FIELD_ORDER)}</b><span>{t("個研究領域")}</span></li>
+<li><b>{n_talks}</b><span>{t("場演講紀錄")}</span></li></ul></div>
+<aside class="quick"><h2>{t("常用連結")}</h2><ul>
+<li><a href="start.html#admission">{t("招生與入學管道")}</a></li>
+<li><a href="paths.html#rules">{t("修業規範與課程")}</a></li>
+<li><a href="resources.html?category=表單#library">{t("常用表單")}</a></li>
+<li><a href="research.html#labs">{t("實驗室一覽")}</a></li>
+<li><a href="about.html#staff">{t("行政人員與業務分工")}</a></li>
+<li><a href="student.html">{t("在學生資訊")}</a></li>
+<li><a href="{L("talks.html")}">{t("演講訊息")}</a></li></ul></aside></div>
+<div class="wrap"><div class="boards">{left}{right}</div></div>
+<div class="wrap"><section class="block" id="fields"><h2>{t("研究領域與師資")}</h2>
+<p class="sub">{t("點選領域可展開該領域的全部教師；教師依官網慣例排列（聘任類別、職等、姓名筆畫）。")}</p>
+{field_index_html(data)}</section>
+<section class="block"><h2>{t("認識本系教師")}</h2>{spotlight_html(data, today)}</section>
+<section class="block" id="links"><h2>{t("相關連結")}</h2>
+<p class="sub">{t("官方網站首頁列出的研究中心、學會與學校連結。")}</p>
+<ul class="extlinks">{link_html}</ul></section></div>"""
+    return page(base, "index.html", t("臺大心理學系：師資、研究、課程與最新消息"),
+                t("非官方整理的臺大心理學系資訊站：最新消息、演講、師資與研究領域、課程與修業、招生資訊與常用表單。"),
+                body, jsonld={"@context": "https://schema.org", "@type": "WebSite",
+                              "name": f"{t(SITE_NAME)}（{t('非官方')}）", "url": base + "/",
+                              "inLanguage": html_lang(),
+                              "description": t("非官方學生專案，與國立臺灣大學心理學系無隸屬關係")})
+
+
+def finder_html() -> str:
+    chips = "".join(
+        f'<button class="chip" type="button" data-path="{pid}" data-desc="{esc(t(desc))}">{esc(t(label))}</button>'
+        for label, pid, desc in FINDER)
+    styles = [("與人直接工作", "people"), ("做研究", "lab"),
+              ("資料與產品", "product"), ("尚未確定", "explore")]
+    style_chips = "".join(
+        f'<button class="chip" type="button" data-style="{k}">{esc(t(label))}</button>'
+        for label, k in styles)
+    st = {k: t(v) for k, v in {
+        "people": "建議先閱讀該領域的修課建議與實習、證照相關說明，再了解相關教師的研究與實務方向。",
+        "lab": "建議先瀏覽該領域全部教師的研究興趣，再依興趣聯繫實驗室。",
+        "product": "建議同時補強程式與資料分析能力，並以專題累積可展示的成果。",
+        "explore": "建議先修習各領域的基礎課程並參加系上演講，再決定方向。"}.items()}
+    return f"""<div class="finder">
+<div class="quiz-q">{t("一、您感興趣的問題")}</div>
+<div class="chips" role="group">{chips}</div>
+<div class="quiz-q">{t("二、您偏好的工作方式")}</div>
+<div class="chips" role="group">{style_chips}</div>
+<div class="finder-result" id="finder-result" aria-live="polite">{t("選擇後，這裡會列出對應的研究領域、修課建議與教師。")}</div></div>
+<script>
+(function(){{let path=null,desc='',style=null;const ST={json.dumps(st, ensure_ascii=False)};
+const L1={json.dumps(t("該領域的修課建議"), ensure_ascii=False)},L2={json.dumps(t("該領域的全部教師"), ensure_ascii=False)},
+P0={json.dumps(t("請先選擇第一題。"), ensure_ascii=False)};
+function render(){{const box=document.getElementById('finder-result');
+ if(!path){{box.textContent=P0;return;}}
+ box.innerHTML='<p style="margin:0 0 6px">'+desc+'</p>'+(style?'<p style="margin:0 0 8px">'+ST[style]+'</p>':'')
+  +'<a href="paths.html#'+path+'">'+L1+'</a>・<a href="paths.html#'+path+'-teachers">'+L2+'</a>';}}
+document.querySelectorAll('.chip[data-path]').forEach(c=>c.addEventListener('click',()=>{{
+ document.querySelectorAll('.chip[data-path]').forEach(x=>x.classList.remove('on'));
+ c.classList.add('on');path=c.dataset.path;desc=c.dataset.desc;render();}}));
+document.querySelectorAll('.chip[data-style]').forEach(c=>c.addEventListener('click',()=>{{
+ document.querySelectorAll('.chip[data-style]').forEach(x=>x.classList.remove('on'));
+ c.classList.add('on');style=c.dataset.style;render();}}));}})();
+</script>"""
+
+
+def faq_list(data: dict) -> str:
+    items = []
+    for q in data.get("faq", []):
+        items.append(f'<details><summary lang="zh-Hant">{esc(q.get("question"))}</summary>'
+                     f'<div class="inner"><p lang="zh-Hant">{esc(q.get("excerpt"))}</p>{src_line(q)}</div></details>')
+    return f'<div class="fields faq">{"".join(items)}</div>'
+
+
+def start_page(data: dict, base: str) -> str:
+    intro = section_full_lines(section_by_title(data, "大學部入學資訊") or {})
+    intro_txt = next((x for x in intro if x.startswith("本系於")), "")
+    admissions = clean_lines(section_by_title(data, "招生資訊"))
+    adm = "".join(f"<p>{esc(x)}</p>" for x in admissions)
+    ug = section_by_title(data, "大學部入學資訊")
+    body = pagehead(t("招生資訊"), t("學系介紹、入學管道、心理師制度、畢業出路與常見問題。"), [
+        (t("學系介紹"), "#intro"), (t("入學管道"), "#admission"),
+        (t("心理師與相關職業"), "#licensure"), (t("依興趣查詢領域"), "#finder"),
+        (t("畢業出路"), "#careers"), (t("常見問題"), "#faq")])
+    lic_rows = "".join(
+        f"<tr><th>{t(a)}</th><td>{t(b)}</td><td>{t(c)}</td></tr>" for a, b, c in LICENSURE)
+    body += f"""<div class="wrap">
+<section class="block" id="intro"><h2>{t("學系介紹")}</h2>
+{zh_block(f'<div class="prose"><p>{esc(intro_txt)}</p></div>') if intro_txt else ''}
+<p>{t("課程以實驗方法與統計為共同基礎：大學部畢業學分 128 學分，必修科目集中在大一至大三，之後可依興趣選修各領域課程或參與實驗室研究。")}</p>
+{src_line(ug) if ug else ''}</section>
+<section class="block" id="admission"><h2>{t("入學管道")}</h2>
+{zh_block(f'<div class="prose">{adm}</div>') if adm else ''}
+<ul class="linklist">
+<li><a href="{L(section_slug(ug) if ug else 'about.html')}">{t("大學部入學資訊（全文）")}</a></li>
+<li><a href="https://www.aca.ntu.edu.tw/w/aca/LocalAdmission" rel="noopener">{t("研究所入學方法（臺大教務處招生專區）")}</a></li>
+<li><a href="{L('resources.html')}">{t("相關法規與表單")}</a></li></ul></section>
+<section class="block" id="licensure"><h2>{t("心理師與相關職業")}</h2>
+<p class="sub">{t("LICENSE_NOTE")}</p>
+<div class="tablewrap"><table class="data"><tr><th>{t("職業")}</th><th>{t("資格取得方式")}</th><th>{t("主要工作")}</th></tr>{lic_rows}</table></div>
+<p class="src">{t("依據：心理師法、專門職業及技術人員高等考試心理師考試規則、醫師法。實際應考資格以考選部公告為準。")}</p></section>
+<section class="block" id="finder"><h2>{t("依興趣查詢領域")}</h2>
+<p class="sub">{t("選擇您感興趣的問題與偏好的工作方式，下方會列出對應的研究領域、修課建議與教師。")}</p>{finder_html()}</section>
+<section class="block" id="careers"><h2>{t("畢業出路")}</h2>
+<p>{t("CAREERS_NOTE")}</p>
+<ul class="linklist">{''.join(f'<li><a href="paths.html#{p["id"]}">{esc(t(p["name"]))}</a>：{esc(t(p["careers"]))}</li>' for p in PATHWAYS)}</ul>
+<p><a href="{L(section_slug(section_by_title(data, '職涯發展') or {'id': ''}))}">{t("系友職涯發展分享")}</a></p></section>
+<section class="block" id="faq"><h2>{t("常見問題")}</h2>
+<p class="sub">{t("以下問答為官方網站 Q&A 原文。")}</p>{faq_list(data)}</section></div>"""
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q.get("question"),
+                              "acceptedAnswer": {"@type": "Answer",
+                                                 "text": q.get("excerpt", "")}}
+                             for q in data.get("faq", [])]}
+    return page(base, "start.html", t("臺大心理學系招生資訊：入學管道、心理師制度與畢業出路"),
+                t("臺大心理學系學系介紹、大學部與研究所入學管道、臨床與諮商心理師資格、畢業出路與常見問題。"),
+                body, jsonld=faq_ld, crumbs=[(t("招生資訊"), "")])
+
+
+def people_page(data: dict, base: str, slug: str = "people.html") -> str:
+    fac = rank_sorted(data.get("faculty", []))
+    roles = [r for r in ROLE_ORDER if any(role_of(f) == r for f in fac)]
+    role_opts = "".join(f'<option value="{esc(r)}">{esc(t(ROLE_HEADINGS.get(r, r)))}</option>' for r in roles)
+    counts = {fd: sum(1 for f in fac if fd in directions_of(f)) for fd in FIELD_ORDER}
+    facets = (f'<button type="button" data-value="" aria-pressed="true">{t("全部領域")}（{len(fac)}）</button>'
+              + "".join(f'<button type="button" data-value="{esc(fd)}" aria-pressed="false">'
+                        f'{esc(t(fd))}（{counts[fd]}）</button>' for fd in FIELD_ORDER if counts[fd]))
+    heads = "".join(
+        f'<h2 class="groupname" data-group-head data-rank="{ROLE_ORDER.index(r) * 10 - 1}" data-name="">'
+        f'{esc(t(ROLE_HEADINGS.get(r, r)))}</h2>' for r in roles)
+    cards = "".join(person_card(f) for f in fac)
+    body = pagehead(t("師資"), tf("PEOPLE_LEDE", n=len(fac)))
+    body += f"""<div class="wrap">
+<div class="toolbar"><input type="search" id="f-q" placeholder="{t("搜尋姓名、研究興趣或課程，例如：記憶、臨床、統計")}" aria-label="{t("搜尋教師")}">
+<select data-filter="title" aria-label="{t("聘任類別")}"><option value="">{t("全部聘任類別")}</option>{role_opts}</select>
+<span class="seg" data-view-for="peoplegrid" role="group" aria-label="{t("檢視方式")}"><button type="button" data-view="grid">{t("照片")}</button><button type="button" data-view="list">{t("列表")}</button></span>
+<span class="count" id="f-count" aria-live="polite"></span></div>
+<div class="facets" data-facet="direction" role="group" aria-label="{t("研究領域")}">{facets}</div>
+<div class="people" id="peoplegrid" data-sort-stroke>{heads}{cards}</div>
+<p class="notice">{t("PEOPLE_NOTE")}</p></div>"""
+    return page(base, slug, t("臺大心理學系師資：研究領域、研究興趣與實驗室"),
+                tf("臺大心理學系 {n} 位教師的研究領域、研究興趣、授課與實驗室，可依領域與聘任類別篩選並比較。", n=len(fac)),
+                body, crumbs=[(t("師資"), "")])
+
+
+def research_page(data: dict, base: str) -> str:  # noqa: C901
+    fields = data.get("fields", [])
+    frows = "".join(f'<tr><th lang="zh-Hant">{esc(f.get("name"))}</th><td lang="zh-Hant">{esc(f.get("summary"))}</td></tr>'
+                    for f in fields)
+    fac = rank_sorted(data.get("faculty", []))
+    labs = [f for f in fac if f.get("lab_url")]
+    lab_rows = "".join(
+        f'<tr data-search="{esc(zh_name(f) + " " + (f.get("interests") or "") + " " + " ".join(directions_of(f)))}">'
+        f'<td><a href="faculty/{esc(fac_slug(f))}.html" lang="zh-Hant">{esc(zh_name(f))}</a></td>'
+        f'<td>{esc("、".join(t(d) for d in directions_of(f)))}</td>'
+        f'<td><a href="{esc(f["lab_url"])}" rel="noopener">{esc(f["lab_url"].split("//")[-1].rstrip("/")[:48])}</a></td></tr>'
+        for f in labs)
+    lab_sec = section_by_title(data, "實驗室")
+    eq = section_by_title(data, "現代儀器")
+    eq_items = [x for x in section_full_lines(eq or {}) if 2 <= len(x) <= 40][:12]
+    centers = [x for x in (data.get("homepage_links") or []) if "facebook" not in x["url"]]
+    body = pagehead(t("學術研究"), t("研究領域、各領域教師、實驗室、儀器設備與研究中心。"), [
+        (t("研究領域"), "#fields"), (t("依領域瀏覽教師"), "#by-field"), (t("實驗室"), "#labs"),
+        (t("儀器設備"), "#equipment"), (t("研究中心與相關連結"), "#centers")])
+    body += f"""<div class="wrap">
+<section class="block" id="fields"><h2>{t("研究領域")}</h2>
+<p class="sub">{t("本系研究與教學涵蓋七個次領域（官方網站「研究領域」）：")}</p>
+<div class="tablewrap"><table class="data">{frows}</table></div>{src_line(fields[0]) if fields else ''}</section>
+<section class="block" id="by-field"><h2>{t("依領域瀏覽教師")}</h2>
+<p class="sub">{t("另加上跨領域的「計算與資訊」。教師可能同時屬於多個領域。")}</p>{field_index_html(data, "", "rfields")}</section>
+<section class="block" id="labs"><h2>{t("實驗室")}</h2>
+<p class="sub">{tf("{n} 位教師在官方資料中列有實驗室網站。可輸入關鍵字篩選。", n=len(labs))}</p>
+<div class="toolbar"><input type="search" id="f-q" placeholder="{t("搜尋教師、領域或研究主題")}" aria-label="{t("搜尋實驗室")}"><span class="count" id="f-count"></span></div>
+<div class="tablewrap"><table class="data"><tr><th>{t("教師")}</th><th>{t("領域")}</th><th>{t("實驗室網站")}</th></tr>{lab_rows}</table></div>
+{f'<p><a href="{L(section_slug(lab_sec))}">{t("官方「實驗室」頁面全文")}</a></p>' if lab_sec else ''}</section>
+<section class="block" id="equipment"><h2>{t("儀器設備")}</h2>
+{zh_block('<ul class="linklist">' + ''.join(f'<li>{esc(x)}</li>' for x in eq_items) + '</ul>') if eq_items else ''}
+<ul class="linklist"><li><a href="{L(section_slug(eq)) if eq else '#'}">{t("現代儀器（全文）")}</a></li>
+<li><a href="http://www.psy.ntu.edu.tw/instrument/" rel="noopener">{t("古典儀器")}</a></li>
+<li><a href="http://homepage.ntu.edu.tw/~linth/index.110.htm" rel="noopener">{t("現有儀器及教學設備一覽")}</a></li></ul></section>
+<section class="block" id="centers"><h2>{t("研究中心與相關連結")}</h2>
+<ul class="extlinks">{''.join(f'<li><a href="{esc(x["url"])}" rel="noopener">{esc(t(x["title"]))}</a><small>{esc(x["url"].split("//")[-1].split("/")[0])}</small></li>' for x in centers)}</ul>
+<p><a href="https://research.ebsco.com/c/rw5enf/search" rel="noopener">PsycINFO</a>（{t("臺大圖書館訂閱資料庫")}）</p></section></div>"""
+    return page(base, "research.html", t("臺大心理學系學術研究：研究領域、實驗室與儀器"),
+                t("臺大心理學系研究領域、各領域教師、實驗室網站、儀器設備與研究中心。"),
+                body, crumbs=[(t("學術研究"), "")])
+
+
+def course_row(e: dict, prefix: str = "") -> str:
+    teachers = "、".join(
+        f'<a href="{prefix}faculty/{esc(fac_slug(f))}.html" lang="zh-Hant">{esc(zh_name(f))}</a>'
+        for f in rank_sorted(e["teachers"]))
+    v = e.get("verified") or {}
+    extra = ""
+    if v:
+        extra = (f'<p lang="zh-Hant">{esc(v.get("overview_excerpt"))}（{esc(v.get("requirement"))}・'
+                 f'{esc(v.get("credits"))} 學分・{esc(v.get("semester"))}）</p>')
+    search = " ".join([e["title"], " ".join(zh_name(f) for f in e["teachers"]),
+                       " ".join(e["directions"]), " ".join(t(d) for d in e["directions"])])
+    return (f'<div class="row" data-search="{esc(search)}" '
+            f'data-direction="{esc("|".join(e["directions"]))}">'
+            f'<div class="when">{esc("、".join(t(d) for d in e["directions"][:2]))}</div><div>'
+            f'<h3 lang="zh-Hant">{esc(e["title"])}</h3><p>{t("授課教師")}：{teachers}</p>{extra}</div></div>')
+
+
+def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
+    catalog = course_catalog(data)
+    sections = []
+    for path in PATHWAYS:
+        steps = "".join(
+            f'<li class="step"><h4>{esc(t(a))}</h4><p>{esc(t(b))}</p></li>'
+            for a, b in path["steps"])
+        teachers = pathway_teachers(data, path)
+        kws = path.get("talk_keywords") or []
+        rel_talks = [x for x in sorted_items(data, "talks")
+                     if any(k.lower() in (x.get("title") or "").lower() for k in kws)][:4]
+        talks_html = ""
+        if rel_talks:
+            talks_html = (f'<h3>{t("相關演講")}</h3><div class="list">'
+                          + "".join(item_row("talks", x) for x in rel_talks) + "</div>")
+        course_rows = "".join(course_row(e) for e in catalog
+                              if set(e["directions"]) & set(path["directions"]))
+        sections.append(f"""<details class="pathway" id="{path['id']}"><summary><b>{esc(t(path['name']))}</b>
+<span>{esc(t(path['who']))}</span><em>{tf("{n} 位教師", n=len(teachers))}</em></summary><div class="inner">
+<p class="notice">{esc(t(path['truth']))}</p>
+<h3>{t("建議修課順序")}</h3><ol class="steps">{steps}</ol>
+<h3>{t("畢業出路與進修方向")}</h3><p>{esc(t(path.get("careers", "")))}</p>
+{f'<h3>{t("此領域教師開授的課程")}</h3><div class="list">{course_rows}</div>' if course_rows else ''}
+{talks_html}
+<h3 id="{path['id']}-teachers">{tf("此領域的教師（共 {n} 位，依官網順序）", n=len(teachers))}</h3>
+<div class="minis" data-sort-stroke>{"".join(mini_card(f) for f in teachers)}</div></div></details>""")
+    dir_opts = "".join(f'<option value="{esc(d)}">{esc(t(d))}</option>'
+                       for d in FIELD_ORDER if any(d in e["directions"] for e in catalog))
+    rules = [s for s in ("大學部修業規範", "研究所修業規範", "大學部開設課程", "研究所開設課程")
+             if section_by_title(data, s)]
+    rule_links = "".join(f'<li><a href="{L(section_slug(section_by_title(data, s)))}">{t(s)}</a></li>' for s in rules)
+    body = pagehead(t("課程與修業"), t("修業規範、各領域修課建議，以及依教師授課資料整理的全部課程。"), [
+        (t("修業規範"), "#rules"), (t("各領域修課建議"), "#pathways"), (t("全部課程"), "#courses")])
+    body += f"""<div class="wrap">
+<section class="block" id="rules"><h2>{t("修業規範")}</h2>
+<p>{t("RULES_NOTE")}</p><ul class="linklist">{rule_links}
+<li><a href="{L('resources.html')}?category=修業#library">{t("修業相關表單與規定")}</a></li></ul></section>
+<section class="block" id="pathways"><h2>{t("各領域修課建議")}</h2>
+<p class="sub">{t("點選領域展開：建議修課順序、畢業出路、該領域教師開授的課程、相關演講與全部教師。")}</p>
+<p class="toolrow"><button class="btn light small" type="button" data-toggle-all="pathlist">{t("全部展開／收合")}</button></p>
+<div class="fields" id="pathlist">{"".join(sections)}</div></section>
+<section class="block" id="courses"><h2>{tf("全部課程（{n} 門）", n=len(catalog))}</h2>
+<p class="sub">{t("COURSES_NOTE")}</p>
+<div class="toolbar"><input type="search" id="f-q" placeholder="{t("搜尋課名或教師")}" aria-label="{t("搜尋課程")}">
+<select data-filter="direction" aria-label="{t("領域")}"><option value="">{t("全部領域")}</option>{dir_opts}</select>
+<span class="count" id="f-count"></span></div>
+<div class="list" data-limit="40">{"".join(course_row(e) for e in catalog)}</div>
+<p><a href="https://course.ntu.edu.tw/" rel="noopener">{t("臺大課程網（查詢當學期開課）")}</a></p></section></div>
+<script>document.addEventListener('DOMContentLoaded',()=>{{const h=location.hash.slice(1).replace(/-teachers$/,'');
+const d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){{d.open=true;d.scrollIntoView();}}}});</script>"""
+    return page(base, slug, t("臺大心理學系課程與修業：修業規範、各領域修課建議與全部課程"),
+                t("臺大心理學系修業規範、八個領域的修課建議與畢業出路，以及依教師授課資料整理的全部課程。"),
+                body, crumbs=[(t("課程與修業"), "")])
+
+
+def resources_page(data: dict, base: str, today: str) -> str:
+    resources = derive_resources(data)
+    cats = [c for c in ("表單", "法規", "獎學金", "修業") if any(r.get("category") == c for r in resources)]
+    cats += sorted({r.get("category") for r in resources if r.get("category")} - set(cats))
+    auds = sorted({r.get("audience") for r in resources if r.get("audience")})
+    facets = (f'<button type="button" data-value="" aria-pressed="true">{t("全部")}（{len(resources)}）</button>'
+              + "".join(f'<button type="button" data-value="{esc(c)}" aria-pressed="false">{esc(t(c))}'
+                        f'（{sum(1 for r in resources if r.get("category") == c)}）</button>' for c in cats))
+    aud_opts = "".join(f'<option value="{esc(a)}">{esc(t(a))}</option>' for a in auds)
+    rows = []
+    for r in resources:
+        downloads = r.get("downloads") or []
+        dl = "".join(f'<a href="{esc(d.get("url"))}" rel="noopener" lang="zh-Hant">{esc(d.get("text") or t("檔案"))}</a>'
+                     for d in downloads[:3])
+        search = " ".join([r.get("title", ""), r.get("category", ""), r.get("audience", ""),
+                           r.get("summary") or ""])
+        rows.append(f"""<div class="row" data-search="{esc(search)}" data-category="{esc(r.get('category'))}" data-audience="{esc(r.get('audience'))}">
+<div class="when">{esc(t(r.get('category') or ''))}</div><div><h3><a href="{L('resources/' + str(r.get('id')) + '.html')}" lang="zh-Hant">{esc(r.get('title'))}</a></h3>
+<p>{t("適用")}：{esc(t(r.get('audience') or ''))}{(' ・ ' + t('下載') + '：' + dl) if dl else ''}</p></div></div>""")
+    up = upcoming(data, today)
+    cal = "".join(item_row(c, r, show_kind=True) for c, r in up) or \
+        f'<p class="empty">{t("目前沒有未來日期的活動或截止日。")}</p>'
+    other = [s for s in ("評鑑專區",) if section_by_title(data, s)]
+    body = pagehead(t("常用資訊"), tf("RES_LEDE", n=len(resources)), [
+        (t("表單、法規與獎學金"), "#library"), (t("近期截止日與活動"), "#calendar"),
+        (t("Q&A"), L("start.html#faq"))] + [(t(s), L(section_slug(section_by_title(data, s)))) for s in other])
+    body += f"""<div class="wrap">
+<section class="block" id="library"><h2>{t("表單、法規與獎學金")}</h2>
+<div class="facets" data-facet="category" role="group" aria-label="{t("分類")}">{facets}</div>
+<div class="toolbar"><input type="search" id="f-q" placeholder="{t("搜尋表單、法規、獎學金名稱")}" aria-label="{t("搜尋")}">
+<select data-filter="audience" aria-label="{t("適用對象")}"><option value="">{t("全部適用對象")}</option>{aud_opts}</select>
+<span class="count" id="f-count"></span></div>
+<div class="list">{''.join(rows)}</div></section>
+<section class="block" id="calendar"><h2>{t("近期截止日與活動")}</h2>
+<p class="sub">{t("演講日期與消息內的截止日，依時間排序。")}</p><div class="list">{cal}</div></section></div>"""
+    return page(base, "resources.html", t("臺大心理學系常用資訊：表單、法規、獎學金與截止日"),
+                t("臺大心理學系常用表單、法規、獎學金與修業相關資訊，可依分類與適用對象篩選。"),
+                body, crumbs=[(t("常用資訊"), "")])
+
+
+def updates_page(data: dict, base: str, today: str) -> str:
+    years = sorted({(r.get("date") or "")[:4] for cat in CATEGORIES for r in data.get(cat, [])
+                    if r.get("date")}, reverse=True)
+    year_opts = "".join(f'<option value="{y}">{y}</option>' for y in years)
+    total = sum(len(data.get(c, [])) for c in CATEGORIES)
+    facets = (f'<button type="button" data-value="" aria-pressed="true">{t("全部")}（{total}）</button>'
+              + "".join(f'<button type="button" data-value="{c}" aria-pressed="false">{esc(t(label))}'
+                        f'（{len(data.get(c, []))}）</button>' for c, label in CATEGORIES.items()))
+    all_rows = []
+    for cat in CATEGORIES:
+        for rec in sorted_items(data, cat):
+            all_rows.append((rec.get("date") or "", item_row(cat, rec, show_kind=True)))
+    all_rows.sort(key=lambda x: x[0], reverse=True)
+    talks_up = [r for r in sorted_items(data, "talks") if (r.get("date") or "") >= today][::-1]
+    up_html = "".join(item_row("talks", r) for r in talks_up) or \
+        f'<p class="empty">{t("目前沒有已排定的演講。")}</p>'
+    extra = [s for s in ("海外教育計畫", "普心實驗", "系友捐款", "臺大心理學系季報")
+             if section_by_title(data, s)]
+    extra_links = "".join(f'<li><a href="{L(section_slug(section_by_title(data, s)))}">{t(s)}</a>'
+                          f'（{len(section_items(data, s, ""))}）</li>' for s in extra)
+    body = pagehead(t("最新消息"), t("最新消息、演講訊息、榮譽榜與系辦公告，分類與官方網站相同。"), [
+        (t("近期演講"), "#upcoming"), (t("全部消息"), "#archive"), (t("其他首頁欄目"), "#more")])
+    body += f"""<div class="wrap">
+<section class="block" id="upcoming"><h2>{t("近期演講")}</h2><div class="list">{up_html}</div></section>
+<section class="block" id="archive"><h2>{t("全部消息")}</h2>
+<div class="facets" data-facet="category" role="group" aria-label="{t("分類")}">{facets}</div>
+<div class="toolbar"><input type="search" id="f-q" placeholder="{t("搜尋標題、講者或教師姓名")}" aria-label="{t("搜尋消息")}">
+<select data-filter="year" aria-label="{t("年份")}"><option value="">{t("全部年份")}</option>{year_opts}</select>
+<span class="count" id="f-count"></span></div>
+<div class="list" data-limit="40">{''.join(r for _, r in all_rows)}</div></section>
+<section class="block" id="more"><h2>{t("其他首頁欄目")}</h2><ul class="linklist">{extra_links}</ul></section></div>"""
+    return page(base, "updates.html", t("臺大心理學系最新消息、演講訊息與榮譽榜"),
+                t("臺大心理學系最新消息、演講訊息、榮譽榜與系辦公告，可依分類、年份與關鍵字篩選。"),
+                body, crumbs=[(t("最新消息"), "")])
+
+
+def listing_page(data: dict, base: str, cat: str) -> str:
+    label = CATEGORIES[cat]
+    recs = sorted_items(data, cat)
+    years = sorted({(r.get("date") or "")[:4] for r in recs if r.get("date")}, reverse=True)
+    year_opts = "".join(f'<option value="{y}">{y}</option>' for y in years)
+    rows = "".join(item_row(cat, r) for r in recs)
+    body = pagehead(label, f"共 {len(recs)} 筆，依日期由新到舊排列。")
+    body += f"""<div class="wrap"><div class="toolbar">
+<input type="search" id="f-q" placeholder="搜尋{label}" aria-label="搜尋">
+<select data-filter="year" aria-label="年份"><option value="">全部年份</option>{year_opts}</select>
+<span class="count" id="f-count"></span></div>
+<div class="list" data-limit="50">{rows}</div></div>"""
+    return page(base, f"{cat}.html", f"臺大心理學系{label}",
+                f"臺大心理學系{label}，共 {len(recs)} 筆。", body,
+                crumbs=[("最新消息", "updates.html"), (label, "")])
 
 
 def about_page(data: dict, base: str) -> str:
-    fields = data.get("fields", [])
-    field_cards = "".join(
-        f'<div class="card"><h3>{esc(f.get("name"))}</h3><p>{esc(f.get("summary"))}</p>'
-        f'{src_line(f)}</div>'
-        for f in fields)
     groups: dict[str, list[dict]] = {}
     for sec in data.get("sections", []):
         groups.setdefault(sec.get("group", "其他"), []).append(sec)
     dir_html = []
     for group, secs in groups.items():
         links = "".join(
-            f'<a href="{section_slug(sec)}">{esc(sec.get("title"))}'
+            f'<a href="{L(section_slug(sec))}">{esc(t(sec.get("title")))}'
             f'<small>{len(section_children(data, sec)) or ""}</small></a>'
             for sec in secs if sec.get("title") not in ("網站地圖", "隱私權規範"))
         if links:
-            dir_html.append(f'<div class="dir-group"><h3>{esc(group)}</h3>'
+            dir_html.append(f'<div class="dir-group"><h3>{esc(t(group))}</h3>'
                             f'<div class="dir-links">{links}</div></div>')
     status = section_full_lines(section_by_title(data, "系所現況") or {})
     history = section_full_lines(section_by_title(data, "系所簡史") or {})
-    body = pagehead("系所資訊", "1949 年以來，台灣第一個心理學系。",
-                    f"官網 {len(data.get('sections', []))} 個欄目與其下全部子頁面，"
-                    "都可以在本站直接閱讀全文。")
-    body += subnav([("系所概況", "#overview"), ("研究領域", "#fields"),
-                    ("行政人員", "#staff"), ("全部欄目", "#directory")])
+
+    def group_links(g: str) -> str:
+        return "".join(f'<li><a href="{L(section_slug(s))}">{esc(t(s.get("title")))}</a></li>'
+                       for s in groups.get(g, []))
+    body = pagehead(t("系所簡介"), t("系所現況、沿革、行政人員、系所活動、系友資訊與官方網站全部欄目。"), [
+        (t("系所現況"), "#overview"), (t("系所簡史"), "#history"), (t("行政人員"), "#staff"),
+        (t("系所活動"), "#activities"), (t("系友資訊"), "#alumni"), (t("官網全部欄目"), "#directory")])
+    sec_link = lambda x: L(section_slug(section_by_title(data, x) or {"id": ""}))  # noqa: E731
     body += f"""<div class="wrap">
-<section class="block" id="overview"><h2 class="serif">系所概況</h2>
-<div class="grid c2"><div class="card"><h3>系所現況</h3>{''.join(f'<p>{esc(x)}</p>' for x in status[:4])}
-<a class="go" href="{section_slug(section_by_title(data, '系所現況') or {})}">全文 →</a></div>
-<div class="card"><h3>系所簡史</h3>{''.join(f'<p>{esc(x[:220])}</p>' for x in history[:3])}
-<a class="go" href="{section_slug(section_by_title(data, '系所簡史') or {})}">全文 →</a></div></div></section>
-<section class="block" id="fields"><h2 class="serif">七大研究領域</h2>
-<div class="grid c3">{field_cards}</div>
-<p style="margin-top:16px"><a class="btn light" href="people.html">依領域找老師 →</a></p></section>
-<section class="block" id="staff"><h2 class="serif">行政人員與業務分工</h2>
-<p class="sub">辦理各項事務前，可先依業務找到對應的承辦人與分機。系辦總機 02-3366-3111。</p>
-{staff_html(data)}</section>
-<section class="block" id="directory"><h2 class="serif">官網全部欄目</h2>
-<p class="sub">依官網分類列出每個欄目；數字為該欄目下已整理進站的子頁面數。</p>
-{''.join(dir_html)}</section>
-<section class="block"><h2 class="serif">資料怎麼來的？</h2>
-<p class="sub">以規則解析爬取官方公開頁面，不用模型改寫；每筆資料標示來源與抓取日期。
-完整對照見<a href="completeness.html">資料完整性對照</a>。</p></section></div>"""
-    return page(base, "about.html", "關於台大心理系：系史、研究領域、行政人員與全部欄目",
-                "台大心理系簡介、七大研究領域、行政人員分工與官網全部欄目全文整理。", body)
-
-
-def completeness_page(data: dict, base: str) -> str:
-    rows = []
-    for sec in data.get("sections", []):
-        n_kids = len(section_children(data, sec))
-        rows.append(f'<div class="row"><div class="when">{esc(sec.get("group"))}</div>'
-                    f'<div><h3><a href="{section_slug(sec)}">{esc(sec.get("title"))}</a></h3>'
-                    f'<p>欄目全文已進站' + (f'，含 {n_kids} 個子頁面' if n_kids else '') + '</p>'
-                    f'{src_line(sec)}</div></div>')
-    detail_counts = {}
-    for cat in CATEGORIES:
-        recs = data.get(cat, [])
-        ok = sum(1 for r in recs if detail_of(r).get("body_lines"))
-        detail_counts[cat] = (ok, len(recs))
-    dc = "；".join(f"{CATEGORIES[c]} {ok}/{n} 筆有本站詳細內文"
-                   for c, (ok, n) in detail_counts.items())
-    body = pagehead("資料完整性對照", "官網有的，這裡都有——而且更好找。",
-                    f"官方 {len(data.get('sections', []))} 個欄目全數爬取整理；{dc}。"
-                    "唯一限制：課程網 robots.txt 禁止爬取課程清單，"
-                    "本站改以每位老師官方頁面的授課資料彙整課程，不繞過。")
-    body += f'<div class="wrap"><div class="list">{"".join(rows)}</div></div>'
-    return page(base, "completeness.html", "資料完整性對照",
-                "官網欄目與本站整理狀態對照。", body)
+<section class="block" id="overview"><h2>{t("系所現況")}</h2>
+{zh_block('<div class="prose">' + ''.join(f'<p>{esc(x)}</p>' for x in status[1:7]) + '</div>')}
+<p><a href="{sec_link('系所現況')}">{t("系所現況全文")}</a></p></section>
+<section class="block" id="history"><h2>{t("系所簡史")}</h2>
+{zh_block('<div class="prose">' + ''.join(f'<p>{esc(x[:300])}</p>' for x in history[:3]) + '</div>')}
+<p><a href="{sec_link('系所簡史')}">{t("系所簡史全文")}</a>・<a href="{sec_link('發展年表')}">{t("發展年表")}</a>・<a href="{sec_link('系史資料')}">{t("系史資料")}</a></p></section>
+<section class="block" id="staff"><h2>{t("行政人員與業務分工")}</h2>
+<p class="sub">{t("辦理各項事務前，可依業務找到承辦人與分機。系辦總機 02-3366-3111。")}</p>
+{zh_block(staff_html(data))}</section>
+<section class="block" id="activities"><h2>{t("系所活動")}</h2><ul class="linklist">{group_links("系所活動")}</ul></section>
+<section class="block" id="alumni"><h2>{t("系友資訊")}</h2><ul class="linklist">{group_links("系友資訊")}</ul></section>
+<section class="block" id="directory"><h2>{t("官網全部欄目")}</h2>
+<p class="sub">{t("依官方網站分類列出每個欄目；數字為該欄目下已收錄的子頁面數。")}</p>
+{''.join(dir_html)}
+<p class="src">{t("資料以規則解析官方公開頁面取得，未以模型改寫；每筆資料標示來源與抓取日期。")}
+<a href="{root('')}completeness.html">{t("資料完整性對照")}</a></p></section></div>"""
+    return page(base, "about.html", t("臺大心理學系系所簡介：現況、沿革、行政人員與系友"),
+                t("臺大心理學系現況、簡史、行政人員分工、系所活動、系友資訊與官網全部欄目全文。"),
+                body, crumbs=[(t("系所簡介"), "")])
 
 
 def contact_page(base: str) -> str:
-    body = pagehead("聯絡與更正", "發現錯誤？告訴我們。",
-                    "本站是非官方學生專案。資料錯誤、照片或內容移除請求，"
-                    "請聯絡維護者；正式事務請洽系辦公室。")
-    body += """<div class="wrap"><div class="grid c2">
-<div class="card"><h3>系辦公室（官方）</h3>
-<p>地址：106 臺北市羅斯福路四段一號<br>電話：02-3366-3111<br>
-傳真：02-2362-9909<br>電子郵件：psych@ntu.edu.tw</p>
-<a class="go" href="https://www.psy.ntu.edu.tw/" rel="noopener">官方網站 →</a></div>
-<div class="card"><h3>本站更正</h3><p>每筆資料附官方來源與抓取日期；
-若與官方不符，以官方為準。更正請求請附該頁網址與正確資訊，
-我們會在下次爬取時修正或移除。</p></div></div></div>"""
-    return page(base, "contact.html", "聯絡與更正", "本站聯絡與資料更正方式。", body)
+    body = pagehead(t("聯絡資訊"), t("正式事務請洽系辦公室；本站資料更正請依下方方式聯絡。"))
+    body += f"""<div class="wrap"><div class="grid c2">
+<div class="card"><h3>{t("系辦公室（官方）")}</h3>
+<p>{t("地址")}：{t("10617 臺北市大安區羅斯福路四段一號")}<br>{t("電話")}：02-3366-3111<br>
+{t("傳真")}：02-2362-9909<br>Email：psych@ntu.edu.tw</p>
+<p><a href="{OFFICIAL_URL}" rel="noopener">{t("官方網站")}</a>・<a href="about.html#staff">{t("行政人員與業務分工")}</a></p></div>
+<div class="card"><h3>{t("本站資料更正")}</h3><p>{t("CORRECT_NOTE")}</p></div></div></div>"""
+    return page(base, "contact.html", t("聯絡資訊"), t("臺大心理學系系辦聯絡方式與本站資料更正方式。"),
+                body, crumbs=[(t("聯絡資訊"), "")])
 
 
 def student_page(data: dict, base: str, today: str) -> str:
-    """Undergraduate core-user hub: course planning, RA hunting, projects,
-    forms/deadlines, graduation-credit information."""
-    recruit = [r for r in sorted_items(data, "news")
-               if any(k in (r.get("title") or "") for k in ("徵", "招募", "助理"))]
-    recruit_rows = "".join(item_row("news", r) for r in recruit) or \
-        '<p class="empty">目前消息中沒有招募公告；直接看老師頁面找實驗室。</p>'
-    up = upcoming(data, today)[:6]
-    up_rows = "".join(item_row(c, r) for c, r in up)
+    recruit = [r for r in sorted_items(data, "news") if (r.get("title") or "").startswith("[徵才]")]
+    recruit_rows = "".join(item_row("news", r) for r in recruit[:8]) or \
+        f'<p class="empty">{t("目前沒有徵才公告。")}</p>'
+    up = upcoming(data, today)[:8]
+    up_rows = "".join(item_row(c, r, show_kind=True) for c, r in up)
     resources = derive_resources(data)
-    grad = [r for r in resources
-            if any(k in (r.get("title") or "")
-                   for k in ("必修", "修業", "學分", "課程架構", "轉系", "輔系", "雙主修"))]
-    grad_cards = "".join(
-        f'<div class="card"><span class="tag">{esc(r.get("category"))}</span>'
-        f'<h3><a href="resources/{esc(r.get("id"))}.html">{esc(r.get("title"))}</a></h3>'
-        f'<p>{esc((r.get("summary") or "")[:140])}</p>{src_line(r)}</div>'
+    grad = [r for r in resources if any(k in (r.get("title") or "") for k in
+                                       ("必修", "修業", "學分", "課程架構", "轉系", "輔系", "雙主修"))]
+    grad_rows = "".join(
+        f'<div class="row"><div class="when">{esc(t(r.get("category") or ""))}</div><div><h3>'
+        f'<a href="{L("resources/" + str(r.get("id")) + ".html")}" lang="zh-Hant">{esc(r.get("title"))}</a></h3></div></div>'
         for r in grad)
-    body = pagehead("在學大學生專區", "選課、進實驗室、畢業，一頁搞定。",
-                    "大學部是本站核心使用者：四年選課節奏、找 RA 與專題、"
-                    "表單截止日、畢業學分檢查資訊，全部排好。")
-    body += subnav([("四年選課節奏", "#years"), ("找實驗室當 RA", "#ra"),
-                    ("專題研究", "#project"), ("表單與截止日", "#forms"),
-                    ("畢業學分檢查", "#graduation")])
+    years = [("大一", "普通心理學、微積分、心理統計等共同基礎；可多參加系上演講，了解各領域的研究問題。"),
+             ("大二", "心理實驗法、心理測驗與各領域核心課程；開始認識教師的研究方向。"),
+             ("大三", "依興趣選定領域，修習進階選修，並可申請擔任實驗室研究助理。"),
+             ("大四", "專題研究或學士論文；準備研究所申請或就業，並確認畢業學分。"),
+             ("各年級", "交換、海外課程與跨系選修，可依自己的方向安排。")]
+    steps = "".join(f'<li class="step"><h4>{t(a)}</h4><p>{t(b)}</p></li>' for a, b in years)
+    body = pagehead(t("在學生"), t("大學部修課規劃、研究助理與專題、近期截止日與修業規定。"), [
+        (t("修課規劃"), "#years"), (t("研究助理與專題"), "#ra"),
+        (t("近期截止與活動"), "#forms"), (t("修業與畢業規定"), "#graduation")])
     body += f"""<div class="wrap">
-<section class="block" id="years"><h2 class="serif">四年選課節奏</h2>
-<p class="sub">先打穩共同基礎，再依興趣選擇領域與實驗室。</p>
-<div class="steps">
-<div class="step"><b class="num">1</b><h4>大一：地板</h4>
-<p>普通心理學、微積分、心理統計；多聽演講，認識各領域的問題。</p></div>
-<div class="step"><b class="num">2</b><h4>大二：方法</h4>
-<p>心理實驗法（PsychoPy）、心理測驗、各領域核心課。開始看演講、認識老師。</p></div>
-<div class="step"><b class="num">3</b><h4>大三：進實驗室</h4>
-<p>選定方向，聯繫實驗室擔任研究助理；修習所屬領域的進階選修。</p></div>
-<div class="step"><b class="num">4</b><h4>大四：產出</h4>
-<p>專題研究、學士論文、研究所申請或就業準備；檢查畢業學分。</p></div>
-<div class="step"><b class="num">＋</b><h4>隨時</h4>
-<p>交換、研究實習與跨系選課，依自己的方向補足所需能力。</p></div>
-</div>
-<p><a class="btn" href="paths.html">八條領域路徑（先修順序與全部老師）</a></p></section>
-<section class="block" id="ra"><h2 class="serif">找實驗室當 RA</h2>
-<p class="sub">兩條路：看招募公告，或依研究興趣直接找老師。
-收藏候選老師並排比較，再決定敲哪扇門。</p>
-<h3>最新招募</h3><div class="list">{recruit_rows}</div>
-<p style="margin-top:16px"><a class="btn" href="people.html">依領域找老師與實驗室</a>
-<a class="btn light" href="compare.html">比較收藏的老師</a></p></section>
-<section class="block" id="project"><h2 class="serif">專題研究</h2>
-<div class="grid c3">
-<div class="card"><h3>先有問題，再找老師</h3><p>從演講與課程裡累積問題，
-帶著具體題目敲門，比「我想做研究」有效十倍。</p>
-<a class="go" href="updates.html">看演講紀錄找題目 →</a></div>
-<div class="card"><h3>研究學程與規定</h3><p>心理學系研究學程辦法、量化研究方法
-課程脈絡都在資源庫，先讀規定再規劃。</p>
-<a class="go" href="resources.html?q=研究學程">查研究學程 →</a></div>
-<div class="card"><h3>做出可展示的產出</h3><p>海報、程式碼、分析報告——
-研究所申請與就業都看證據，不看修課清單。</p>
-<a class="go" href="paths.html">各領域路徑 →</a></div>
-</div></section>
-<section class="block" id="forms"><h2 class="serif">表單與截止日</h2>
-<p class="sub">即將發生的演講與截止日附倒數；全部表單在資源庫搜尋。</p>
-<div class="list">{up_rows}</div>
-<p style="margin-top:16px"><a class="btn" href="resources.html">全部表單、法規、獎學金</a></p>
-</section>
-<section class="block" id="graduation"><h2 class="serif">畢業學分檢查</h2>
-<p class="sub">必修學分、修業規範、課程架構圖與轉系／輔系／雙主修資訊。
-正式學分認定以教務處與系辦公告為準。</p>
-<div class="grid c3">{grad_cards or '<p class="empty">修業規定整理中，請至資源庫搜尋。</p>'}</div>
-<div class="notice">學分抵免：入學前修習及格科目，經學系與教務處審核通過可抵免
-（詳見<a href="start.html#faq">常見問題</a>）。畢業前請逐項核對必修、選修與通識學分。</div>
-</section></div>"""
-    return page(base, "student.html", "台大心理系大學生專區：選課、RA、專題、畢業學分",
-                "在學大學部指南：四年選課節奏、找實驗室當 RA、專題研究、"
-                "表單截止日與畢業學分檢查資訊。", body)
+<section class="block" id="years"><h2>{t("修課規劃")}</h2>
+<p class="sub">{t("以下為一般性的修課節奏，實際必修與學分規定以系上修業規範為準。")}</p>
+<ol class="steps">{steps}</ol>
+<p><a href="paths.html#pathways">{t("各領域修課建議")}</a>・<a href="paths.html#rules">{t("修業規範")}</a></p></section>
+<section class="block" id="ra"><h2>{t("研究助理與專題")}</h2>
+<p>{t("RA_NOTE")}</p>
+<h3>{t("最新徵才公告")}</h3><div class="list">{recruit_rows}</div>
+<p><a href="research.html#labs">{t("實驗室一覽")}</a>・<a href="people.html">{t("依領域瀏覽教師")}</a>・<a href="compare.html">{t("教師比較")}</a></p></section>
+<section class="block" id="forms"><h2>{t("近期截止與活動")}</h2>
+<div class="list">{up_rows}</div><p><a href="resources.html#library">{t("全部表單、法規與獎學金")}</a></p></section>
+<section class="block" id="graduation"><h2>{t("修業與畢業規定")}</h2>
+<p class="sub">{t("必修學分、修業規範、課程架構與轉系、輔系、雙主修相關資訊；正式學分認定以教務處與系辦公告為準。")}</p>
+<div class="list">{grad_rows or f'<p class="empty">{t("請至常用資訊搜尋。")}</p>'}</div></section></div>"""
+    return page(base, "student.html", t("臺大心理學系在學生資訊：修課、研究助理、截止日與修業規定"),
+                t("臺大心理學系大學部修課規劃、研究助理與專題、近期截止日與修業規定。"),
+                body, crumbs=[(t("在學生"), "")])
 
 
 def search_page(base: str) -> str:
-    body = pagehead("全站搜尋", "老師、實驗室、課程、演講、表單，一次搜完。",
-                    "索引涵蓋全部老師、課程、消息、演講、榮譽、表單與 FAQ。")
-    body += """<div class="wrap"><div class="toolbar">
-<input type="search" id="sq" placeholder="輸入關鍵字，例如：意識、臨床、獎學金、老師姓名">
-<span class="count" id="scount"></span></div>
+    r = root("")
+    body = pagehead(t("全站搜尋"), t("搜尋範圍包含教師、課程、消息、演講、榮譽、表單、系所資訊與常見問題。"))
+    body += f"""<div class="wrap"><div class="toolbar">
+<input type="search" id="sq" placeholder="{t("輸入關鍵字，例如：意識、臨床、獎學金、教師姓名")}" aria-label="{t("搜尋")}">
+<span class="count" id="scount" aria-live="polite"></span></div>
+<div class="facets" id="skinds" role="group"></div>
 <div class="list" id="sresults"></div></div>
 <script>
+const R={json.dumps(r)},ALL={json.dumps(t("全部"), ensure_ascii=False)},NONE={json.dumps(t("找不到符合的內容，請改用其他關鍵字。"), ensure_ascii=False)},SHOWN={json.dumps(t("顯示 {n} 筆"), ensure_ascii=False)};
 const q0=new URLSearchParams(location.search).get('q')||'';
-const input=document.getElementById('sq');input.value=q0;
-let index=[];
-fetch('search-index.json').then(r=>r.json()).then(d=>{index=d;run();});
-function run(){const q=input.value.trim().toLowerCase();
- const hits=q?index.filter(e=>(e.title+' '+e.text+' '+e.kind).toLowerCase().includes(q))
-             :index.slice(0,30);
- document.getElementById('scount').textContent='顯示 '+hits.length+' 筆';
+const input=document.getElementById('sq');input.value=q0;let index=[],kind='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+fetch(R+'search-index.json').then(r=>r.json()).then(d=>{{index=d;run();}});
+function run(){{const q=input.value.trim().toLowerCase();
+ const base=q?index.filter(e=>(e.title+' '+e.text+' '+e.kind).toLowerCase().includes(q)):index.slice(0,40);
+ const kinds={{}};base.forEach(e=>kinds[e.kind]=(kinds[e.kind]||0)+1);
+ if(kind&&!kinds[kind])kind='';
+ document.getElementById('skinds').innerHTML=['<button type="button" data-k="" aria-pressed="'+(!kind)+'">'+ALL+'（'+base.length+'）</button>']
+  .concat(Object.keys(kinds).map(k=>'<button type="button" data-k="'+esc(k)+'" aria-pressed="'+(k===kind)+'">'+esc(k)+'（'+kinds[k]+'）</button>')).join('');
+ const hits=kind?base.filter(e=>e.kind===kind):base;
+ document.getElementById('scount').textContent=SHOWN.replace('{{n}}',hits.length);
  document.getElementById('sresults').innerHTML=hits.slice(0,200).map(e=>
-  '<div class="row"><div class="when">'+e.kind+'</div><div><h3><a href="'+e.url+'">'
-  +e.title+'</a></h3><p>'+(e.text||'').slice(0,140)+'</p></div></div>').join('')
-  ||'<p class="empty">找不到符合的內容，換個關鍵字試試。</p>';}
+  '<div class="row"><div class="when">'+esc(e.kind)+'</div><div><h3><a href="'+R+e.url+'" lang="zh-Hant">'
+  +esc(e.title)+'</a></h3><p lang="zh-Hant">'+esc((e.text||'').slice(0,140))+'</p></div></div>').join('')
+  ||'<p class="empty">'+NONE+'</p>';
+ const u=new URL(location.href);if(input.value.trim())u.searchParams.set('q',input.value.trim());else u.searchParams.delete('q');history.replaceState(null,'',u);}}
 input.addEventListener('input',run);
+document.getElementById('skinds').addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;run();}});
 </script>"""
-    return page(base, "search.html", "全站搜尋", "搜尋老師、課程、演講、表單與 FAQ。", body)
+    return page(base, "search.html", t("全站搜尋"), t("搜尋教師、課程、演講、表單與常見問題。"),
+                body, crumbs=[(t("全站搜尋"), "")])
 
 
 def compare_page(data: dict, base: str) -> str:
     fac = {fac_slug(f): f for f in data.get("faculty", [])}
     payload = {slug: {
-        "name": zh_name(f), "title": f.get("title") or "",
-        "directions": "、".join(directions_of(f)),
+        "name": zh_name(f), "title": t(title_of(f)),
+        "directions": "、".join(t(d) for d in directions_of(f)),
         "field": f.get("field") or "", "interests": f.get("interests") or f.get("focus") or "",
         "courses": f.get("courses_taught") or "", "office": f.get("office") or "",
         "url": f"faculty/{slug}.html",
         "lab": f.get("lab_url") or f.get("personal_url") or "",
-        "photo": f.get("photo_url") or "",
     } for slug, f in fac.items()}
-    body = pagehead("老師比較", "把候選指導教授並排看。",
-                    "在老師卡片按「收藏比較」加入；這個頁面的網址可分享，"
-                    "對方打開會看到同一份比較表。")
+    labels = [t(x) for x in ("教師", "職稱", "領域", "研究領域", "研究興趣", "教授課程", "辦公室", "實驗室／個人網頁", "前往", "移除")]
+    body = pagehead(t("教師比較"), t("在師資頁或教師頁按「加入比較」即可加入；此頁網址可分享，開啟後會顯示相同的比較表。"))
     body += """<div class="wrap"><div id="compare-root"></div></div>
 <script>
-const DATA=""" + json.dumps(payload, ensure_ascii=False) + """;
-const ids=(new URLSearchParams(location.search).get('ids')||'').split(',')
- .filter(Boolean);
+const DATA=""" + json.dumps(payload, ensure_ascii=False) + """,LB=""" + json.dumps(labels, ensure_ascii=False) + """,
+EMPTY=""" + json.dumps(t("尚未加入任何教師。"), ensure_ascii=False) + """,GO=""" + json.dumps(t("前往師資頁"), ensure_ascii=False) + """;
+function draw(){const ids=(new URLSearchParams(location.search).get('ids')||'').split(',').filter(Boolean);
 let favs=[];try{favs=JSON.parse(localStorage.getItem('atlas-favs')||'[]')}catch(e){}
-const chosen=(ids.length?ids:favs).filter(id=>DATA[id]);
-const root=document.getElementById('compare-root');
-if(!chosen.length){root.innerHTML='<p class="empty">還沒有收藏任何老師。'
- +'<a href="people.html">去找老師與實驗室 →</a></p>';}
-else{const rows=[['老師',f=>'<a href="'+f.url+'"><b>'+f.name+'</b></a>'],
- ['職稱',f=>f.title],['領域',f=>f.directions],['研究領域',f=>f.field],
- ['研究興趣',f=>f.interests],['教授課程',f=>f.courses],['辦公室',f=>f.office],
- ['實驗室／個人頁',f=>f.lab?'<a href="'+f.lab+'">前往</a>':'—']];
- root.innerHTML='<table class="compare"><tr><th></th>'
- +chosen.map(id=>'<th>'+DATA[id].name+'</th>').join('')+'</tr>'
- +rows.map(r=>'<tr><th>'+r[0]+'</th>'
- +chosen.map(id=>'<td>'+(r[1](DATA[id])||'—')+'</td>').join('')+'</tr>').join('')
- +'</table><p class="src">分享這個網址，對方會看到同一份比較表。</p>';}
+const chosen=(ids.length?ids:favs).filter(id=>DATA[id]);const root=document.getElementById('compare-root');
+if(!chosen.length){root.innerHTML='<p class="empty">'+EMPTY+' <a href="people.html">'+GO+'</a></p>';return;}
+const rows=[[LB[0],f=>'<a href="'+f.url+'"><b>'+f.name+'</b></a>'],[LB[1],f=>f.title],[LB[2],f=>f.directions],
+ [LB[3],f=>f.field],[LB[4],f=>f.interests],[LB[5],f=>f.courses],[LB[6],f=>f.office],
+ [LB[7],f=>f.lab?'<a href="'+f.lab+'" rel="noopener">'+LB[8]+'</a>':'—']];
+root.innerHTML='<div class="tablewrap"><table class="compare"><tr><th></th>'
+ +chosen.map(id=>'<th>'+DATA[id].name+' <button class="favbtn" type="button" data-rm="'+id+'">'+LB[9]+'</button></th>').join('')+'</tr>'
+ +rows.map(r=>'<tr><th>'+r[0]+'</th>'+chosen.map(id=>'<td>'+(r[1](DATA[id])||'—')+'</td>').join('')+'</tr>').join('')+'</table></div>';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;
+ let f=[];try{f=JSON.parse(localStorage.getItem('atlas-favs')||'[]')}catch(x){}
+ f=f.filter(x=>x!==b.dataset.rm);localStorage.setItem('atlas-favs',JSON.stringify(f));
+ const u=new URL(location.href);const ids=(u.searchParams.get('ids')||'').split(',').filter(x=>x&&x!==b.dataset.rm);
+ if(ids.length)u.searchParams.set('ids',ids.join(','));else u.searchParams.delete('ids');history.replaceState(null,'',u);draw();});
+draw();
 </script>"""
-    return page(base, "compare.html", "老師比較表",
-                "並排比較台大心理系老師的領域、研究興趣與課程。", body)
+    return page(base, "compare.html", t("教師比較"), t("並排比較臺大心理學系教師的領域、研究興趣與課程。"),
+                body, crumbs=[(t("師資"), "people.html"), (t("教師比較"), "")])
 
 
 def as_list(v) -> list[str]:
@@ -1758,63 +1849,79 @@ def as_list(v) -> list[str]:
 def faculty_detail_page(data: dict, base: str, f: dict) -> str:
     name = zh_name(f)
     dirs = directions_of(f)
+    ordered = rank_sorted(data.get("faculty", []))
+    i = next((k for k, x in enumerate(ordered) if x is f), 0)
+    prev_f, next_f = ordered[i - 1], ordered[(i + 1) % len(ordered)]
     related = rank_sorted([x for x in data.get("faculty", [])
                            if x is not f and set(directions_of(x)) & set(dirs)])
-    talks = [t for t in sorted_items(data, "talks") if name in (t.get("title") or "")][:5]
+    talks = [x for x in sorted_items(data, "talks") if name in (x.get("title") or "")][:6]
+    news = [x for x in sorted_items(data, "news") + sorted_items(data, "awards")
+            if name in (x.get("title") or "")][:6]
     facts = []
     for label, key in [("研究興趣", "interests"), ("教授課程", "courses_taught"),
                        ("學歷", "education"), ("經歷", "experience"),
                        ("榮譽", "honors"), ("代表著作", "publications")]:
         vals = as_list(f.get(key))
+        if key == "courses_taught" and f.get(key):
+            vals = [c.strip(" .。") for c in COURSE_SPLIT_RE.split(f[key]) if len(c.strip(" .。")) >= 2]
         if not vals and key == "interests" and f.get("focus"):
             vals = [f["focus"]]
-        if vals:
-            items = "".join(f"<li>{esc(v)}</li>" for v in vals[:10])
-            more = ""
-            if len(vals) > 10:
-                more = (f'<details class="more"><summary>展開其餘 {len(vals) - 10} 筆</summary><ul>'
-                        + "".join(f"<li>{esc(v)}</li>" for v in vals[10:]) + "</ul></details>")
-            wide = " wide" if key == "publications" else ""
-            facts.append(f'<div class="fact{wide}"><h4>{label}</h4><ul>{items}</ul>{more}</div>')
-    lab_btn = ""
+        if not vals:
+            continue
+        if key == "courses_taught":
+            items = "".join(f'<li><a href="../paths.html?q={esc(v)}#courses" lang="zh-Hant">{esc(v)}</a></li>'
+                            for v in vals)
+            facts.append(f'<div class="fact"><h4>{t(label)}</h4><ul>{items}</ul>'
+                         f'<p class="src">{t("點選課名可查看同課程的其他授課教師。")}</p></div>')
+            continue
+        items = "".join(f"<li>{esc(v)}</li>" for v in vals[:8])
+        more = ""
+        if len(vals) > 8:
+            more = (f'<details class="more"><summary>{tf("展開其餘 {n} 筆", n=len(vals) - 8)}</summary><ul>'
+                    + "".join(f"<li>{esc(v)}</li>" for v in vals[8:]) + "</ul></details>")
+        wide = " wide" if key == "publications" else ""
+        facts.append(f'<div class="fact{wide}"><h4>{t(label)}</h4><div lang="zh-Hant"><ul>{items}</ul>{more}</div></div>')
+    links = []
     if f.get("lab_url"):
-        lab_btn = f'<a class="btn" href="{esc(f["lab_url"])}" rel="noopener">實驗室網站</a>'
-    elif f.get("personal_url"):
-        lab_btn = f'<a class="btn" href="{esc(f["personal_url"])}" rel="noopener">個人頁</a>'
-    tags = "".join(f'<span class="tag">{esc(d)}</span>' for d in dirs)
-    talk_html = ""
-    if talks:
-        talk_html = ('<section class="block"><h2 class="serif">相關演講紀錄</h2>'
-                     '<div class="list">'
-                     + "".join(item_row("talks", t, "../") for t in talks)
-                     + "</div></section>")
+        links.append(f'<a class="btn" href="{esc(f["lab_url"])}" rel="noopener">{t("實驗室網站")}</a>')
+    if f.get("personal_url"):
+        links.append(f'<a class="btn light" href="{esc(f["personal_url"])}" rel="noopener">{t("個人網頁")}</a>')
+    rel_html = ""
+    if talks or news:
+        rel_html = (f'<section class="block"><h2>{t("相關消息與演講")}</h2><div class="list">'
+                    + "".join(item_row("talks", x, "../", True) for x in talks)
+                    + "".join(item_row(x.get("category") or "news", x, "../", True) for x in news
+                              if (x.get("category") or "news") in CATEGORIES)
+                    + "</div></section>")
     related_html = ""
     if related:
-        related_html = (f'<section class="block"><h2 class="serif">同領域的其他老師（{len(related)} 位）</h2>'
+        related_html = (f'<section class="block"><h2>{tf("同領域的其他教師（{n} 位）", n=len(related))}</h2>'
                         '<div class="minis" data-sort-stroke>'
-                        + "".join(mini_card(x, "../") for x in related)
-                        + "</div></section>")
+                        + "".join(mini_card(x, "../") for x in related) + "</div></section>")
+    pn = (f'<nav class="prevnext"><a href="{esc(fac_slug(prev_f))}.html">← {esc(zh_name(prev_f))}</a>'
+          f'<a href="../people.html">{t("全部教師")}</a>'
+          f'<a href="{esc(fac_slug(next_f))}.html">{esc(zh_name(next_f))} →</a></nav>')
     body = f"""<div class="wrap"><div class="detail-hero">
-<div>{photo_html(f, "../")}<p class="src">照片來源：台大心理系官方網站</p></div>
-<div><div>{tags}</div>
-<h1 class="serif">{esc(name)}</h1>
-<p class="meta-lg">{esc(f.get('name'))}<br>
-{esc(title_of(f))}（{esc(role_of(f))}）{('・' + esc(f['field'])) if f.get('field') else ''}
-{('<br>辦公室 ' + esc(f['office'])) if f.get('office') else ''}</p>
-<p>{lab_btn} <button class="favbtn" data-fav="{esc(fac_slug(f))}">☆ 收藏比較</button>
-<a class="btn light" href="../people.html?direction={esc(dirs[0] if dirs else '')}">同領域全部老師</a></p>
+<div>{photo_html(f, "../")}<p class="src">{t("照片來源：臺大心理學系官方網站")}</p></div>
+<div><h1 lang="zh-Hant">{esc(name)}</h1>
+<p class="meta-lg"><span lang="zh-Hant">{esc(f.get('name'))}</span><br>
+{esc(t(title_of(f)))}（{esc(t(ROLE_HEADINGS.get(role_of(f), role_of(f))))}）<br>
+{t("領域")}：{'、'.join(f'<a href="../people.html?direction={esc(d)}">{esc(t(d))}</a>' for d in dirs)}
+{('<br>' + t('研究領域') + '：<span lang="zh-Hant">' + esc(f['field']) + '</span>') if f.get('field') else ''}
+{('<br>' + t('辦公室') + '：' + esc(f['office'])) if f.get('office') else ''}</p>
+<p class="actions">{' '.join(links)} <button class="favbtn" type="button" data-fav="{esc(fac_slug(f))}">{t("加入比較")}</button></p>
 {src_line(f)}
-{f'<p class="src">分類依據：{esc(f["direction_basis"])}</p>' if f.get('direction_basis') else ''}
 </div></div>
 <div class="facts">{''.join(facts)}</div>
-{talk_html}{related_html}</div>"""
+{rel_html}{related_html}{pn}</div>"""
     return page(base, f"faculty/{fac_slug(f)}.html",
-                f"{name}老師：研究興趣、課程與實驗室",
-                f"台大心理系{name}（{f.get('title') or ''}）的研究興趣、"
-                f"教授課程、學歷與代表著作整理。", body, prefix="../",
+                tf("{name}：研究興趣、授課與實驗室", name=name),
+                tf("臺大心理學系{name}（{title}）的研究興趣、教授課程、學歷與代表著作。",
+                   name=name, title=t(title_of(f))), body, prefix="../",
                 jsonld={"@context": "https://schema.org", "@type": "Person",
                         "name": name, "jobTitle": f.get("title") or "",
-                        "affiliation": "國立臺灣大學心理學系（非官方整理）"})
+                        "affiliation": "國立臺灣大學心理學系"},
+                crumbs=[(t("師資"), "people.html"), (name, "")])
 
 
 def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
@@ -1822,46 +1929,40 @@ def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
     d = detail_of(rec)
     lines = body_lines(rec)
     prose = "".join(f"<p>{esc(x)}</p>" for x in lines) or \
-        "<p>官方頁面未提供更多內文，標題與日期如上。</p>"
+        "<p>官方頁面未提供更多內文。</p>"
     facts = []
     for label2, val in [("日期", rec.get("date")), ("時間", d.get("event_time")),
                         ("地點", d.get("location")), ("截止／報名", d.get("deadline"))]:
         if val:
             cd = (f' <span class="countdown" data-date="{esc(val)}"></span>'
                   if label2 in ("日期", "截止／報名") and re.match(r"\d{4}-\d{2}-\d{2}", str(val)) else "")
-            facts.append(f'<div class="fact"><h4>{label2}</h4><p>{esc(val)}{cd}</p></div>')
-    links = d.get("links") or []
-    downloads = d.get("downloads") or []
+            facts.append(f"<tr><th>{label2}</th><td>{esc(val)}{cd}</td></tr>")
+    links = (d.get("downloads") or []) + (d.get("links") or [])
     link_html = ""
-    if downloads or links:
-        items = "".join(
+    if links:
+        link_html = ('<div class="fact"><h4>相關連結與下載</h4><ul>' + "".join(
             f'<li><a href="{esc(x.get("url"))}" rel="noopener">{esc(x.get("text") or x.get("url"))}</a></li>'
-            for x in (downloads + links)[:15])
-        link_html = f'<div class="fact"><h4>相關連結與下載</h4><ul>{items}</ul></div>'
-    # Related: same category recent + faculty mentioned in title
-    related = [r for r in sorted_items(data, cat) if r.get("id") != rec.get("id")][:4]
-    mentioned = [f for f in data.get("faculty", [])
-                 if zh_name(f) and zh_name(f) in (rec.get("title") or "")]
+            for x in links[:15]) + "</ul></div>")
+    recs = sorted_items(data, cat)
+    idx = next((k for k, r in enumerate(recs) if r.get("id") == rec.get("id")), 0)
+    newer = recs[idx - 1] if idx > 0 else None
+    older = recs[idx + 1] if idx + 1 < len(recs) else None
+    pn = '<nav class="prevnext">' + (
+        f'<a href="../{item_path(cat, newer)}">← 較新：{esc((newer.get("title") or "")[:24])}</a>' if newer else "<span></span>") + (
+        f'<a href="../{cat}.html">全部{label}</a>') + (
+        f'<a href="../{item_path(cat, older)}">較舊：{esc((older.get("title") or "")[:24])} →</a>' if older else "<span></span>") + "</nav>"
+    mentioned = [f for f in data.get("faculty", []) if zh_name(f) and zh_name(f) in (rec.get("title") or "")]
     mention_html = ""
     if mentioned:
-        mention_html = ('<section class="block"><h2 class="serif">提到的老師</h2>'
-                        '<div class="minis">'
-                        + "".join(mini_card(f, "../") for f in mentioned)
-                        + "</div></section>")
-    body = f"""<div class="wrap">
-<div class="pagehead"><span class="tag">{esc(label)}</span>
-<h1 class="serif" style="font-size:clamp(30px,4.6vw,48px)">{esc(rec.get('title'))}</h1>
-{src_line(rec)}</div>
-<div class="facts">{''.join(facts)}{link_html}</div>
-<div class="prose">{prose}</div>
-{mention_html}
-<section class="block"><h2 class="serif">更多{esc(label)}</h2>
-<div class="list">{''.join(item_row(cat, r, '../') for r in related)}</div>
-<p><a class="btn light" href="../{cat}.html">全部{esc(label)} →</a></p></section>
-</div>"""
+        mention_html = ('<section class="block"><h2>相關教師</h2><div class="minis">'
+                        + "".join(mini_card(f, "../") for f in mentioned) + "</div></section>")
+    body = f"""<div class="wrap pagehead"><h1>{esc(rec.get('title'))}</h1>{src_line(rec)}</div>
+<div class="wrap">{f'<div class="tablewrap" style="max-width:820px"><table class="data">{"".join(facts)}</table></div>' if facts else ''}
+<div class="prose">{prose}</div>{link_html}
+{mention_html}{pn}</div>"""
     return page(base, item_path(cat, rec), rec.get("title") or label,
-                (lines[0][:120] if lines else f"台大心理系{label}紀錄。"),
-                body, prefix="../")
+                (lines[0][:120] if lines else f"臺大心理學系{label}。"),
+                body, prefix="../", crumbs=[("最新消息", "updates.html"), (label, f"{cat}.html")])
 
 
 def resource_detail_page(data: dict, base: str, r: dict) -> str:
@@ -1869,29 +1970,42 @@ def resource_detail_page(data: dict, base: str, r: dict) -> str:
     summary = r.get("summary") or ""
     prose_lines = lines or ([summary] if summary else [])
     prose = "".join(f"<p>{esc(x)}</p>" for x in prose_lines) or \
-        "<p>本站整理此資源的分類與適用對象；填寫與下載請用下方官方連結。</p>"
+        "<p>本頁整理此資源的分類與適用對象；檔案請由下方官方連結下載。</p>"
     downloads = r.get("downloads") or []
     links = r.get("links") or []
     dl_html = ""
     if downloads:
-        dl_html = "<p>" + "".join(
-            f'<a class="btn" href="{esc(x.get("url"))}" rel="noopener">'
-            f'下載：{esc(x.get("text") or "檔案")}</a> ' for x in downloads[:5]) + "</p>"
+        dl_html = "<p>" + " ".join(
+            f'<a class="btn" href="{esc(x.get("url"))}" rel="noopener">下載：{esc(x.get("text") or "檔案")}</a>'
+            for x in downloads[:5]) + "</p>"
     link_items = "".join(
         f'<li><a href="{esc(x.get("url"))}" rel="noopener">{esc(x.get("text") or x.get("url"))}</a></li>'
         for x in links[:15])
-    body = f"""<div class="wrap">
-<div class="pagehead"><span class="tag">{esc(r.get('category'))}</span>
-<span class="tag yellow">適用：{esc(r.get('audience'))}</span>
-<h1 class="serif" style="font-size:clamp(30px,4.6vw,48px)">{esc(r.get('title'))}</h1>
-{src_line(r)}</div>
-<div class="prose">{prose}</div>{dl_html}
-{f'<div class="fact" style="max-width:820px"><h4>相關連結</h4><ul>{link_items}</ul></div>' if link_items else ''}
-<p style="margin-top:24px"><a class="btn light" href="../resources.html">回資源庫 →</a></p>
-</div>"""
+    body = f"""<div class="wrap pagehead"><h1>{esc(r.get('title'))}</h1>
+<p>分類：{esc(r.get('category'))}・適用：{esc(r.get('audience'))}</p>{src_line(r)}</div>
+<div class="wrap"><div class="prose">{prose}</div>{dl_html}
+{f'<div class="fact" style="max-width:820px"><h4>相關連結</h4><ul>{link_items}</ul></div>' if link_items else ''}</div>"""
     return page(base, f"resources/{r.get('id')}.html", r.get("title") or "資源",
-                summary[:120] or "台大心理系表單、法規與獎學金資源整理。",
-                body, prefix="../")
+                summary[:120] or "臺大心理學系表單、法規與獎學金資源。",
+                body, prefix="../", crumbs=[("常用資訊", "resources.html"), (r.get("title") or "", "")])
+
+
+def completeness_page(data: dict, base: str) -> str:
+    rows = []
+    for sec in data.get("sections", []):
+        n_kids = len(section_children(data, sec))
+        rows.append(f'<div class="row"><div class="when">{esc(sec.get("group"))}</div>'
+                    f'<div><h3><a href="{section_slug(sec)}">{esc(sec.get("title"))}</a></h3>'
+                    f'<p>欄目全文已收錄' + (f'，含 {n_kids} 個子頁面' if n_kids else '') + '</p>'
+                    f'{src_line(sec)}</div></div>')
+    dc = "；".join(f"{label} {sum(1 for r in data.get(c, []) if detail_of(r).get('body_lines'))}"
+                   f"／{len(data.get(c, []))} 筆有內文" for c, label in CATEGORIES.items())
+    body = pagehead("資料完整性對照",
+                    f"官方網站 {len(data.get('sections', []))} 個欄目皆已收錄；{dc}。"
+                    "課程網的 robots.txt 禁止爬取課程清單，因此本站改以每位教師官方頁面的授課資料整理課程。")
+    body += f'<div class="wrap"><div class="list">{"".join(rows)}</div></div>'
+    return page(base, "completeness.html", "資料完整性對照", "官方網站欄目與本站收錄狀態對照。",
+                body, crumbs=[("資料完整性對照", "")])
 
 
 def search_index(data: dict) -> list[dict]:
@@ -1954,29 +2068,37 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
 
     write("assets/style.css", CSS)
     write("assets/app.js", JS)
-    write("index.html", home_page(data, base, today))
-    write("start.html", start_page(data, base))
-    write("people.html", people_page(data, base, "people.html"))
+    NAV_TREE[:] = nav_tree(data)
+    LAST_CRAWL[0] = (data.get("meta") or {}).get("last_crawl") or today
+    for code, _, _ in LANGS:
+        _LANG[0] = code
+        pre = "" if code == "zh" else f"{code}/"
+        write(pre + "index.html", home_page(data, base, today))
+        write(pre + "start.html", start_page(data, base))
+        write(pre + "people.html", people_page(data, base, "people.html"))
+        write(pre + "research.html", research_page(data, base))
+        write(pre + "paths.html", paths_page(data, base, "paths.html"))
+        write(pre + "student.html", student_page(data, base, today))
+        write(pre + "resources.html", resources_page(data, base, today))
+        write(pre + "updates.html", updates_page(data, base, today))
+        write(pre + "about.html", about_page(data, base))
+        write(pre + "contact.html", contact_page(base))
+        write(pre + "search.html", search_page(base))
+        write(pre + "compare.html", compare_page(data, base))
+        for f in data.get("faculty", []):
+            write(pre + f"faculty/{fac_slug(f)}.html", faculty_detail_page(data, base, f))
+    _LANG[0] = "zh"
+    # legacy aliases keep old links working
     write("faculty.html", people_page(data, base, "faculty.html"))
-    write("paths.html", paths_page(data, base, "paths.html"))
     write("courses.html", paths_page(data, base, "courses.html"))
-    write("student.html", student_page(data, base, today))
-    write("resources.html", resources_page(data, base, today))
-    write("updates.html", updates_page(data, base, today))
-    write("about.html", about_page(data, base))
-    write("fields.html", about_page(data, base))
+    write("fields.html", research_page(data, base))
     write("admissions.html", start_page(data, base))
     write("faq.html", start_page(data, base))
     write("completeness.html", completeness_page(data, base))
-    write("contact.html", contact_page(base))
-    write("search.html", search_page(base))
-    write("compare.html", compare_page(data, base))
     for cat in CATEGORIES:
         write(f"{cat}.html", listing_page(data, base, cat))
         for rec in data.get(cat, []):
             write(item_path(cat, rec), item_detail_page(data, base, cat, rec))
-    for f in data.get("faculty", []):
-        write(f"faculty/{fac_slug(f)}.html", faculty_detail_page(data, base, f))
     for r in derive_resources(data):
         write(f"resources/{r.get('id')}.html", resource_detail_page(data, base, r))
     for sec in data.get("sections", []):

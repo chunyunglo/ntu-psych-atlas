@@ -902,3 +902,35 @@ def parse_subpage_links(html_text: str, url: str, section_path: str) -> list[dic
         seen.add(full)
         out.append({"url": full, "text": label, "date": None})
     return out
+
+
+# Homepage right-column banners are images without alt text, so the label
+# comes from the banner image file (the official site's own naming). Unknown
+# banners fall back to the link's host name.
+BANNER_LABELS = {
+    "01": "臺大心理學系 Facebook 粉絲專頁",
+    "06": "神經生物與認知科學研究中心",
+    "07": "身體・心靈・文化整合影像研究中心",
+    "08": "情緒計畫",
+    "03": "台灣心理學會",
+    "11": "本土心理學研究",
+    "10": "臺灣大學理學院",
+    "09": "國立臺灣大學",
+}
+_BANNER_RE = re.compile(
+    r'<a[^>]+href="(https?://[^"]+)"[^>]*>\s*<img[^>]+src="([^"]+)"', re.S)
+
+
+def parse_homepage_links(html_text: str, url: str, fetched_on: str) -> list[dict]:
+    """External links in the official homepage banner column, in page order."""
+    start = html_text.find("customrightbanner")
+    if start < 0:
+        return []
+    region = html_text[start:html_text.find("</div>", start)]
+    out = []
+    for href, src in _BANNER_RE.findall(region):
+        key = src.rsplit("/", 1)[-1].split(".")[0]
+        label = BANNER_LABELS.get(key) or urlparse(href).netloc
+        out.append({"title": label, "url": href, "source_url": url,
+                    "fetched_on": fetched_on})
+    return out
