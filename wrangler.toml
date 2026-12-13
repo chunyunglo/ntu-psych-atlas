@@ -1,6 +1,7 @@
-# Cloudflare Pages（連 GitHub 自動建置）。Git 連動的專案會讀這個檔：
-# name 必須和 Cloudflare 上的 Pages 專案名稱相同；輸出目錄是 dist。
-# 建置指令在 Cloudflare 後台設定，見 README「自動更新與部署」。
+# Cloudflare Pages project: ntu-psych-atlas (https://ntu-psych-atlas.pages.dev)
+# Deployed by .github/workflows/update.yml when CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID repo secrets exist. Manual deploy:
+#   npx wrangler pages deploy dist --project-name ntu-psych-atlas --branch main
 name = "ntu-psych-atlas"
 compatibility_date = "2026-12-13"
 pages_build_output_dir = "dist"

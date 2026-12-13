@@ -29,7 +29,7 @@ data/
 tests/         fixture HTML 離線測試
 dist/          建置輸出（Cloudflare Pages 部署目錄）
 wrangler.toml  Cloudflare Pages 設定
-.github/workflows/update.yml  定時爬取＋測試＋資料入庫（建置上線由 Cloudflare 連 Git 處理）
+.github/workflows/update.yml  定時爬取＋測試＋建置＋部署（見下方「自動更新與部署」）
 ```
 
 官方頁面結構（2026-12-13 實查）：系網為 Joomla，列表頁是
@@ -75,28 +75,25 @@ python -m atlas.build --data data/atlas.json --out dist
 
 ## 自動更新與部署
 
-### 分工（2026-12-13 決定）
+### 為什麼用 GitHub Actions（2026-12-13 決定）
 
-- **GitHub Actions 負責爬資料**：爬蟲與產生器都是 Python，Actions 一套就有
-  cron、Python 環境，以及每次資料變更的 git 歷史。沒有用 Cloudflare Workers
-  Cron 觸發 `workflow_dispatch`，因為那樣要多維護一套系統和一個 GitHub token。
-- **Cloudflare Pages 負責建置與上線**：Pages 專案連到這個 GitHub repo，
-  main 每有新 commit（包括爬蟲 bot 提交的資料更新、介面改動），Cloudflare
-  就自己跑建置指令並部署。Actions 不需要任何 Cloudflare 金鑰。
+爬蟲與產生器都是 Python。直接用 GitHub Actions 跑，一套系統就同時有
+cron、Python 環境，以及每次資料變更的 git 歷史，方便稽核。沒有採用
+Cloudflare Workers Cron 觸發 `workflow_dispatch`，因為那樣要多維護一套
+系統和一個 GitHub token secret。
 
-### Actions 什麼時候會跑（`.github/workflows/update.yml`）
+### 什麼時候會跑（`.github/workflows/update.yml`）
 
 | 觸發 | 時間（台北） | 做什麼 |
 |---|---|---|
 | 每日排程 | 每天 06:17 | 最新消息、演講、榮譽；歷史回溯一批（每欄目 10 頁，增量續跑）；逐筆詳細頁 |
 | 每週排程 | 每週二 06:23 | 師資名單與詳細頁、全站欄目、欄目全文與子頁面（含行政人員表，`section-pages`）、詳細頁、課程 |
-| 推到 main | 推送當下 | 不爬取，只跑測試與試建置當作檢查（只改 `data/` 或 `.md` 時不觸發） |
+| 推到 main | 推送當下 | 不爬取，只跑測試、建置與部署，讓介面改動立刻上線（只改 `data/` 或 `.md` 時不觸發） |
 | 手動 | 隨時 | Actions → crawl-build-deploy → Run workflow，選爬取群組與學期 |
 
-排程執行的順序：爬取 → 離線測試 → 試建置 `dist/` → 資料有變化就由 bot
-commit `data/atlas.json`、`data/crawl-state.json` 回 main → Cloudflare 偵測到
-新 commit 後建置上線。測試或試建置失敗時 job 停下、不 commit，所以壞資料
-不會觸發上線。
+每次執行的順序：爬取 → 離線測試 → 建置 `dist/` → 資料有變化就由
+bot commit `data/atlas.json`、`data/crawl-state.json` 回 main → 部署。
+測試或建置失敗時整個 job 停下，不會部署壞掉的版本。
 
 ### 錯誤處理
 
@@ -104,46 +101,35 @@ commit `data/atlas.json`、`data/crawl-state.json` 回 main → Cloudflare 偵�
   最新 main 後重試，最多三次；仍失敗或 rebase 衝突時 job 直接報錯，
   不會把錯誤吞掉。
 - **課程爬取**：課程網列表是 JS 載入，抓不到時爬蟲會印出說明並跳過。
-  若真的出錯，該步驟標為失敗並在執行摘要顯示警告，但不擋住其他資料入庫。
-- **Cloudflare 建置失敗**：GitHub 的 commit 上會出現 Cloudflare 的失敗檢查，
-  點 Details 可看 log 或直接 Rerun；網站會維持上一個成功的版本。
+  若真的出錯，該步驟標為失敗並在執行摘要顯示警告，但不擋住其他資料
+  入庫與部署。
+- **部署被跳過**：沒設 Cloudflare secrets 時，執行摘要會出現
+  「Deploy skipped」警告。
 
-### Cloudflare Pages 設定
+### 需要在 GitHub 設定的東西
 
-Workers & Pages → Create → Pages → Import an existing Git repository →
-選 `chunyunglo/ntu-psych-atlas`：
+到 repo 的 Settings → Secrets and variables → Actions：
 
-| 設定 | 值 |
-|---|---|
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | `python -m unittest discover -s tests && python -m atlas.build --data data/atlas.json --out dist` |
-| Build output directory | `dist` |
+| 種類 | 名稱 | 用途 |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | Cloudflare API token，權限需含 Account → Cloudflare Pages → Edit |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 帳號 ID（Cloudflare 後台右側欄可找到） |
+| Variable | `COURSE_SEMESTERS` | 每週要爬的學期，空白分隔，例如 `114-2 115-1`；沒設時用 workflow 內的預設值 |
 
-Python 版本由 repo 根目錄的 `.python-version` 決定（Cloudflare 與 Actions
-共用），程式只用標準函式庫，不需要安裝套件。專案名稱要和 `wrangler.toml`
-的 `name` 相同。
+兩個 secrets 都設好後才會自動部署到 Pages 專案 `ntu-psych-atlas`
+（https://ntu-psych-atlas.pages.dev ）。
 
-注意：直接上傳（Direct Upload）建立的 Pages 專案不能改成連 Git，只能另建
-新專案。建站初期的 `ntu-psych-atlas` 就是直接上傳型。
+### 手動部署
 
-### GitHub 設定（可選）
-
-Settings → Secrets and variables → Actions → Variables：
-
-| 名稱 | 用途 |
-|---|---|
-| `COURSE_SEMESTERS` | 每週要爬的學期，空白分隔，例如 `114-2 115-1`；沒設時用 workflow 內的預設值 |
-
-### 本機預覽
+本機有 Node.js 時：
 
 ```bash
 python -m atlas.build --data data/atlas.json --out dist
-python -m http.server -d dist 8000
+npx wrangler pages deploy dist --project-name ntu-psych-atlas --branch main
 ```
 
-`scripts/deploy*.py` 是建站初期直接上傳用的腳本，依賴特定環境的
-Cloudflare CLI；改成 Git 連動後不再需要。
+`scripts/deploy*.py` 是建站初期在特定環境用的直接上傳腳本，依賴該環境的
+Cloudflare CLI，其他機器請改用上面的 wrangler 指令或 workflow。
 
 ### 自訂網域（可選）
 
