@@ -1,6 +1,7 @@
-# Cloudflare Pages deployment (not yet connected/deployed).
-# Deploy manually after connecting Cloudflare:
-#   npx wrangler pages deploy dist --project-name ntu-psych-atlas
+# Cloudflare Pages project: ntu-psych-atlas (https://ntu-psych-atlas.pages.dev)
+# Deployed by .github/workflows/update.yml when CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID repo secrets exist. Manual deploy:
+#   npx wrangler pages deploy dist --project-name ntu-psych-atlas --branch main
 name = "ntu-psych-atlas"
 compatibility_date = "2026-12-13"
 pages_build_output_dir = "dist"

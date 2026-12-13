@@ -1,0 +1,154 @@
+name: crawl-build-deploy
+# 台大心理地圖：定時爬取官方公開頁面 → 測試 → 建置 → 資料入庫 → 部署 Cloudflare Pages。
+#
+# 排程決定（2026-12-13）：直接用 GitHub Actions 跑 Python 爬蟲，不用
+# Cloudflare Workers Cron 觸發 workflow_dispatch。後者多一套系統，還要多維護
+# 一個 GitHub token secret；Actions 一套就有 cron、Python 與資料變更的 git 歷史。
+#
+# 觸發方式：
+#   schedule  每日 22:17 UTC（台北 06:17）：消息／演講／榮譽＋歷史回溯一批＋詳細頁
+#             每週一 22:23 UTC（台北週二 06:23）：師資、師資詳細頁、全欄目、詳細頁、課程
+#   push      main 上的程式或介面改動（data/ 以外）：不爬取，只測試、建置、部署，
+#             讓介面改動不用等到隔天排程才上線
+#   workflow_dispatch  手動指定爬取群組與學期
+#
+# 學期設定：每週課程爬取讀 repo 變數 COURSE_SEMESTERS（Settings → Secrets and
+# variables → Actions → Variables），例如「114-2 115-1」。沒設就用下方預設值。
+# 換學期只要改變數，不用改這個檔。
+on:
+  schedule:
+    - cron: "17 22 * * *"
+    - cron: "23 22 * * 1"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+      - "**.md"
+  workflow_dispatch:
+    inputs:
+      group:
+        description: "Crawl group"
+        type: choice
+        options: [daily, details, faculty, faculty-details, sections, history, courses, all]
+        default: daily
+      semesters:
+        description: "Semesters for courses, space-separated, e.g. 114-2 115-1"
+        default: "114-2 115-1"
+
+permissions:
+  contents: write
+
+# 同一時間只跑一個，避免兩次執行同時改 data/atlas.json。
+concurrency:
+  group: crawl-build-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # 放在 job 層級，step 的 if 才讀得到（step 自己的 env 在它的 if 裡不可靠）。
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      COURSE_SEMESTERS: ${{ vars.COURSE_SEMESTERS || '114-2 115-1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Decide plan
+        id: plan
+        run: |
+          case "${{ github.event_name }}:${{ github.event.schedule }}" in
+            "schedule:23 22 * * 1") echo "plan=weekly" >> "$GITHUB_OUTPUT" ;;
+            "schedule:17 22 * * *") echo "plan=daily" >> "$GITHUB_OUTPUT" ;;
+            push:*)                 echo "plan=build-only" >> "$GITHUB_OUTPUT" ;;
+            *)                      echo "plan=manual" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Crawl (daily listings + incremental history backfill + details)
+        if: steps.plan.outputs.plan == 'daily'
+        run: |
+          python -m atlas.crawler daily
+          python -m atlas.crawler history --batch-pages 10
+          python -m atlas.crawler details
+
+      - name: Crawl (weekly faculty, sections, details)
+        if: steps.plan.outputs.plan == 'weekly'
+        run: |
+          python -m atlas.crawler faculty
+          python -m atlas.crawler faculty-details
+          python -m atlas.crawler sections
+          python -m atlas.crawler details
+
+      # 課程網列表是 JS 載入，抓不到時爬蟲會印說明並跳過（不會報錯）。
+      # 真的出錯（網路、解析例外）時這一步標成失敗並在摘要顯示警告，
+      # 但不擋住其他資料的入庫與部署。
+      - name: Crawl courses (weekly, non-blocking)
+        id: courses
+        if: steps.plan.outputs.plan == 'weekly'
+        continue-on-error: true
+        run: python -m atlas.crawler courses --semesters $COURSE_SEMESTERS
+
+      - name: Warn if course crawl failed
+        if: steps.courses.outcome == 'failure'
+        run: |
+          echo "::warning title=Course crawl failed::courses 爬取失敗（學期 $COURSE_SEMESTERS），其他資料照常更新。請看上一步的 log。"
+
+      - name: Crawl (manual dispatch)
+        if: steps.plan.outputs.plan == 'manual'
+        env:
+          GROUP: ${{ inputs.group }}
+          SEMESTERS: ${{ inputs.semesters }}
+        run: python -m atlas.crawler "$GROUP" --semesters $SEMESTERS
+
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build static site
+        run: python -m atlas.build --data data/atlas.json --out dist
+
+      # 資料有變才 commit。push 失敗（例如期間有人推了新 commit）就 rebase 後重試，
+      # 三次都失敗就讓 job 失敗，不再用 `|| true` 把錯誤吞掉。
+      - name: Commit data changes
+        if: steps.plan.outputs.plan != 'build-only'
+        run: |
+          git config user.name "ntu-psych-atlas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/atlas.json data/crawl-state.json
+          if git diff --cached --quiet; then
+            echo "no data changes"
+            exit 0
+          fi
+          git commit -m "data: scheduled crawl update"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt); rebasing onto origin/main"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::rebase onto origin/main conflicted; data commit not pushed"
+              exit 1
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::push failed after 3 attempts"
+          exit 1
+
+      # 只有兩個 secrets 都設了才部署；沒設時乾淨跳過，workflow 不失敗。
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_CF == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name ntu-psych-atlas --branch main
+
+      - name: Note skipped deploy
+        if: env.HAS_CF != 'true'
+        run: |
+          echo "::warning title=Deploy skipped::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 沒有設定，已完成爬取與建置但沒有部署。"

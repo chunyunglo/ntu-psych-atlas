@@ -29,7 +29,7 @@ data/
 tests/         fixture HTML 離線測試
 dist/          建置輸出（Cloudflare Pages 部署目錄）
 wrangler.toml  Cloudflare Pages 設定
-.github/workflows/update.yml  定時爬取＋建置（部署步驟待連接後啟用）
+.github/workflows/update.yml  定時爬取＋測試＋建置＋部署（見下方「自動更新與部署」）
 ```
 
 官方頁面結構（2026-12-13 實查）：系網為 Joomla，列表頁是
@@ -58,24 +58,6 @@ python -m atlas.crawler all --semesters 114-2
 python -m atlas.build --data data/atlas.json --out dist
 ```
 
-## 定時更新
-
-選 **GitHub Actions** 而非 Workers Cron：爬蟲與產生器是 Python，
-Actions 有完整 Python 環境、免費額度足夠，且資料變更會進 git 歷史
-可稽核；Workers 需把解析器改寫成 JS 或外接 Python 主機。
-排程：消息每日、課程每週（學期初可手動 workflow_dispatch 密集跑）、
-師資每月。見 `.github/workflows/update.yml`。
-
-## 部署到 Cloudflare（尚未連接）
-
-1. 連接 Cloudflare 帳號（在 Muse 連接器或 Cloudflare 後台授權）。
-2. 建立 Pages 專案 `ntu-psych-atlas`，或執行
-   `npx wrangler pages deploy dist --project-name ntu-psych-atlas`。
-3. 在 GitHub repo 設定 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`
-   secrets，並取消 workflow 中 deploy 步驟的註解。
-4. 綁自訂網域（可選），並把 `atlas/build.py` 的 `DEFAULT_BASE`
-   改為正式網域，重新建置讓 canonical/sitemap 正確。
-
 ## 資料來源與非官方聲明
 
 來源僅限公開官方頁面：psy.ntu.edu.tw（消息、演講、榮譽、師資、
@@ -87,29 +69,71 @@ Actions 有完整 Python 環境、免費額度足夠，且資料變更會進 git
 
 - 官方改版導致解析失敗：更新 `tests/fixtures/` 對應 fixture，
   修 `atlas/parsers.py`，測試全綠再上線。
-- 新學期：workflow_dispatch 指定新學期跑 courses。
+- 新學期：改 repo 變數 `COURSE_SEMESTERS`（見下方），或手動 Run workflow 選 `courses` 並填學期。
 - SEO：上線後提交 sitemap 到 Google Search Console，追蹤長尾查詢排名。
 
-## 排程與部署（2026-12-13 決定）
+## 自動更新與部署
 
-定時爬取用 **GitHub Actions 直接跑 Python 爬蟲**，不用 Cloudflare
-Workers Cron 觸發 workflow_dispatch——後者多一套系統、還要多維護一個
-GitHub token secret；Actions 一套就同時有 cron、Python 環境與資料變更
-的 git 歷史，維護最簡單。
+### 為什麼用 GitHub Actions（2026-12-13 決定）
 
-排程（Asia/Taipei）：
-- 每日 06:17：最新消息／演講／榮譽 + 歷史回溯一批（10 頁/欄目，增量續跑）
-- 每週二 06:23：師資名單、師資詳細頁、全欄目、課程檢查
-- 資料有變化時自動 commit 回 repo 並重新建置
+爬蟲與產生器都是 Python。直接用 GitHub Actions 跑，一套系統就同時有
+cron、Python 環境，以及每次資料變更的 git 歷史，方便稽核。沒有採用
+Cloudflare Workers Cron 觸發 `workflow_dispatch`，因為那樣要多維護一套
+系統和一個 GitHub token secret。
 
-部署：workflow 的 Cloudflare Pages 部署步驟只在 repo secrets
-`CLOUDFLARE_API_TOKEN` 與 `CLOUDFLARE_ACCOUNT_ID` 存在時執行；
-不存在時乾淨跳過、workflow 不失敗。之後到 GitHub repo
-Settings → Secrets and variables → Actions 設定這兩個 secrets，
-即可啟用自動部署。在此之前網站由維護者直接部署到
-https://ntu-psych-atlas.pages.dev 。
+### 什麼時候會跑（`.github/workflows/update.yml`）
 
-`dist/` 不入庫（建置產物，workflow 每次重建）；`.cache/` 不入庫。
+| 觸發 | 時間（台北） | 做什麼 |
+|---|---|---|
+| 每日排程 | 每天 06:17 | 最新消息、演講、榮譽；歷史回溯一批（每欄目 10 頁，增量續跑）；逐筆詳細頁 |
+| 每週排程 | 每週二 06:23 | 師資名單與詳細頁、全站欄目、詳細頁、課程 |
+| 推到 main | 推送當下 | 不爬取，只跑測試、建置與部署，讓介面改動立刻上線（只改 `data/` 或 `.md` 時不觸發） |
+| 手動 | 隨時 | Actions → crawl-build-deploy → Run workflow，選爬取群組與學期 |
+
+每次執行的順序：爬取 → 離線測試 → 建置 `dist/` → 資料有變化就由
+bot commit `data/atlas.json`、`data/crawl-state.json` 回 main → 部署。
+測試或建置失敗時整個 job 停下，不會部署壞掉的版本。
+
+### 錯誤處理
+
+- **資料推回失敗**：例如執行期間有人推了新 commit。workflow 會 rebase 到
+  最新 main 後重試，最多三次；仍失敗或 rebase 衝突時 job 直接報錯，
+  不會把錯誤吞掉。
+- **課程爬取**：課程網列表是 JS 載入，抓不到時爬蟲會印出說明並跳過。
+  若真的出錯，該步驟標為失敗並在執行摘要顯示警告，但不擋住其他資料
+  入庫與部署。
+- **部署被跳過**：沒設 Cloudflare secrets 時，執行摘要會出現
+  「Deploy skipped」警告。
+
+### 需要在 GitHub 設定的東西
+
+到 repo 的 Settings → Secrets and variables → Actions：
+
+| 種類 | 名稱 | 用途 |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | Cloudflare API token，權限需含 Account → Cloudflare Pages → Edit |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 帳號 ID（Cloudflare 後台右側欄可找到） |
+| Variable | `COURSE_SEMESTERS` | 每週要爬的學期，空白分隔，例如 `114-2 115-1`；沒設時用 workflow 內的預設值 |
+
+兩個 secrets 都設好後才會自動部署到 Pages 專案 `ntu-psych-atlas`
+（https://ntu-psych-atlas.pages.dev ）。
+
+### 手動部署
+
+本機有 Node.js 時：
+
+```bash
+python -m atlas.build --data data/atlas.json --out dist
+npx wrangler pages deploy dist --project-name ntu-psych-atlas --branch main
+```
+
+`scripts/deploy*.py` 是建站初期在特定環境用的直接上傳腳本，依賴該環境的
+Cloudflare CLI，其他機器請改用上面的 wrangler 指令或 workflow。
+
+### 自訂網域（可選）
+
+綁定自訂網域後，把 `atlas/build.py` 的 `DEFAULT_BASE` 改成正式網域並重新
+建置，canonical 與 sitemap 才會正確。
 
 ## 2026-12-14 重新打造：任務導向 UX
 
