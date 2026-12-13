@@ -44,6 +44,7 @@ LISTING_SOURCES = {
     "news": f"{OFFICIAL}/index.php/homepage/news",
     "talks": f"{OFFICIAL}/index.php/homepage/speech",
     "awards": f"{OFFICIAL}/index.php/homepage/awards",
+    "announcements": f"{OFFICIAL}/index.php/homepage/annoucements",
 }
 FACULTY_SOURCES = [
     f"{OFFICIAL}/index.php/members/faculty/fulltime-faculty",
