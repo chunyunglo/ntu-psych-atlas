@@ -93,7 +93,13 @@ class BuildTests(unittest.TestCase):
             courses = (Path(tmp) / "courses.html").read_text(encoding="utf-8")
             self.assertIn("全部課程", courses)
             sitemap = (Path(tmp) / "sitemap.xml").read_text(encoding="utf-8")
-            self.assertIn("faculty.html", sitemap)
+            # sitemap lists served URLs (no .html) and leaves out alias pages
+            self.assertIn("/people</loc>", sitemap)
+            self.assertNotIn(".html", sitemap)
+            self.assertNotIn("/faculty</loc>", sitemap)
+            self.assertIn('rel="canonical" href="https://ntu-psych-atlas.pages.dev/people"', faculty)
+            self.assertTrue((Path(tmp) / "404.html").exists())
+            self.assertIn("非官方", (Path(tmp) / "llms.txt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

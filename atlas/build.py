@@ -1270,6 +1270,19 @@ def lang_url(code: str, slug: str) -> str:
     return slug if code == "zh" else f"{code}/{slug}"
 
 
+NOINDEX = {"search.html", "compare.html", "404.html"}
+# Alias pages kept for old links; search engines are pointed at the main page.
+ALIASES = {"faculty.html": "people.html", "courses.html": "paths.html", "fields.html": "research.html",
+           "admissions.html": "start.html", "faq.html": "start.html"}
+
+
+def pretty(path: str) -> str:
+    """Public URL path as Cloudflare Pages serves it (no .html, index -> folder)."""
+    if path.endswith("index.html"):
+        return path[:-len("index.html")]
+    return path[:-5] if path.endswith(".html") else path
+
+
 def html_lang() -> str:
     return dict((c, h) for c, _, h in LANGS)[lang()]
 
@@ -1363,9 +1376,10 @@ def page(base: str, slug: str, title: str, description: str, body: str,
         for c, n, h in LANGS)
     alternates = ""
     if translated:
-        alternates = "".join(f'<link rel="alternate" hreflang="{h}" href="{base}/{lang_url(c, slug)}">'
+        alternates = "".join(f'<link rel="alternate" hreflang="{h}" href="{base}/{pretty(lang_url(c, slug))}">'
                              for c, _, h in LANGS)
-    here = lang_url(lang(), slug)
+        alternates += f'<link rel="alternate" hreflang="x-default" href="{base}/{pretty(slug)}">'
+    here = pretty(lang_url(lang(), ALIASES.get(slug, slug)))
     trnote = ""
     if lang() != "zh":
         trnote = f'<div class="wrap"><p class="trnote">{t("TRNOTE")}</p></div>'
@@ -1388,12 +1402,14 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}｜{t(SITE_NAME)}（{t("非官方")}）</title>
 <meta name="description" content="{esc(description)}（{t("非官方學生專案，資料整理自臺大心理學系官方公開頁面")}）">
-<link rel="canonical" href="{base}/{here}">{alternates}
+<link rel="canonical" href="{base}/{here}">{alternates}{'<meta name="robots" content="noindex,follow">' if slug in NOINDEX else ''}
 <meta property="og:title" content="{esc(title)}｜{t(SITE_NAME)}（{t("非官方")}）">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{base}/{here}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{base}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="{"zh_TW" if lang() == "zh" else "en_US"}"><meta property="og:site_name" content="{t(SITE_NAME)}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{r}assets/style.css">{ld}
 <script>window.ATLAS_T={jsT}</script></head>
 <body>
@@ -1733,7 +1749,15 @@ def home_page(data: dict, base: str, today: str) -> str:
                 body, jsonld={"@context": "https://schema.org", "@type": "WebSite",
                               "name": f"{t(SITE_NAME)}（{t('非官方')}）", "url": base + "/",
                               "inLanguage": html_lang(),
-                              "description": t("非官方學生專案，與國立臺灣大學心理學系無隸屬關係")})
+                              "description": t("非官方學生專案，與國立臺灣大學心理學系無隸屬關係"),
+                              "about": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系",
+                                        "alternateName": "Department of Psychology, National Taiwan University",
+                                        "url": OFFICIAL_URL,
+                                        "parentOrganization": {"@type": "CollegeOrUniversity",
+                                                               "name": "國立臺灣大學", "url": "https://www.ntu.edu.tw/"}},
+                              "potentialAction": {"@type": "SearchAction",
+                                                  "target": base + "/search?q={q}",
+                                                  "query-input": "required name=q"}})
 
 
 def finder_html(data: dict) -> str:
@@ -2485,9 +2509,23 @@ def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
 <div class="wrap">{f'<div class="tablewrap" style="max-width:820px"><table class="data">{"".join(facts)}</table></div>' if facts else ''}
 <div class="prose">{prose}</div>{link_html}
 {mention_html}{pn}</div>"""
+    ld = {"@context": "https://schema.org", "headline": (rec.get("title") or "")[:110],
+          "url": f"{base}/{pretty(item_path(cat, rec))}", "inLanguage": "zh-Hant",
+          "isBasedOn": rec.get("source_url"), "datePublished": rec.get("date"),
+          "publisher": {"@type": "Organization", "name": f"{SITE_NAME}（非官方學生專案）", "url": base + "/"},
+          "about": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系", "url": OFFICIAL_URL}}
+    if cat == "talks":
+        ld = {"@context": "https://schema.org", "@type": "Event", "name": rec.get("title"),
+              "startDate": rec.get("date"), "url": ld["url"], "isBasedOn": rec.get("source_url"),
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "location": {"@type": "Place", "name": f"國立臺灣大學心理學系 {d.get('location') or ''}".strip(),
+                           "address": "10617 臺北市大安區羅斯福路四段一號"},
+              "organizer": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系", "url": OFFICIAL_URL}}
+    else:
+        ld["@type"] = "NewsArticle"
     return page(base, item_path(cat, rec), rec.get("title") or label,
                 (lines[0][:120] if lines else f"臺大心理學系{label}。"),
-                body, prefix="../", crumbs=[("最新消息", "updates.html"), (label, f"{cat}.html")])
+                body, prefix="../", crumbs=[("最新消息", "updates.html"), (label, f"{cat}.html")], jsonld=ld)
 
 
 def resource_detail_page(data: dict, base: str, r: dict) -> str:
@@ -2579,6 +2617,58 @@ def search_index(data: dict) -> list[dict]:
     return out
 
 
+def not_found_page(base: str) -> str:
+    body = f"""<div class="wrap pagehead"><h1>找不到這個頁面</h1>
+<p class="sub">網址可能已更改，或這筆資料已從官方網站移除。可以用全站搜尋，或從下面的入口重新開始。</p>
+<ul class="linklist"><li><a href="/">首頁</a></li><li><a href="/people">師資</a></li><li><a href="/updates">最新消息</a></li>
+<li><a href="/search">全站搜尋</a></li><li><a href="{OFFICIAL_URL}" rel="noopener">臺大心理學系官方網站</a></li></ul></div>"""
+    return page(base, "404.html", "找不到頁面", "找不到這個頁面。", body, prefix="/")
+
+
+def llms_txt(data: dict, base: str, today: str) -> str:
+    """Plain-language summary of the site for language-model crawlers (llmstxt.org)."""
+    fac = rank_sorted(data.get("faculty", []))
+    by_field = []
+    for fd in FIELD_ORDER:
+        names = [zh_name(f) for f in fac if fd in directions_of(f)]
+        if names:
+            by_field.append(f"- {fd}（{len(names)} 位）：{'、'.join(names)}")
+    pages = [("首頁", ""), ("師資（全部教師，可依領域篩選）", "people"), ("研究領域與實驗室", "research"),
+             ("課程與修課路徑（八個領域）", "paths"), ("招生資訊、心理師制度與畢業出路", "start"),
+             ("最新消息、演講、榮譽榜、系辦公告", "updates"), ("在學生資訊", "student"),
+             ("常用表單與規章", "resources"), ("系所簡介", "about"), ("臺大校務資訊（行事曆、公告、獎學金）", "campus"),
+             ("聯絡方式", "contact"), ("English version", "en/")]
+    lines = [
+        f"# {SITE_NAME}（非官方）",
+        "",
+        "> 國立臺灣大學心理學系的非官方資訊整理網站，由學生製作，與臺大心理學系無隸屬關係。"
+        "內容整理自臺大心理學系與臺大各單位的公開網頁，每筆資料附原始來源連結與抓取日期；正式資訊以官方網站為準。",
+        "",
+        f"- 官方網站：{OFFICIAL_URL}",
+        "- 系所：國立臺灣大學理學院心理學系，民國 38 年（1949 年）創立；設大學部、碩士班與博士班。",
+        "- 地址：10617 臺北市大安區羅斯福路四段一號",
+        f"- 本站資料更新：最新消息、演講、榮譽榜、系辦公告與臺大校務資訊每日更新；師資、官網欄目與開課資料每週更新。最近建置日期 {today}。",
+        "- 台灣沒有「心理醫生」這個法定職稱：臨床心理師與諮商心理師須取得相關碩士學位、完成實習並通過考試；精神科醫師屬醫師。",
+        "",
+        "## 主要頁面",
+        "",
+        *[f"- [{n}]({base}/{u})" for n, u in pages],
+        "",
+        f"## 教師與研究領域（共 {len(fac)} 位，依官網順序；一位教師可屬多個領域）",
+        "",
+        *by_field,
+        "",
+        "每位教師的個人頁位於 " + base + "/faculty/ ，內容包括職稱、研究興趣、教授課程、學歷與實驗室連結。",
+        "",
+        "## 使用說明",
+        "",
+        "- 引用時請註明資料整理自臺大心理學系官方網站，並以每筆資料所附的原始來源為準。",
+        f"- 網站地圖：{base}/sitemap.xml",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "assets").mkdir(exist_ok=True)
@@ -2640,10 +2730,13 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
             if src.is_file():
                 shutil.copyfile(src, out_dir / src.name)
                 written.append(src.name)
-    urls = [w for w in written if w.endswith(".html")]
+    write("404.html", not_found_page(base))
+    write("llms.txt", llms_txt(data, base, today))
+    skip = set(ALIASES) | {"404.html", "search.html", "compare.html", "en/search.html", "en/compare.html"}
+    urls = [w for w in written if w.endswith(".html") and w not in skip and not w.startswith("google")]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               + "".join(f"<url><loc>{base}/{u}</loc></url>\n" for u in sorted(urls))
+               + "".join(f"<url><loc>{base}/{pretty(u)}</loc></url>\n" for u in sorted(urls))
                + "</urlset>\n")
     write("sitemap.xml", sitemap)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
