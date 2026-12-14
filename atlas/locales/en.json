@@ -645,5 +645,15 @@
  "二年級": "Year 2",
  "三年級": "Year 3",
  "四年級": "Year 4",
- "不分年級": "Any year"
+ "不分年級": "Any year",
+ "GRAD_REQUIRED_NOTE": "Master's and doctoral programmes have different required courses and group rules by track; the rules of your entry year apply. Courses sharing a group number form an elective group with its own requirement. Updated weekly from the NTU Office of Academic Affairs.",
+ "研究所的系訂必修科目": "Graduate required courses",
+ "群組規定": "Group rules",
+ "群組 {g}": "Group {g}",
+ "{a}–{b} 學年度入學的規定相同": "Same rules for entry years {a}–{b}",
+ "最低 {c}（系訂必修 {a}、選修 {b}，不含論文）": "Minimum {c} ({a} required, {b} elective, excluding thesis)",
+ "一般心理學組碩士班": "Master's, General Psychology",
+ "臨床心理學組碩士班": "Master's, Clinical Psychology",
+ "一般心理學組博士班": "PhD, General Psychology",
+ "臨床心理學組博士班": "PhD, Clinical Psychology"
 }

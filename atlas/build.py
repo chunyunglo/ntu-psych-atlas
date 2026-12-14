@@ -2072,6 +2072,53 @@ def required_html(data: dict) -> str:
 <p class="sub">{t("REQUIRED_NOTE")}</p><div class="fields">{"".join(blocks)}</div>"""
 
 
+GRAD_PROGRAMS = [("2271-R1-1", "一般心理學組碩士班"), ("2272-R1-1", "臨床心理學組碩士班"),
+                 ("2271-D-3", "一般心理學組博士班"), ("2272-D-3", "臨床心理學組博士班")]
+
+
+def grad_required_html(data: dict) -> str:
+    rc = [r for r in data.get("required_courses", []) if r.get("level") == "grad"]
+    if not rc:
+        return ""
+    sums = {x["id"]: x for x in data.get("required_summary", [])}
+    lo = latest_offering(data)
+    blocks = []
+    for prog, label in GRAD_PROGRAMS:
+        mine = [r for r in rc if r["dept_code"] == prog]
+        if not mine:
+            continue
+        years = sorted({r["entry_year"] for r in mine}, key=int)
+        y = years[-1]
+        rows = sorted((r for r in mine if r["entry_year"] == y), key=lambda r: (r.get("group") or "0", r.get("code", "")))
+        sig = lambda yy: sorted((r["title"], r["credits"]) for r in mine if r["entry_year"] == yy)
+        same = [yy for yy in years if sig(yy) == sig(y)]
+        span = tf("{a}–{b} 學年度入學的規定相同", a=same[0], b=y) if len(same) > 1 else tf("{y} 學年度入學", y=y)
+        sm = sums.get(f"sum-{prog}-{y}") or {}
+        tab = sm.get("table") or []
+        line = ""
+        if len(tab) >= 2 and len(tab[1]) >= 3:
+            line = tf("最低 {c}（系訂必修 {a}、選修 {b}，不含論文）",
+                      a=tab[1][0], b=tab[1][1], c=tab[1][2].split()[0])
+        notes = [re.sub(r"\s*查詢說明.*$", "", n).strip() for n in sm.get("notes", [])]
+        groups = [g for g in sm.get("groups", []) if re.match(r"\d+\s+\d+\s*科目", g)]
+        ghtml = "".join(f'<li lang="zh-Hant">{tf("群組 {g}", g=g.split()[0])}：{esc(" ".join(g.split()[1:]))}</li>' for g in groups)
+        trs = ""
+        for r in rows:
+            o = lo.get(course_key(r["title"]))
+            name = (f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(r["title"])}</a>' if o else esc(r["title"]))
+            cr = re.sub(r"\.0+$", "", r.get("credits", ""))
+            trs += (f'<tr><td lang="zh-Hant">{name}{"<br><small>" + esc(r.get("code")) + "</small>" if r.get("code") else ""}</td>'
+                    f'<td>{esc(cr)}</td><td>{esc(r.get("group") or "—")}</td><td lang="zh-Hant">{esc(r.get("range"))}</td></tr>')
+        blocks.append(f"""<details class="pathway"><summary><b>{esc(t(label))}</b><span>{esc(line)}</span>
+<em>{esc(span)}</em></summary><div class="inner">
+{''.join(f'<p lang="zh-Hant">{esc(n)}</p>' for n in notes)}
+{f'<h4>{t("群組規定")}</h4><ul class="linklist">{ghtml}</ul>' if ghtml else ''}
+<div class="tablewrap"><table class="data"><tr><th>{t("課程")}</th><th>{t("學分")}</th><th>{t("群組")}</th><th>{t("必修認可範圍")}</th></tr>{trs}</table></div>
+<p class="src">{t("來源")}：<a href="{esc(rows[0].get("source_url"))}" rel="noopener">{t("臺大教務處必修科目及應修學分查詢")}</a>・{t("抓取日期")} {esc(rows[0].get("fetched_on"))}</p></div></details>""")
+    return f"""<h3 id="grad-required">{t("研究所的系訂必修科目")}</h3>
+<p class="sub">{t("GRAD_REQUIRED_NOTE")}</p><div class="fields">{"".join(blocks)}</div>"""
+
+
 def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
     catalog = course_catalog(data)
     sections = []
@@ -2110,7 +2157,8 @@ def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
 <section class="block" id="rules"><h2>{t("修業規範")}</h2>
 <p>{t("RULES_NOTE")}</p><ul class="linklist">{rule_links}
 <li><a href="{L('resources.html')}?category=修業#library">{t("修業相關表單與規定")}</a></li></ul>
-{required_html(data)}</section>
+{required_html(data)}
+{grad_required_html(data)}</section>
 <section class="block" id="pathways"><h2>{t("各領域修課建議")}</h2>
 <p class="sub">{t("點選領域展開：建議修課順序、畢業出路、該領域教師開授的課程、相關演講與全部教師。")}</p>
 <p class="toolrow"><button class="btn light small" type="button" data-toggle-all="pathlist">{t("全部展開／收合")}</button></p>
