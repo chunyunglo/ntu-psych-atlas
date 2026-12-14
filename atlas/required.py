@@ -141,7 +141,7 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None, l
             report.append(f"{level}: department not in options (sample {sel[dsel][:3]})")
             continue
         all_years = [v for v, _ in sel[ysel] if re.fullmatch(r"\d{2,3}", v)]
-        want = [y for y in (years or sorted(all_years, reverse=True)[:5]) if y in all_years]
+        want = [y for y in (years or sorted(all_years, key=int, reverse=True)[:5]) if y in all_years]
         for dval, dlabel in dept_opts:
             for y in want:
                 state = form_state(page)
@@ -153,7 +153,13 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None, l
                     report.append(f"{level} {y} {dval}: post failed ({exc})")
                     continue
                 rows, diag, notes = parse_required(res)
-                report.append(f"{level} {y} {dval} {dlabel}: {diag}; notes={notes[:3]}")
+                if not rows:
+                    heads = [[text(c)[:12] for c in CELL_RE.findall((ROW_RE.findall(tb) or [""])[0])][:8]
+                             for tb in TABLE_RE.findall(res)][:6]
+                    links = sorted(set(re.findall(r'(?:href|src|action)="([^"]*\.aspx[^"]*)"', res)))[:8]
+                    diag += (f"; len={len(res)} tables={len(TABLE_RE.findall(res))} heads={heads} links={links} "
+                             f"selects={list(selects(res))} buttons={re.findall(r'name=\"([^\"]*[Bb]tn[^\"]*)\"', page)[:5]}")
+                report.append(f"{level} {y} {dval} {dlabel}: {diag}; notes={notes[:2]}")
                 if not rows:
                     continue
                 key = (level, y, dval)
