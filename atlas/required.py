@@ -226,7 +226,7 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None) -
 
 
 GRA = "https://curri.aca.ntu.edu.tw/VoxCourse/"
-GRA_PROGRAMS = {"2271-R1-1": "一般心理學組 碩士班", "2271-D-3": "一般心理學組 博士班",
+GRA_PROGRAMS = {"2272-R1-1": "臨床心理學組 碩士班", "2271-R1-1": "一般心理學組 碩士班", "2271-D-3": "一般心理學組 博士班",
                 "2272-R1-1": "臨床心理學組 碩士班", "2272-D-3": "臨床心理學組 博士班"}
 
 
@@ -285,6 +285,9 @@ def crawl_grad_required(fetcher, store, today: str, years: list[str] | None = No
             rules, groups = page_rules(page), group_rules(gpage)
             report.append(f"{prog} {y}: {len(rows)} rows; {diag[:300]}; len={len(page)} tables={len(TABLE_RE.findall(page))}; summary={summ[:3]}; rules={rules[:1]}; groups={groups[:3]}")
             if not rows:
+                if y == years[-1]:
+                    k = page.find("課程中文名稱")
+                    report.append(f"{prog} {y} raw: " + re.sub(r"\s+", " ", page[max(0, k - 600):k + 1400]))
                 continue
             records[:] = [r for r in records if (r.get("dept_code"), r.get("entry_year")) != (prog, y)]
             for i, r in enumerate(rows):
