@@ -151,6 +151,9 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None) -
                 report.append(f"{level} {y} {d}: fetch failed ({exc})")
                 continue
             rows, diag, _ = parse_required(page)
+            if y == years[-1]:
+                k = page.find("選擇年級")
+                report.append(f"{level} {y} {d} grade-html: " + re.sub(r"\s+", " ", page[k - 200:k + 1500]) if k >= 0 else "no 選擇年級")
             notes = after_table_notes(page)
             summ = parse_summary(spage)
             report.append(f"{level} {y} {d}: {diag[:500]}; summary_rows={len(summ)} {summ[:2]}; notes={notes[:2]}")
