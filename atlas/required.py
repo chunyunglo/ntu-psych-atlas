@@ -26,6 +26,7 @@ ATTR_RE = re.compile(r'(\w[\w:$-]*)\s*=\s*"([^"]*)"')
 SELECT_RE = re.compile(r"<select[^>]*name=\"([^\"]+)\"[^>]*>(.*?)</select>", re.S | re.I)
 OPTION_RE = re.compile(r"<option[^>]*value=\"([^\"]*)\"[^>]*>(.*?)</option>", re.S | re.I)
 TABLE_RE = re.compile(r"<table[^>]*>(.*?)</table>", re.S | re.I)
+INNER_TABLE_RE = re.compile(r"<table[^>]*>((?:(?!<table).)*?)</table>", re.S | re.I)
 ROW_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
 CELL_RE = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.S | re.I)
 TAG_RE = re.compile(r"<[^>]+>")
@@ -67,9 +68,8 @@ def pick_selects(sel: dict) -> tuple[str | None, str | None]:
     return year, dept
 
 
-def parse_required(page: str) -> tuple[list[dict], str, list[str]]:
-    """Return course rows, a diagnostic line, and free-text notes (e.g. minimum credits)."""
-    best, diag = [], "no table with 課程名稱 and 學分"
+def _parse_outer(page: str) -> list[dict]:
+    best = []
     for tbl in TABLE_RE.findall(page):
         rows = ROW_RE.findall(tbl)
         if len(rows) < 2:
@@ -88,11 +88,53 @@ def parse_required(page: str) -> tuple[list[dict], str, list[str]]:
             cells = [text(c) for c in CELL_RE.findall(r)]
             if len(cells) <= cols["title"] or not cells[cols["title"]]:
                 continue
-            rec = {k: cells[i] for k, i in cols.items() if i < len(cells)}
-            out.append(rec)
+            out.append({k: cells[i] for k, i in cols.items() if i < len(cells)})
         if len(out) > len(best):
             best = out
-            diag = f"{len(out)} rows; headers={head}; first={out[0] if out else None}"
+    return best
+
+
+def parse_required(page: str) -> tuple[list[dict], str, list[str]]:
+    """Return course rows, a diagnostic line, and free-text notes (e.g. minimum credits).
+
+    Only innermost tables are read, because the site nests tables; a header
+    found in one table applies to following header-less tables of the same width."""
+    best, diag = [], "no table with 課程名稱 and 學分"
+    cols, width, out = None, 0, []
+    for tbl in INNER_TABLE_RE.findall(page):
+        rows = ROW_RE.findall(tbl)
+        if not rows:
+            continue
+        head = [text(c) for c in CELL_RE.findall(rows[0])]
+        found = {}
+        for key, names in HEADERS.items():
+            for i, h in enumerate(head):
+                if any(n in h.replace(" ", "") or n in h for n in names) and i not in found.values():
+                    found[key] = i
+                    break
+        body_rows = rows
+        if "title" in found:
+            if out and len(out) > len(best):
+                best = out
+            cols, width, out = found, len(head), []
+            body_rows = rows[1:]
+            diag_head = head
+        elif cols is None:
+            continue
+        for r in body_rows:
+            cells = [text(c) for c in CELL_RE.findall(r)]
+            if len(cells) < width - 1 or len(cells) <= cols["title"] or not cells[cols["title"]]:
+                continue
+            if cells[cols["title"]] in ("課程中文名稱", "課程名稱"):
+                continue
+            out.append({k: cells[i] for k, i in cols.items() if i < len(cells)})
+    if len(out) > len(best):
+        best = out
+    if best:
+        diag = f"{len(best)} rows; headers={diag_head}; first={best[0]}"
+    outer = _parse_outer(page)
+    if len(outer) > len(best):
+        best, diag = outer, f"{len(outer)} rows (outer); first={outer[0]}"
     body = text(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I))
     notes = sorted(set(m.strip() for m in re.findall(r"[^。；\s]{0,30}(?:畢業|最低|應修)[^。；]{0,60}學分[^。；]{0,20}", body)))[:8]
     return best, diag, notes

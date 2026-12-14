@@ -20,3 +20,14 @@ def test_parse_required():
     assert [r["title"] for r in rows] == ["普通心理學（上）", "心理及教育統計學（上）"]
     assert rows[0]["credits"] == "3" and rows[0]["range"] == "本系開設"
     assert any("128" in n for n in notes)
+
+
+NESTED = '''<table><tr><td><table class="top"><tr><th>課 號<br>課程識別碼</th><th>課程中文名稱</th><th>課程英文名稱</th><th>學分數</th><th>群組別</th><th>併修</th><th>必修認可範圍</th></tr></table>
+<table><tr><td>Psy7001<br>227 M1234</td><td>實驗設計</td><td>Experimental Design</td><td>3</td><td></td><td></td><td>限本系課程</td></tr>
+<tr><td>Psy8078<br>227 D1234</td><td>高等心理病理學</td><td>Adv</td><td>3</td><td>1</td><td></td><td>限本系課程</td></tr></table></td></tr></table>'''
+
+
+def test_parse_nested_tables():
+    rows, _, _ = required.parse_required(NESTED)
+    assert [r["title"] for r in rows] == ["實驗設計", "高等心理病理學"]
+    assert rows[1]["group"] == "1" and rows[0]["credits"] == "3"
