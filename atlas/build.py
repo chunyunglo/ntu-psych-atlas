@@ -1290,6 +1290,7 @@ def lang_url(code: str, slug: str) -> str:
     return slug if code == "zh" else f"{code}/{slug}"
 
 
+REPO_URL = "https://github.com/chunyunglo/ntu-psych-atlas"
 NOINDEX = {"search.html", "compare.html", "404.html"}
 # Alias pages kept for old links; search engines are pointed at the main page.
 ALIASES = {"faculty.html": "people.html", "courses.html": "paths.html", "fields.html": "research.html",
@@ -1462,7 +1463,8 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <li><a href="{prefix}search.html">{t("全站搜尋")}</a></li>
 <li><a href="{prefix}compare.html">{t("教師比較")}</a></li>
 <li><a href="{r}completeness.html">{t("資料完整性對照")}</a></li>
-<li><a href="{prefix}contact.html">{t("聯絡與更正")}</a></li></ul></div>
+<li><a href="{prefix}contact.html">{t("聯絡與更正")}</a></li>
+<li><a href="{REPO_URL}/issues/new?template=report.yml&amp;page={quote(base + '/' + here, safe='')}" rel="noopener">{t("回報錯誤")}</a></li></ul></div>
 </div><p class="fine">{t(SITE_NAME)}{t("是非官方學生專案，與國立臺灣大學心理學系無隸屬關係。每筆資料附官方來源與抓取日期。")}
 {t("資料最後更新")}：{esc(LAST_CRAWL[0])}</p></div></footer>
 <script src="{r}assets/app.js"></script>
@@ -2328,7 +2330,10 @@ def contact_page(base: str) -> str:
 <p>{t("地址")}：{t("10617 臺北市大安區羅斯福路四段一號")}<br>{t("電話")}：02-3366-3111<br>
 {t("傳真")}：02-2362-9909<br>Email：psych@ntu.edu.tw</p>
 <p><a href="{OFFICIAL_URL}" rel="noopener">{t("官方網站")}</a>・<a href="about.html#staff">{t("行政人員與業務分工")}</a></p></div>
-<div class="card"><h3>{t("本站資料更正")}</h3><p>{t("CORRECT_NOTE")}</p></div></div></div>"""
+<div class="card"><h3>{t("本站資料更正")}</h3><p>{t("CORRECT_NOTE")}</p>
+<ul class="linklist"><li><a href="{REPO_URL}/issues/new?template=report.yml" rel="noopener">{t("回報資料錯誤")}</a></li>
+<li><a href="{REPO_URL}/issues/new?template=suggestion.yml" rel="noopener">{t("建議新增或改進")}</a></li>
+<li><a href="{REPO_URL}/blob/main/CONTRIBUTING.md" rel="noopener">{t("參與修改網站（GitHub）")}</a></li></ul></div></div></div>"""
     return page(base, "contact.html", t("聯絡資訊"), t("臺大心理學系系辦聯絡方式與本站資料更正方式。"),
                 body, crumbs=[(t("聯絡資訊"), "")])
 

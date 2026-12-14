@@ -1,0 +1,16 @@
+name: 建議新增或改進
+description: 希望網站加入的資訊、功能，或使用上不方便的地方
+title: "[建議] "
+labels: ["建議"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 相關頁面（選填）
+  - type: textarea
+    id: idea
+    attributes:
+      label: 建議內容
+      description: 想看到什麼？目前在哪裡找不到，或哪裡不好用？
+    validations:
+      required: true

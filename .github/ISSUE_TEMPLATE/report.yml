@@ -1,0 +1,35 @@
+name: 回報資料錯誤
+description: 網站上的資料和臺大心理系官方網站不一致、過期或有誤
+title: "[錯誤] "
+labels: ["資料錯誤"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 頁面網址
+      description: 出錯的頁面。從網站頁尾的「回報錯誤」點進來會自動帶入。
+      placeholder: https://ntu-psych-atlas.pages.dev/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 哪裡有錯
+      description: 請說明目前頁面上的內容哪裡不對。可以附截圖。
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正確資訊與來源
+      description: 正確的內容是什麼？如果有官方網頁或公告可以佐證，請附上連結。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 問題類型
+      options:
+        - 內容錯誤或過期
+        - 連結失效
+        - 版面或顯示問題
+        - 需要移除的內容
+        - 其他
