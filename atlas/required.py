@@ -125,12 +125,16 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None, l
                 report.append(f"{level}: robots.txt disallows {cand}")
                 continue
             try:
-                page, url = get(cand), cand
+                page = get(cand)
+                url = getattr(get, "last_url", "") or cand  # the site redirects to its current path
                 break
             except Exception as exc:
                 report.append(f"{level}: fetch failed {cand} ({exc})")
         if not page:
             continue
+        act = re.search(r'<form[^>]*action="([^"]*)"', page, re.I)
+        if act and act.group(1):
+            url = urllib.parse.urljoin(url, htmllib.unescape(act.group(1)))
         sel = selects(page)
         ysel, dsel = pick_selects(sel)
         if not ysel or not dsel:
