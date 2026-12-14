@@ -49,7 +49,7 @@ CSS = """
 ::view-transition-new(root){animation:vt-in .28s ease both}
 @keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
-*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}[hidden]{display:none!important}p,li,dd,td,th,h1,h2,h3,blockquote{overflow-wrap:anywhere}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);line-height:1.7;font-size:17px;
 font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
