@@ -41962,6 +41962,346 @@
       "range": "限本系課程",
       "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
       "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-R1-1-115-000",
+      "level": "grad",
+      "entry_year": "115",
+      "dept_code": "2272-R1-1",
+      "dept": "臨床心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2272-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-R1-1-114-000",
+      "level": "grad",
+      "entry_year": "114",
+      "dept_code": "2272-R1-1",
+      "dept": "臨床心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2272-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-R1-1-113-000",
+      "level": "grad",
+      "entry_year": "113",
+      "dept_code": "2272-R1-1",
+      "dept": "臨床心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2272-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-R1-1-112-000",
+      "level": "grad",
+      "entry_year": "112",
+      "dept_code": "2272-R1-1",
+      "dept": "臨床心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2272-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-R1-1-111-000",
+      "level": "grad",
+      "entry_year": "111",
+      "dept_code": "2272-R1-1",
+      "dept": "臨床心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2272-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-R1-1-115-000",
+      "level": "grad",
+      "entry_year": "115",
+      "dept_code": "2271-R1-1",
+      "dept": "一般心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2271-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-R1-1-114-000",
+      "level": "grad",
+      "entry_year": "114",
+      "dept_code": "2271-R1-1",
+      "dept": "一般心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2271-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-R1-1-113-000",
+      "level": "grad",
+      "entry_year": "113",
+      "dept_code": "2271-R1-1",
+      "dept": "一般心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2271-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-R1-1-112-000",
+      "level": "grad",
+      "entry_year": "112",
+      "dept_code": "2271-R1-1",
+      "dept": "一般心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2271-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-R1-1-111-000",
+      "level": "grad",
+      "entry_year": "111",
+      "dept_code": "2271-R1-1",
+      "dept": "一般心理學組 碩士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2271-R1-1&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-D-3-115-000",
+      "level": "grad",
+      "entry_year": "115",
+      "dept_code": "2271-D-3",
+      "dept": "一般心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2271-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-D-3-114-000",
+      "level": "grad",
+      "entry_year": "114",
+      "dept_code": "2271-D-3",
+      "dept": "一般心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2271-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-D-3-113-000",
+      "level": "grad",
+      "entry_year": "113",
+      "dept_code": "2271-D-3",
+      "dept": "一般心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2271-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-D-3-112-000",
+      "level": "grad",
+      "entry_year": "112",
+      "dept_code": "2271-D-3",
+      "dept": "一般心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2271-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2271-D-3-111-000",
+      "level": "grad",
+      "entry_year": "111",
+      "dept_code": "2271-D-3",
+      "dept": "一般心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2271-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-D-3-115-000",
+      "level": "grad",
+      "entry_year": "115",
+      "dept_code": "2272-D-3",
+      "dept": "臨床心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2272-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-D-3-114-000",
+      "level": "grad",
+      "entry_year": "114",
+      "dept_code": "2272-D-3",
+      "dept": "臨床心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2272-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-D-3-113-000",
+      "level": "grad",
+      "entry_year": "113",
+      "dept_code": "2272-D-3",
+      "dept": "臨床心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2272-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-D-3-112-000",
+      "level": "grad",
+      "entry_year": "112",
+      "dept_code": "2272-D-3",
+      "dept": "臨床心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2272-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2272-D-3-111-000",
+      "level": "grad",
+      "entry_year": "111",
+      "dept_code": "2272-D-3",
+      "dept": "臨床心理學組 博士班",
+      "grade": "",
+      "title": "學術倫理",
+      "title_en": "Academic Ethics",
+      "credits": "0.00",
+      "code": "Ethics7001",
+      "id_code": "000 90010",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2272-D-3&inqudata=Academic",
+      "fetched_on": "2026-12-14"
     }
   ],
   "required_summary": [
@@ -42653,6 +42993,646 @@
       "notes": [],
       "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/SearchResult?semester=115&dpt=2070&inqudata=Required",
       "courses_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-R1-1-115",
+      "dept_code": "2272-R1-1",
+      "level": "grad",
+      "entry_year": "115",
+      "dept": "臨床心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "29學分",
+          "0學分",
+          "29學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 6 科目中必修 2 科目 實習課程。以各領域中至少擇一實習。所選領域須先完成領域相關課程。 (1)精神醫療機構實習(2)健康醫療機構實習(3)神經醫療機構實習",
+        "3 6 科目中必修 2 科目 領域必選科目（由以下三類至少選一類修習）：(1)（精神醫療）進階心理診斷與衡鑑、進階心理治療學，(2)（健康心理）臨床健康心理治療、臨床健康心理衡鑑，(3)（臨床神經）高等臨床神經心理學一、臨床神經心理衡鑑。（三領域中任一領域的二項課程，如果因某種因素無法全部開課，則學生可以提出相近之課程，送臨床組核訂後，抵該無法開課的課程。）"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2272-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=115&dpt=2272-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-R1-1-114",
+      "dept_code": "2272-R1-1",
+      "level": "grad",
+      "entry_year": "114",
+      "dept": "臨床心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "29學分",
+          "0學分",
+          "29學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 6 科目中必修 2 科目 實習課程。以各領域中至少擇一實習。所選領域須先完成領域相關課程。 (1)精神醫療機構實習(2)健康醫療機構實習(3)神經醫療機構實習",
+        "3 6 科目中必修 2 科目 領域必選科目（由以下三類至少選一類修習）：(1)（精神醫療）進階心理診斷與衡鑑、進階心理治療學，(2)（健康心理）臨床健康心理治療、臨床健康心理衡鑑，(3)（臨床神經）高等臨床神經心理學一、臨床神經心理衡鑑。（三領域中任一領域的二項課程，如果因某種因素無法全部開課，則學生可以提出相近之課程，送臨床組核訂後，抵該無法開課的課程。）"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2272-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=114&dpt=2272-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-R1-1-113",
+      "dept_code": "2272-R1-1",
+      "level": "grad",
+      "entry_year": "113",
+      "dept": "臨床心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "29學分",
+          "0學分",
+          "29學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 6 科目中必修 2 科目 實習課程。以各領域中至少擇一實習。所選領域須先完成領域相關課程。 (1)精神醫療機構實習(2)健康醫療機構實習(3)神經醫療機構實習",
+        "3 6 科目中必修 2 科目 領域必選科目（由以下三類至少選一類修習）：(1)（精神醫療）進階心理診斷與衡鑑、進階心理治療學，(2)（健康心理）臨床健康心理治療、臨床健康心理衡鑑，(3)（臨床神經）高等臨床神經心理學一、臨床神經心理衡鑑。（三領域中任一領域的二項課程，如果因某種因素無法全部開課，則學生可以提出相近之課程，送臨床組核訂後，抵該無法開課的課程。）"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2272-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=113&dpt=2272-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-R1-1-112",
+      "dept_code": "2272-R1-1",
+      "level": "grad",
+      "entry_year": "112",
+      "dept": "臨床心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "29學分",
+          "0學分",
+          "29學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：碩士班必修29學分（不含碩士論文）。詳細規定請參考心理系網站所公布之〈心理學研究所學程細則〉http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement",
+        "備註：大學部課程（U字頭除外）不計入畢業學分。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 6 科目中必修 2 科目 實習課程。以各領域中至少擇一實習。所選領域須先完成領域相關課程。 (1)精神醫療機構實習(2)健康醫療機構實習(3)神經醫療機構實習",
+        "3 6 科目中必修 2 科目 領域必選科目（由以下三類至少選一類修習）：(1)（精神醫療）進階心理診斷與衡鑑、進階心理治療學，(2)（健康心理）臨床健康心理治療、臨床健康心理衡鑑，(3)（臨床神經）高等臨床神經心理學一、臨床神經心理衡鑑。（三領域中任一領域的二項課程，如果因某種因素無法全部開課，則學生可以提出相近之課程，送臨床組核訂後，抵該無法開課的課程。）"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2272-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=112&dpt=2272-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-R1-1-111",
+      "dept_code": "2272-R1-1",
+      "level": "grad",
+      "entry_year": "111",
+      "dept": "臨床心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "29學分",
+          "0學分",
+          "29學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：碩士班必修29學分（不含碩士論文）。詳細規定請參考心理系網站所公布之〈心理學研究所學程細則〉http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement",
+        "備註：大學部課程（U字頭除外）不計入畢業學分。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 6 科目中必修 2 科目 實習課程。以各領域中至少擇一實習。所選領域須先完成領域相關課程。 (1)精神醫療機構實習(2)健康醫療機構實習(3)神經醫療機構實習",
+        "3 6 科目中必修 2 科目 領域必選科目（由以下三類至少選一類修習）：(1)（精神醫療）進階心理診斷與衡鑑、進階心理治療學，(2)（健康心理）臨床健康心理治療、臨床健康心理衡鑑，(3)（臨床神經）高等臨床神經心理學一、臨床神經心理衡鑑。（三領域中任一領域的二項課程，如果因某種因素無法全部開課，則學生可以提出相近之課程，送臨床組核訂後，抵該無法開課的課程。）"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2272-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=111&dpt=2272-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-R1-1-115",
+      "dept_code": "2271-R1-1",
+      "level": "grad",
+      "entry_year": "115",
+      "dept": "一般心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "8學分",
+          "16學分",
+          "24學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部課程(U字頭除外)不計入畢業學分內。本所學程規定請參考 http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement。各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2271-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=115&dpt=2271-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-R1-1-114",
+      "dept_code": "2271-R1-1",
+      "level": "grad",
+      "entry_year": "114",
+      "dept": "一般心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "8學分",
+          "16學分",
+          "24學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部課程(U字頭除外)不計入畢業學分內。本所學程規定請參考 http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement。各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2271-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=114&dpt=2271-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-R1-1-113",
+      "dept_code": "2271-R1-1",
+      "level": "grad",
+      "entry_year": "113",
+      "dept": "一般心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "8學分",
+          "16學分",
+          "24學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部課程(U字頭除外)不計入畢業學分內。本所學程規定請參考 http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement。各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2271-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=113&dpt=2271-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-R1-1-112",
+      "dept_code": "2271-R1-1",
+      "level": "grad",
+      "entry_year": "112",
+      "dept": "一般心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "8學分",
+          "16學分",
+          "24學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部課程(U字頭除外)不計入畢業學分內。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2271-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=112&dpt=2271-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-R1-1-111",
+      "dept_code": "2271-R1-1",
+      "level": "grad",
+      "entry_year": "111",
+      "dept": "一般心理學組 碩士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "8學分",
+          "16學分",
+          "24學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿2學期，共2學分。",
+        "備註：大學部課程(U字頭除外)不計入畢業學分內。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 1 科目 碩士生須在指導教授同意下，至少從中選擇一科修習（3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2271-R1-1&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=111&dpt=2271-R1-1&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-D-3-115",
+      "dept_code": "2271-D-3",
+      "level": "grad",
+      "entry_year": "115",
+      "dept": "一般心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "16學分",
+          "14學分",
+          "30學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 博士生須在指導教授同意下，至少從中選擇三科修習（9學分）。各組有更嚴格規定者，從其規定。",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2271-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=115&dpt=2271-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-D-3-114",
+      "dept_code": "2271-D-3",
+      "level": "grad",
+      "entry_year": "114",
+      "dept": "一般心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "16學分",
+          "14學分",
+          "30學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 博士生須在指導教授同意下，至少從中選擇三科修習（9學分）。各組有更嚴格規定者，從其規定。",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2271-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=114&dpt=2271-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-D-3-113",
+      "dept_code": "2271-D-3",
+      "level": "grad",
+      "entry_year": "113",
+      "dept": "一般心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "16學分",
+          "14學分",
+          "30學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 博士生須在指導教授同意下，至少從中選擇三科修習（9學分）。各組有更嚴格規定者，從其規定。",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2271-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=113&dpt=2271-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-D-3-112",
+      "dept_code": "2271-D-3",
+      "level": "grad",
+      "entry_year": "112",
+      "dept": "一般心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "16學分",
+          "14學分",
+          "30學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 依『"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 博士生須在指導教授同意下，至少從中選擇三科修習（9學分）。各組有更嚴格規定者，從其規定。",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2271-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=112&dpt=2271-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2271-D-3-111",
+      "dept_code": "2271-D-3",
+      "level": "grad",
+      "entry_year": "111",
+      "dept": "一般心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "16學分",
+          "14學分",
+          "30學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 依『"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 博士生須在指導教授同意下，至少從中選擇三科修習（9學分）。各組有更嚴格規定者，從其規定。",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2271-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=111&dpt=2271-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-D-3-115",
+      "dept_code": "2272-D-3",
+      "level": "grad",
+      "entry_year": "115",
+      "dept": "臨床心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "31學分",
+          "0學分",
+          "31學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 〔所核心課程〕基礎心理學《指定三科》，必修9學分高等心理病理學為（所核心課程/專業學門課程〕必修 3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 9 科目中必修 3 科目 〔組規定課程〕本組博士班核心課程（與指導教授商量後， 至少選修三科九學分） 高等臨床心理學（一）（二）（三） 高等臨床健康心理學（一）（二）（三） 高等臨床神經心理學（一）（二）（三）",
+        "3 3 科目中必修 1 科目 臨床督導訓練課程必修3學分"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=115&dpt=2272-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=115&dpt=2272-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-D-3-114",
+      "dept_code": "2272-D-3",
+      "level": "grad",
+      "entry_year": "114",
+      "dept": "臨床心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "31學分",
+          "0學分",
+          "31學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 〔所核心課程〕基礎心理學《指定三科》，必修9學分高等心理病理學為（所核心課程/專業學門課程〕必修 3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 9 科目中必修 3 科目 〔組規定課程〕本組博士班核心課程（與指導教授商量後， 至少選修三科九學分） 高等臨床心理學（一）（二）（三） 高等臨床健康心理學（一）（二）（三） 高等臨床神經心理學（一）（二）（三）",
+        "3 3 科目中必修 1 科目 臨床督導訓練課程必修3學分"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=114&dpt=2272-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=114&dpt=2272-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-D-3-113",
+      "dept_code": "2272-D-3",
+      "level": "grad",
+      "entry_year": "113",
+      "dept": "臨床心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "31學分",
+          "0學分",
+          "31學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：專題討論需修滿4學期，共4學分。",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 本所學程規定請參考http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 各組有更嚴格規定者，從其規定 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 〔所核心課程〕基礎心理學《指定三科》，必修9學分高等心理病理學為（所核心課程/專業學門課程〕必修 3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 9 科目中必修 3 科目 〔組規定課程〕本組博士班核心課程（與指導教授商量後， 至少選修三科九學分） 高等臨床心理學（一）（二）（三） 高等臨床健康心理學（一）（二）（三） 高等臨床神經心理學（一）（二）（三）",
+        "3 3 科目中必修 1 科目 臨床督導訓練課程必修3學分"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=113&dpt=2272-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=113&dpt=2272-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-D-3-112",
+      "dept_code": "2272-D-3",
+      "level": "grad",
+      "entry_year": "112",
+      "dept": "臨床心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "31學分",
+          "0學分",
+          "31學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：臨床組博士班必修31學分（不含博士論文）。詳細規定請參考心理系網站所公布之〈心理學研究所學程細則〉http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 1.〔本所規定核心課程〕 （1） 博士論文 （2）〔演講系列〕專題討論 1學分×4學期 （3）〔研究方法學〕實驗設計《同碩士班》 3學分 （4）〔所核心課程〕基礎心理學《指定三科》 3學分×3科 （5）〔所核心課程/專業學門課程〕高等心理病理學 3學分 2.〔組規定課程〕 （1） 本組博士班核心課程（與指導教授商量後，至少選修三科，9學分） 高等臨床心理學（一）（二）（三） 高等臨床健康心理學（一）（二）（三） 高等臨床神經心理學（一）（二）（三） （2）臨床督導訓練課程 3學分",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 〔所核心課程〕基礎心理學《指定三科》，必修9學分高等心理病理學為（所核心課程/專業學門課程〕必修 3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 9 科目中必修 3 科目 〔組規定課程〕本組博士班核心課程（與指導教授商量後， 至少選修三科九學分） 高等臨床心理學（一）（二）（三） 高等臨床健康心理學（一）（二）（三） 高等臨床神經心理學（一）（二）（三）",
+        "3 3 科目中必修 1 科目 臨床督導訓練課程必修3學分"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=112&dpt=2272-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=112&dpt=2272-D-3&inqudata=Groups",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2272-D-3-111",
+      "dept_code": "2272-D-3",
+      "level": "grad",
+      "entry_year": "111",
+      "dept": "臨床心理學組 博士班",
+      "table": [
+        [
+          "系訂必修",
+          "選修",
+          "應修最低畢業學分"
+        ],
+        [
+          "31學分",
+          "0學分",
+          "31學分 (不含博/碩士論文)"
+        ]
+      ],
+      "notes": [
+        "選課特別規定：臨床組博士班必修31學分（不含博士論文）。詳細規定請參考心理系網站所公布之〈心理學研究所學程細則〉http://www.psy.ntu.edu.tw/index.php/academics-info/graduate-requirement 1.〔本所規定核心課程〕 （1） 博士論文 （2）〔演講系列〕專題討論 1學分×4學期 （3）〔研究方法學〕實驗設計《同碩士班》 3學分 （4）〔所核心課程〕基礎心理學《指定三科》 3學分×3科 （5）〔所核心課程/專業學門課程〕高等心理病理學 3學分 2.〔組規定課程〕 （1） 本組博士班核心課程（與指導教授商量後，至少選修三科，9學分） 高等臨床心理學（一）（二）（三） 高等臨床健康心理學（一）（二）（三） 高等臨床神經心理學（一）（二）（三） （2）臨床督導訓練課程 3學分",
+        "備註：大學部(U字頭除外)課程之學分不計入畢業學分內。 查詢說明 必修科目及應修學分資料查詢網站"
+      ],
+      "groups": [
+        "群組別 說 明 備註",
+        "1 6 科目中必修 3 科目 〔所核心課程〕基礎心理學《指定三科》，必修9學分高等心理病理學為（所核心課程/專業學門課程〕必修 3學分）",
+        "課 號 課程識別碼 課程中文名稱 課程英文名稱 學分數 併修",
+        "2 9 科目中必修 3 科目 〔組規定課程〕本組博士班核心課程（與指導教授商量後， 至少選修三科九學分） 高等臨床心理學（一）（二）（三） 高等臨床健康心理學（一）（二）（三） 高等臨床神經心理學（一）（二）（三）",
+        "3 3 科目中必修 1 科目 臨床督導訓練課程必修3學分"
+      ],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraSearchResult?semester=111&dpt=2272-D-3&inqudata=Academic",
+      "groups_url": "https://curri.aca.ntu.edu.tw/VoxCourse/GraGroupCourse?semester=111&dpt=2272-D-3&inqudata=Groups",
       "fetched_on": "2026-12-14"
     }
   ]
