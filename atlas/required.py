@@ -182,45 +182,79 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None) -
     return report
 
 
-def probe_grad(fetcher) -> list[str]:
-    """Find the graduate form's psychology options and where a search lands."""
-    from .nol import fetcher_ua
-    out = []
-    jar = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    opener.addheaders = [("User-Agent", fetcher_ua())]
 
-    def go(url, data=None):
-        time.sleep(fetcher.delay)
-        body = urllib.parse.urlencode(data).encode() if data is not None else None
-        with opener.open(url, body, timeout=40) as r:
-            return r.read().decode("utf-8", errors="ignore"), r.geturl()
-    try:
-        page, url = go(PAGES["grad"])
-    except Exception as exc:
-        return [f"grad probe failed ({exc})"]
-    act = re.search(r'<form[^>]*action="([^"]*)"', page, re.I)
-    if act and act.group(1):
-        url = urllib.parse.urljoin(url, htmllib.unescape(act.group(1)))
-    sel = selects(page)
-    out.append(f"grad url={url} selects={ {k: len(v) for k, v in sel.items()} }")
-    ysel, dsel = pick_selects(sel)
-    psy = [(v, l) for k, opts in sel.items() for v, l in opts if "心理" in l]
-    out.append(f"grad psych options={psy}")
-    k = page.find("btnSearch")
-    out.append("grad search html: " + re.sub(r"\s+", " ", page[max(0, k - 300):k + 200]))
-    for v, l in psy[:4]:
-        try:
-            st = form_state(page)
-            st.update({"__EVENTTARGET": "ctl00$MainContent$btnSearch", "__EVENTARGUMENT": ""})
-            if ysel:
-                st[ysel] = "114"
-            for name, opts in sel.items():
-                if any(ov == v for ov, _ in opts):
-                    st[name] = v
-            res, final = go(url, st)
-            links = sorted(set(re.findall(r'href="([^"]*semester=[^"]*)"', res)))[:8]
-            out.append(f"grad {v} {l}: final={final} links={links}")
-        except Exception as exc:
-            out.append(f"grad {v}: post failed ({exc})")
+GRA = "https://curri.aca.ntu.edu.tw/VoxCourse/"
+GRA_PROGRAMS = {"2271-R1-1": "一般心理學組 碩士班", "2271-D-3": "一般心理學組 博士班",
+                "2272-R1-1": "臨床心理學組 碩士班", "2272-D-3": "臨床心理學組 博士班"}
+
+
+def page_rules(page: str) -> list[str]:
+    body = text(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I))
+    out = []
+    for key in ("選課特別規定", "備註"):
+        m = re.search(key + r"\s*[:：]?\s*(.{4,400}?)(?=選課特別規定|備註|重新查詢|國立臺灣大學|$)", body)
+        if m:
+            out.append(f"{key}：{m.group(1).strip()}")
     return out
+
+
+def group_rules(page: str) -> list[str]:
+    rows = []
+    for tbl in TABLE_RE.findall(page):
+        for r in ROW_RE.findall(tbl):
+            cells = [text(c) for c in CELL_RE.findall(r)]
+            line = " ".join(c for c in cells if c)
+            if re.search(r"群組|擇|至少|學分", line) and len(line) < 300:
+                rows.append(line)
+    return list(dict.fromkeys(rows))[:20]
+
+
+def crawl_grad_required(fetcher, store, today: str, years: list[str] | None = None) -> list[str]:
+    from .nol import fetcher_ua
+    report = []
+    roc = int(today[:4]) - 1911
+    years = years or [str(y) for y in range(roc - 4, roc + 1)]
+
+    def get(url):
+        wait = fetcher.delay - (time.time() - fetcher._last_request)
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": fetcher_ua()})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", errors="ignore")
+        finally:
+            fetcher._last_request = time.time()
+
+    records = store.data.setdefault("required_courses", [])
+    summaries = store.data.setdefault("required_summary", [])
+    for prog, label in GRA_PROGRAMS.items():
+        for y in years:
+            url = GRA + f"GraSearchResult?semester={y}&dpt={prog}&inqudata=Academic"
+            gurl = GRA + f"GraGroupCourse?semester={y}&dpt={prog}&inqudata=Groups"
+            try:
+                page = get(url)
+                gpage = get(gurl)
+            except Exception as exc:
+                report.append(f"{prog} {y}: fetch failed ({exc})")
+                continue
+            rows, diag, _ = parse_required(page)
+            summ = parse_summary(page)
+            rules, groups = page_rules(page), group_rules(gpage)
+            report.append(f"{prog} {y}: {len(rows)} rows; summary={summ[:3]}; rules={rules[:1]}; groups={groups[:3]}")
+            if not rows:
+                continue
+            records[:] = [r for r in records if (r.get("dept_code"), r.get("entry_year")) != (prog, y)]
+            for i, r in enumerate(rows):
+                m = re.match(r"(.*?)\s+(\d{3}\s?\w{5})$", r.get("id_code") or r.get("code") or "")
+                code, idc = (m.group(1), m.group(2)) if m else (r.get("code") or r.get("id_code") or "", "")
+                records.append({
+                    "id": f"req-{prog}-{y}-{i:03d}", "level": "grad", "entry_year": y, "dept_code": prog,
+                    "dept": label, "grade": "", "title": r.get("title", ""), "title_en": r.get("title_en", ""),
+                    "credits": r.get("credits", ""), "code": code, "id_code": idc, "group": r.get("group", ""),
+                    "range": r.get("range", ""), "source_url": url, "fetched_on": today})
+            summaries[:] = [x for x in summaries if x.get("id") != f"sum-{prog}-{y}"]
+            summaries.append({"id": f"sum-{prog}-{y}", "dept_code": prog, "level": "grad", "entry_year": y,
+                              "dept": label, "table": summ, "notes": rules, "groups": groups,
+                              "source_url": url, "groups_url": gurl, "fetched_on": today})
+    return report
