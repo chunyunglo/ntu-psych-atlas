@@ -71,8 +71,9 @@ def pick_selects(sel: dict) -> tuple[str | None, str | None]:
 def _parse_loose(page: str) -> list[dict]:
     """Read rows after a header row anywhere in the page, ignoring table boundaries."""
     cols, width, out = None, 0, []
-    for r in ROW_RE.findall(page):
-        cells = [text(c) for c in CELL_RE.findall(r)]
+    for r in re.split(r"<tr[\s>][^>]*>?", page, flags=re.I)[1:]:
+        r = re.split(r"</table>", r, flags=re.I)[0]
+        cells = [text(c) for c in re.findall(r"<t[dh][^>]*>(.*?)(?=</t[dh]>|<t[dh][\s>]|</tr>|$)", r, re.S | re.I)]
         found = {}
         for key, names in HEADERS.items():
             for i, h in enumerate(cells):
@@ -308,6 +309,9 @@ def crawl_grad_required(fetcher, store, today: str, years: list[str] | None = No
             summ = parse_summary(page)
             rules, groups = page_rules(page), group_rules(gpage)
             report.append(f"{prog} {y}: {len(rows)} rows; {diag[:300]}; len={len(page)} tables={len(TABLE_RE.findall(page))}; summary={summ[:3]}; rules={rules[:1]}; groups={groups[:3]}")
+            if len(rows) < 3 and y == years[-1]:
+                k = page.find("Academic Ethics")
+                report.append(f"{prog} {y} after-first-row: " + re.sub(r"\s+", " ", page[k:k + 1500]))
             if not rows:
                 continue
             records[:] = [r for r in records if (r.get("dept_code"), r.get("entry_year")) != (prog, y)]

@@ -43,3 +43,15 @@ UNCLOSED = """<table class='x'><tr><th>系訂必修</th><th>選修</th></tr><tr>
 def test_parse_unclosed_table():
     rows, _, _ = required.parse_required(UNCLOSED)
     assert [r["title"] for r in rows] == ["學術倫理", "專題討論"]
+
+
+NOCLOSE = """<table class='totcrd-top-table'><tr class='bt-line'><th>課 號<br />課程識別碼</th><th>課程中文名稱</th><th>課程英文名稱</th><th>學分數</th><th>群組別</th><th>併修</th><th>必修認可範圍</th>
+<tr class='bt-line'><td>Ethics7001<br />000 90010</td><td>學術倫理</td><td>Academic Ethics</td><td>0</td><td></td><td></td><td>不限</td>
+<tr class='bt-line'><td>Psy7000<br />227 M0010</td><td>專題討論</td><td>Seminar</td><td>1</td><td></td><td></td><td>限本系課程</td>
+<tr class='bt-line'><td>Psy7001<br />227 M0020</td><td>實驗設計</td><td>Design</td><td>3</td><td>1</td><td></td><td>限本系課程</td></table>"""
+
+
+def test_parse_rows_without_closing_tags():
+    rows, _, _ = required.parse_required(NOCLOSE)
+    assert [r["title"] for r in rows] == ["學術倫理", "專題討論", "實驗設計"]
+    assert rows[2]["group"] == "1"
