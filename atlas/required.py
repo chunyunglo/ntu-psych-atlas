@@ -180,3 +180,47 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None) -
             summaries.append({"id": f"sum-{d}-{y}", "dept_code": d, "level": level, "entry_year": y, "dept": dlabel, "table": summ,
                                      "notes": [], "source_url": surl, "courses_url": url, "fetched_on": today})
     return report
+
+
+def probe_grad(fetcher) -> list[str]:
+    """Find the graduate form's psychology options and where a search lands."""
+    from .nol import fetcher_ua
+    out = []
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    opener.addheaders = [("User-Agent", fetcher_ua())]
+
+    def go(url, data=None):
+        time.sleep(fetcher.delay)
+        body = urllib.parse.urlencode(data).encode() if data is not None else None
+        with opener.open(url, body, timeout=40) as r:
+            return r.read().decode("utf-8", errors="ignore"), r.geturl()
+    try:
+        page, url = go(PAGES["grad"])
+    except Exception as exc:
+        return [f"grad probe failed ({exc})"]
+    act = re.search(r'<form[^>]*action="([^"]*)"', page, re.I)
+    if act and act.group(1):
+        url = urllib.parse.urljoin(url, htmllib.unescape(act.group(1)))
+    sel = selects(page)
+    out.append(f"grad url={url} selects={ {k: len(v) for k, v in sel.items()} }")
+    ysel, dsel = pick_selects(sel)
+    psy = [(v, l) for k, opts in sel.items() for v, l in opts if "心理" in l]
+    out.append(f"grad psych options={psy}")
+    k = page.find("btnSearch")
+    out.append("grad search html: " + re.sub(r"\s+", " ", page[max(0, k - 300):k + 200]))
+    for v, l in psy[:4]:
+        try:
+            st = form_state(page)
+            st.update({"__EVENTTARGET": "ctl00$MainContent$btnSearch", "__EVENTARGUMENT": ""})
+            if ysel:
+                st[ysel] = "114"
+            for name, opts in sel.items():
+                if any(ov == v for ov, _ in opts):
+                    st[name] = v
+            res, final = go(url, st)
+            links = sorted(set(re.findall(r'href="([^"]*semester=[^"]*)"', res)))[:8]
+            out.append(f"grad {v} {l}: final={final} links={links}")
+        except Exception as exc:
+            out.append(f"grad {v}: post failed ({exc})")
+    return out

@@ -752,6 +752,8 @@ def main() -> None:
         # Required courses by entry year from the Office of Academic Affairs curriculum query.
         for line in required.crawl_required(fetcher, store, today):
             print(f"::notice title=Required courses::{line[:900]}")
+        for line in required.probe_grad(fetcher):
+            print(f"::warning title=Grad probe::{line[:1800]}")
     store.save()
     print(f"saved {DATA_FILE}")
 
