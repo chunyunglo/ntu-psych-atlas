@@ -112,6 +112,7 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None, l
             body = urllib.parse.urlencode(data).encode() if data is not None else None
             with opener.open(url, body, timeout=40) as r:
                 raw = r.read()
+                get.last_url = r.geturl()
             return raw.decode("utf-8", errors="ignore")
         finally:
             fetcher._last_request = time.time()
@@ -157,6 +158,12 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None, l
                     heads = [[text(c)[:12] for c in CELL_RE.findall((ROW_RE.findall(tb) or [""])[0])][:8]
                              for tb in TABLE_RE.findall(res)][:6]
                     links = sorted(set(re.findall(r'(?:href|src|action)="([^"]*\.aspx[^"]*)"', res)))[:8]
+                    scripts = [x.strip()[:200] for x in re.findall(r"<script[^>]*>(.*?)</script>", res, re.S | re.I)
+                               if re.search(r"open\(|location|aspx|Redirect|ScriptManager|UpdatePanel", x)][:4]
+                    diag += (f"; final={getattr(get, 'last_url', '')} scripts={scripts} "
+                             f"hidden={list(form_state(page))[:8]} sel_after={[o for o in selects(res).get(dsel, []) if o[0] == dval]} "
+                             f"year_after={[o for o in selects(res).get(ysel, [])[:3]]} "
+                             f"panels={re.findall(r'id=\"(ctl00_MainContent_[^\"]+)\"', res)[:15]}")
                     diag += (f"; len={len(res)} tables={len(TABLE_RE.findall(res))} heads={heads} links={links} "
                              f"selects={list(selects(res))} buttons={re.findall(r'name=\"([^\"]*[Bb]tn[^\"]*)\"', page)[:5]}")
                 report.append(f"{level} {y} {dval} {dlabel}: {diag}; notes={notes[:2]}")
