@@ -25,7 +25,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from . import campus, nol, parsers
+from . import campus, nol, parsers, required
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / ".cache"
@@ -749,6 +749,9 @@ def main() -> None:
         # Semester offerings from the server-rendered NOL search (course.ntu.edu.tw is JS-only).
         for line in nol.crawl_offerings(fetcher, store, today, args.semesters):
             print(f"::notice title=Course offerings::{line}")
+        # Required courses by entry year from the Office of Academic Affairs curriculum query.
+        for line in required.crawl_required(fetcher, store, today):
+            print(f"::notice title=Required courses::{line[:900]}")
     store.save()
     print(f"saved {DATA_FILE}")
 
