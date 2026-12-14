@@ -753,7 +753,7 @@ def main() -> None:
         for line in required.crawl_required(fetcher, store, today):
             print(f"::notice title=Required courses::{line[:900]}")
         for line in required.crawl_grad_required(fetcher, store, today):
-            print(f"::notice title=Grad required::{line[:900]}")
+            print(f"::warning title=Grad required::{line[:900]}")
     store.save()
     print(f"saved {DATA_FILE}")
 

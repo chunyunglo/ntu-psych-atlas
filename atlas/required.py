@@ -229,7 +229,7 @@ def crawl_grad_required(fetcher, store, today: str, years: list[str] | None = No
     records = store.data.setdefault("required_courses", [])
     summaries = store.data.setdefault("required_summary", [])
     for prog, label in GRA_PROGRAMS.items():
-        for y in years:
+        for y in years[::-1]:
             url = GRA + f"GraSearchResult?semester={y}&dpt={prog}&inqudata=Academic"
             gurl = GRA + f"GraGroupCourse?semester={y}&dpt={prog}&inqudata=Groups"
             try:
@@ -241,7 +241,7 @@ def crawl_grad_required(fetcher, store, today: str, years: list[str] | None = No
             rows, diag, _ = parse_required(page)
             summ = parse_summary(page)
             rules, groups = page_rules(page), group_rules(gpage)
-            report.append(f"{prog} {y}: {len(rows)} rows; summary={summ[:3]}; rules={rules[:1]}; groups={groups[:3]}")
+            report.append(f"{prog} {y}: {len(rows)} rows; {diag[:300]}; len={len(page)} tables={len(TABLE_RE.findall(page))}; summary={summ[:3]}; rules={rules[:1]}; groups={groups[:3]}")
             if not rows:
                 continue
             records[:] = [r for r in records if (r.get("dept_code"), r.get("entry_year")) != (prog, y)]
