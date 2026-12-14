@@ -31,7 +31,8 @@ CELL_RE = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.S | re.I)
 TAG_RE = re.compile(r"<[^>]+>")
 
 HEADERS = {"code": ("課號", "課程編號", "科目代碼"), "id_code": ("課程識別碼", "識別碼"),
-           "title": ("課程名稱", "科目名稱", "課名"), "credits": ("學分",),
+           "title": ("中文名稱", "課程名稱", "科目名稱", "課名"), "title_en": ("英文名稱",),
+           "credits": ("學分數", "學分"),
            "year": ("年級", "修課年級", "建議修課年級"), "group": ("群組", "組別"),
            "range": ("必修認可範圍", "認可範圍", "備註")}
 
@@ -97,90 +98,73 @@ def parse_required(page: str) -> tuple[list[dict], str, list[str]]:
     return best, diag, notes
 
 
-def crawl_required(fetcher, store, today: str, years: list[str] | None = None, levels=("ug", "grad")) -> list[str]:
+VOX = "https://curri.aca.ntu.edu.tw/VoxCourse/"
+VOX_PAGES = {"courses": VOX + "RequiredCourse?semester={y}&dpt={d}&inqudata=Academic",
+             "summary": VOX + "SearchResult?semester={y}&dpt={d}&inqudata=Required"}
+VOX_DEPTS = {"2070": ("ug", "心理學系"), "2270": ("grad", "心理學研究所")}
+
+
+def parse_summary(page: str) -> list[list[str]]:
+    for tbl in TABLE_RE.findall(page):
+        rows = [[text(c) for c in CELL_RE.findall(r)] for r in ROW_RE.findall(tbl)]
+        if rows and any("必修" in h for h in rows[0]):
+            return [r for r in rows if any(r)]
+    return []
+
+
+def after_table_notes(page: str) -> list[str]:
+    tail = re.split(r"</table>", page, flags=re.I)
+    if len(tail) < 2:
+        return []
+    body = text(re.split(r"<footer|class=\"footer", tail[-1], flags=re.I)[0])
+    parts = [x.strip() for x in re.split(r"(?=(?:註|備註|說明)?\s*[0-9０-９]+[.、．])", body) if len(x.strip()) > 6]
+    return [x[:300] for x in parts][:8]
+
+
+def crawl_required(fetcher, store, today: str, years: list[str] | None = None) -> list[str]:
     from .nol import fetcher_ua
     report = []
-    jar = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    opener.addheaders = [("User-Agent", fetcher_ua())]
+    roc = int(today[:4]) - 1911
+    years = years or [str(y) for y in range(roc - 4, roc + 1)]
 
-    def get(url, data=None):
+    def get(url):
         wait = fetcher.delay - (time.time() - fetcher._last_request)
         if wait > 0:
             time.sleep(wait)
         try:
-            body = urllib.parse.urlencode(data).encode() if data is not None else None
-            with opener.open(url, body, timeout=40) as r:
-                raw = r.read()
-                get.last_url = r.geturl()
-            return raw.decode("utf-8", errors="ignore")
+            req = urllib.request.Request(url, headers={"User-Agent": fetcher_ua()})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", errors="ignore")
         finally:
             fetcher._last_request = time.time()
 
     records = store.data.setdefault("required_courses", [])
-    for level in levels:
-        page = url = None
-        for cand in (PAGES[level], PAGES[level].replace(".aspx", ".php")):
-            if not fetcher._allowed(cand):
-                report.append(f"{level}: robots.txt disallows {cand}")
-                continue
+    summaries = store.data.setdefault("required_summary", [])
+    for d, (level, dlabel) in VOX_DEPTS.items():
+        for y in years:
+            url = VOX_PAGES["courses"].format(y=y, d=d)
+            surl = VOX_PAGES["summary"].format(y=y, d=d)
             try:
-                page = get(cand)
-                url = getattr(get, "last_url", "") or cand  # the site redirects to its current path
-                break
+                page = get(url)
+                spage = get(surl)
             except Exception as exc:
-                report.append(f"{level}: fetch failed {cand} ({exc})")
-        if not page:
-            continue
-        act = re.search(r'<form[^>]*action="([^"]*)"', page, re.I)
-        if act and act.group(1):
-            url = urllib.parse.urljoin(url, htmllib.unescape(act.group(1)))
-        sel = selects(page)
-        ysel, dsel = pick_selects(sel)
-        if not ysel or not dsel:
-            report.append(f"{level}: selects not found {list(sel)[:6]}; len={len(page)}")
-            continue
-        dept_opts = [(v, lbl) for v, lbl in sel[dsel] if DEPT_MATCH[level] in lbl
-                     and "生物" not in lbl and "法律" not in lbl]
-        if not dept_opts:
-            report.append(f"{level}: department not in options (sample {sel[dsel][:3]})")
-            continue
-        all_years = [v for v, _ in sel[ysel] if re.fullmatch(r"\d{2,3}", v)]
-        want = [y for y in (years or sorted(all_years, key=int, reverse=True)[:5]) if y in all_years]
-        for dval, dlabel in dept_opts:
-            for y in want:
-                state = form_state(page)
-                state.update({"__EVENTTARGET": "ctl00$MainContent$btnSearch", "__EVENTARGUMENT": "",
-                              ysel: y, dsel: dval})
-                try:
-                    res = get(url, state)
-                except Exception as exc:
-                    report.append(f"{level} {y} {dval}: post failed ({exc})")
-                    continue
-                rows, diag, notes = parse_required(res)
-                if not rows:
-                    heads = [[text(c)[:12] for c in CELL_RE.findall((ROW_RE.findall(tb) or [""])[0])][:8]
-                             for tb in TABLE_RE.findall(res)][:6]
-                    links = sorted(set(re.findall(r'(?:href|src|action)="([^"]*\.aspx[^"]*)"', res)))[:8]
-                    scripts = [x.strip()[:200] for x in re.findall(r"<script[^>]*>(.*?)</script>", res, re.S | re.I)
-                               if re.search(r"open\(|location|aspx|Redirect|ScriptManager|UpdatePanel", x)][:4]
-                    diag += (f"; final={getattr(get, 'last_url', '')} scripts={scripts} "
-                             f"hidden={list(form_state(page))[:8]} sel_after={[o for o in selects(res).get(dsel, []) if o[0] == dval]} "
-                             f"year_after={[o for o in selects(res).get(ysel, [])[:3]]} "
-                             f"panels={re.findall(r'id=\"(ctl00_MainContent_[^\"]+)\"', res)[:15]}")
-                    diag += (f"; len={len(res)} tables={len(TABLE_RE.findall(res))} heads={heads} links={links} "
-                             f"selects={list(selects(res))} buttons={re.findall(r'name=\"([^\"]*[Bb]tn[^\"]*)\"', page)[:5]}")
-                report.append(f"{level} {y} {dval} {dlabel}: {diag}; notes={notes[:2]}")
-                if not rows:
-                    continue
-                key = (level, y, dval)
-                records[:] = [r for r in records if (r.get("level"), r.get("entry_year"), r.get("dept_code")) != key]
-                for i, r in enumerate(rows):
-                    records.append({
-                        "id": f"req-{level}-{y}-{dval}-{i:03d}", "level": level, "entry_year": y,
-                        "dept_code": dval, "dept": dlabel, "title": r.get("title", ""),
-                        "credits": r.get("credits", ""), "code": r.get("code", ""),
-                        "id_code": r.get("id_code", ""), "grade": r.get("year", ""),
-                        "group": r.get("group", ""), "range": r.get("range", ""),
-                        "notes": notes, "source_url": url, "fetched_on": today})
+                report.append(f"{level} {y} {d}: fetch failed ({exc})")
+                continue
+            rows, diag, _ = parse_required(page)
+            notes = after_table_notes(page)
+            summ = parse_summary(spage)
+            report.append(f"{level} {y} {d}: {diag[:500]}; summary_rows={len(summ)} {summ[:2]}; notes={notes[:2]}")
+            if not rows:
+                continue
+            records[:] = [r for r in records if (r.get("dept_code"), r.get("entry_year")) != (d, y)]
+            for i, r in enumerate(rows):
+                code = r.get("code", "")
+                records.append({
+                    "id": f"req-{d}-{y}-{i:03d}", "level": level, "entry_year": y, "dept_code": d, "dept": dlabel,
+                    "title": r.get("title", ""), "title_en": r.get("title_en", ""), "credits": r.get("credits", ""),
+                    "code": code, "group": r.get("group", ""), "range": r.get("range", ""),
+                    "source_url": url, "fetched_on": today})
+            summaries[:] = [x for x in summaries if x.get("id") != f"sum-{d}-{y}"]
+            summaries.append({"id": f"sum-{d}-{y}", "dept_code": d, "level": level, "entry_year": y, "dept": dlabel, "table": summ,
+                                     "notes": notes, "source_url": surl, "courses_url": url, "fetched_on": today})
     return report
