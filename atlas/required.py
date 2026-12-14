@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://curri.aca.ntu.edu.tw/NTUVoxCourse/"
-PAGES = {"ug": BASE + "index.aspx", "grad": BASE + "GraIndex.aspx"}
+PAGES = {"ug": BASE + "index.aspx", "grad": "https://curri.aca.ntu.edu.tw/VoxCourse/GraIndex"}
 DEPT_MATCH = {"ug": "心理學系", "grad": "心理學研究所"}
 
 INPUT_RE = re.compile(r"<input[^>]*>", re.I)
