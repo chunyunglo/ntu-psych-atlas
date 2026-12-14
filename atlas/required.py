@@ -101,6 +101,8 @@ def parse_required(page: str) -> tuple[list[dict], str, list[str]]:
 VOX = "https://curri.aca.ntu.edu.tw/VoxCourse/"
 VOX_PAGES = {"courses": VOX + "RequiredCourse?semester={y}&dpt={d}&inqudata=Academic",
              "summary": VOX + "SearchResult?semester={y}&dpt={d}&inqudata=Required"}
+GRADES = [("1", "一年級"), ("2", "二年級"), ("3", "三年級"), ("4", "四年級"), ("5", "五年級"),
+          ("6", "六年級"), ("7", "七年級"), ("8", "不分年級")]
 VOX_DEPTS = {"2070": ("ug", "心理學系"), "2270": ("grad", "心理學研究所")}
 
 
@@ -145,29 +147,36 @@ def crawl_required(fetcher, store, today: str, years: list[str] | None = None) -
             url = VOX_PAGES["courses"].format(y=y, d=d)
             surl = VOX_PAGES["summary"].format(y=y, d=d)
             try:
-                page = get(url)
                 spage = get(surl)
             except Exception as exc:
                 report.append(f"{level} {y} {d}: fetch failed ({exc})")
                 continue
-            rows, diag, _ = parse_required(page)
-            if y == years[-1]:
-                k = page.find("選擇年級")
-                report.append(f"{level} {y} {d} grade-html: " + re.sub(r"\s+", " ", page[k - 200:k + 1500]) if k >= 0 else "no 選擇年級")
-            notes = after_table_notes(page)
             summ = parse_summary(spage)
-            report.append(f"{level} {y} {d}: {diag[:500]}; summary_rows={len(summ)} {summ[:2]}; notes={notes[:2]}")
+            rows, counts = [], []
+            for g, glabel in GRADES:
+                try:
+                    page = get(url + f"&lang=zh&MSLGRD={g}")
+                except Exception as exc:
+                    counts.append(f"{g}:fail")
+                    continue
+                got, _, _ = parse_required(page)
+                counts.append(f"{g}:{len(got)}")
+                for r in got:
+                    r["grade"] = glabel
+                rows.extend(got)
+            report.append(f"{level} {y} {d}: per-grade {counts}; summary_rows={len(summ)}")
             if not rows:
                 continue
             records[:] = [r for r in records if (r.get("dept_code"), r.get("entry_year")) != (d, y)]
             for i, r in enumerate(rows):
-                code = r.get("code", "")
+                m = re.match(r"(.*?)\s+(\d{3}\s?\w{5})$", r.get("id_code") or r.get("code") or "")
+                code, idc = (m.group(1), m.group(2)) if m else (r.get("code") or r.get("id_code") or "", "")
                 records.append({
                     "id": f"req-{d}-{y}-{i:03d}", "level": level, "entry_year": y, "dept_code": d, "dept": dlabel,
-                    "title": r.get("title", ""), "title_en": r.get("title_en", ""), "credits": r.get("credits", ""),
-                    "code": code, "group": r.get("group", ""), "range": r.get("range", ""),
-                    "source_url": url, "fetched_on": today})
+                    "grade": r["grade"], "title": r.get("title", ""), "title_en": r.get("title_en", ""),
+                    "credits": r.get("credits", ""), "code": code, "id_code": idc, "group": r.get("group", ""),
+                    "range": r.get("range", ""), "source_url": url, "fetched_on": today})
             summaries[:] = [x for x in summaries if x.get("id") != f"sum-{d}-{y}"]
             summaries.append({"id": f"sum-{d}-{y}", "dept_code": d, "level": level, "entry_year": y, "dept": dlabel, "table": summ,
-                                     "notes": notes, "source_url": surl, "courses_url": url, "fetched_on": today})
+                                     "notes": [], "source_url": surl, "courses_url": url, "fetched_on": today})
     return report
