@@ -39582,5 +39582,1748 @@
     },
     "updated": "2026-12-13"
   },
-  "required_courses": []
+  "required_courses": [
+    {
+      "id": "req-2070-111-000",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分1",
+      "title_en": "CALCULUS (1)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-001",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分2",
+      "title_en": "CALCULUS (2)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-002",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分3",
+      "title_en": "CALCULUS (3)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-003",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙上",
+      "title_en": "General Physics (b)(1)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-004",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙下",
+      "title_en": "General Physics (b)(2)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-005",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗一",
+      "title_en": "General Physics Lab.(Ⅰ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-006",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗二",
+      "title_en": "General Physics Lab.(Ⅱ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-007",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學丙",
+      "title_en": "General Chemistry (c)",
+      "credits": "3",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-008",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學實驗",
+      "title_en": "General Chemistry Lab.",
+      "credits": "1",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-009",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學",
+      "title_en": "General Psychology",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-010",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學討論課",
+      "title_en": "Seminar on General Psychology",
+      "credits": "1",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-011",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "大一研討課",
+      "title_en": "Freshman Seminar on Psychology",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-012",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理及教育統計學上",
+      "title_en": "Statistics in Psychology and Education (1)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-111-013",
+      "level": "ug",
+      "entry_year": "111",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理及教育統計學下",
+      "title_en": "Statistics in Psychology and Education (2)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-000",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分1",
+      "title_en": "CALCULUS (1)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-001",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分2",
+      "title_en": "CALCULUS (2)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-002",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分3",
+      "title_en": "CALCULUS (3)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-003",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙上",
+      "title_en": "General Physics (b)(1)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-004",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙下",
+      "title_en": "General Physics (b)(2)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-005",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗一",
+      "title_en": "General Physics Lab.(Ⅰ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-006",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗二",
+      "title_en": "General Physics Lab.(Ⅱ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-007",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學丙",
+      "title_en": "General Chemistry (c)",
+      "credits": "3",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-008",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學實驗",
+      "title_en": "General Chemistry Lab.",
+      "credits": "1",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-009",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學",
+      "title_en": "General Psychology",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-010",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學討論課",
+      "title_en": "Seminar on General Psychology",
+      "credits": "1",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-011",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "大一研討課",
+      "title_en": "Freshman Seminar on Psychology",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-012",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學上",
+      "title_en": "Psychological Statistics (1)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-112-013",
+      "level": "ug",
+      "entry_year": "112",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學下",
+      "title_en": "Psychological Statistics (2)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-000",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分1",
+      "title_en": "CALCULUS (1)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-001",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分2",
+      "title_en": "CALCULUS (2)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-002",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分3",
+      "title_en": "CALCULUS (3)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-003",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙上",
+      "title_en": "General Physics (b)(1)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-004",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙下",
+      "title_en": "General Physics (b)(2)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-005",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗一",
+      "title_en": "General Physics Lab.(Ⅰ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-006",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗二",
+      "title_en": "General Physics Lab.(Ⅱ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-007",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學丙",
+      "title_en": "General Chemistry (c)",
+      "credits": "3",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-008",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學實驗",
+      "title_en": "General Chemistry Lab.",
+      "credits": "1",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-009",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學",
+      "title_en": "General Psychology",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-010",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學討論課",
+      "title_en": "Seminar on General Psychology",
+      "credits": "1",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-011",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "大一研討課",
+      "title_en": "Freshman Seminar on Psychology",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-012",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學上",
+      "title_en": "Psychological Statistics (1)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-113-013",
+      "level": "ug",
+      "entry_year": "113",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學下",
+      "title_en": "Psychological Statistics (2)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-000",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分1",
+      "title_en": "CALCULUS (1)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-001",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分2",
+      "title_en": "CALCULUS (2)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-002",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分3",
+      "title_en": "CALCULUS (3)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-003",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙上",
+      "title_en": "General Physics (b)(1)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-004",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙下",
+      "title_en": "General Physics (b)(2)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-005",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗一",
+      "title_en": "General Physics Lab.(Ⅰ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-006",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗二",
+      "title_en": "General Physics Lab.(Ⅱ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-007",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學丙",
+      "title_en": "General Chemistry (c)",
+      "credits": "3",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-008",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學實驗",
+      "title_en": "General Chemistry Lab.",
+      "credits": "1",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-009",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學",
+      "title_en": "General Psychology",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-010",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學討論課",
+      "title_en": "Seminar on General Psychology",
+      "credits": "1",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-011",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "大一研討課",
+      "title_en": "Freshman Seminar on Psychology",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-012",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學上",
+      "title_en": "Psychological Statistics (1)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-114-013",
+      "level": "ug",
+      "entry_year": "114",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學下",
+      "title_en": "Psychological Statistics (2)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-000",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分1",
+      "title_en": "CALCULUS (1)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-001",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分2",
+      "title_en": "CALCULUS (2)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-002",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "微積分3",
+      "title_en": "CALCULUS (3)",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-003",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙上",
+      "title_en": "General Physics (b)(1)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-004",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學乙下",
+      "title_en": "General Physics (b)(2)",
+      "credits": "3",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-005",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗一",
+      "title_en": "General Physics Lab.(Ⅰ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-006",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通物理學實驗二",
+      "title_en": "General Physics Lab.(Ⅱ)",
+      "credits": "1",
+      "code": "",
+      "group": "A(2)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-007",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學丙",
+      "title_en": "General Chemistry (c)",
+      "credits": "3",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-008",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通化學實驗",
+      "title_en": "General Chemistry Lab.",
+      "credits": "1",
+      "code": "",
+      "group": "A(1)",
+      "range": "不限本院(系)課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-009",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學",
+      "title_en": "General Psychology",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-010",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "普通心理學討論課",
+      "title_en": "Seminar on General Psychology",
+      "credits": "1",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-011",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "大一研討課",
+      "title_en": "Freshman Seminar on Psychology",
+      "credits": "2",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-012",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學上",
+      "title_en": "Psychological Statistics (1)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "req-2070-115-013",
+      "level": "ug",
+      "entry_year": "115",
+      "dept_code": "2070",
+      "dept": "心理學系",
+      "title": "心理統計學下",
+      "title_en": "Psychological Statistics (2)",
+      "credits": "3",
+      "code": "",
+      "group": "",
+      "range": "限本系課程",
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    }
+  ],
+  "required_summary": [
+    {
+      "id": "sum-2070-111",
+      "dept_code": "2070",
+      "level": "ug",
+      "entry_year": "111",
+      "dept": "心理學系",
+      "table": [
+        [
+          "年級",
+          "學期",
+          "每學期修習學分數限制",
+          "系訂必修",
+          "共同必修 + 通識",
+          "選修"
+        ],
+        [
+          "學分下限",
+          "學分上限"
+        ],
+        [
+          "一年級",
+          "第一學期",
+          "15",
+          "25",
+          "10",
+          "",
+          ""
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "12"
+        ],
+        [
+          "二年級",
+          "第一學期",
+          "15",
+          "25",
+          "13"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "13"
+        ],
+        [
+          "三年級",
+          "第一學期",
+          "15",
+          "25",
+          "9"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "3"
+        ],
+        [
+          "四年級",
+          "第一學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "第二學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "五年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "六年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "七年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "不分年級",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "合計",
+          "60",
+          "24",
+          "44"
+        ],
+        [
+          "畢業時學生應修最低學分總數",
+          "128"
+        ],
+        [
+          "選課特別規定",
+          "1.本系指定學生應修習通識領域為A1~A5。2.全學年課上不及格者仍可在授課教師同意下修習下；全學年課只修習半學年並達及格標準者學分仍承認。3.一年級因「普物乙&普物實驗」(8學分)與「普化丙&普化實驗」(4學分)二擇一選擇必修學分數不同，所以系定必修學分總計為60-64學分，選修為40-44學分。"
+        ]
+      ],
+      "notes": [],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/SearchResult?semester=111&dpt=2070&inqudata=Required",
+      "courses_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=111&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2070-112",
+      "dept_code": "2070",
+      "level": "ug",
+      "entry_year": "112",
+      "dept": "心理學系",
+      "table": [
+        [
+          "年級",
+          "學期",
+          "每學期修習學分數限制",
+          "系訂必修",
+          "共同必修 + 通識",
+          "選修"
+        ],
+        [
+          "學分下限",
+          "學分上限"
+        ],
+        [
+          "一年級",
+          "第一學期",
+          "15",
+          "25",
+          "10",
+          "",
+          ""
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "12"
+        ],
+        [
+          "二年級",
+          "第一學期",
+          "15",
+          "25",
+          "13"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "10"
+        ],
+        [
+          "三年級",
+          "第一學期",
+          "15",
+          "25",
+          "9"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "3"
+        ],
+        [
+          "四年級",
+          "第一學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "第二學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "五年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "六年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "七年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "不分年級",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "合計",
+          "57",
+          "24",
+          "47"
+        ],
+        [
+          "畢業時學生應修最低學分總數",
+          "128"
+        ],
+        [
+          "選課特別規定",
+          "1.本系指定學生應修習通識領域為A1~A5。2.全學年課上不及格者仍可在授課教師同意下修習下；全學年課只修習半學年並達及格標準者學分仍承認。3.一年級因「普物乙&普物實驗」(8學分)與「普化丙&普化實驗」(4學分)二擇一選擇必修學分數不同，所以系定必修學分總計為57-61學分，選修為43-47學分。"
+        ]
+      ],
+      "notes": [],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/SearchResult?semester=112&dpt=2070&inqudata=Required",
+      "courses_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=112&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2070-113",
+      "dept_code": "2070",
+      "level": "ug",
+      "entry_year": "113",
+      "dept": "心理學系",
+      "table": [
+        [
+          "年級",
+          "學期",
+          "每學期修習學分數限制",
+          "系訂必修",
+          "共同必修 + 通識",
+          "選修"
+        ],
+        [
+          "學分下限",
+          "學分上限"
+        ],
+        [
+          "一年級",
+          "第一學期",
+          "15",
+          "25",
+          "10",
+          "",
+          ""
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "12"
+        ],
+        [
+          "二年級",
+          "第一學期",
+          "15",
+          "25",
+          "13"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "10"
+        ],
+        [
+          "三年級",
+          "第一學期",
+          "15",
+          "25",
+          "9"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "3"
+        ],
+        [
+          "四年級",
+          "第一學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "第二學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "五年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "六年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "七年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "不分年級",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "合計",
+          "57",
+          "24",
+          "47"
+        ],
+        [
+          "畢業時學生應修最低學分總數",
+          "128"
+        ],
+        [
+          "選課特別規定",
+          "1.本系指定學生應修習通識領域為A1~A5。 2.全學年課上不及格者仍可在授課教師同意下修習下；全學年課只修習半學年並達及格標準者學分仍承認。 3.一年級因「普物乙&普物實驗」(8學分)與「普化丙&普化實驗」(4學分)二擇一選擇必修學分數不同，所以系定必修學分總計為57-61學分，選修為43-47學分。"
+        ]
+      ],
+      "notes": [],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/SearchResult?semester=113&dpt=2070&inqudata=Required",
+      "courses_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=113&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2070-114",
+      "dept_code": "2070",
+      "level": "ug",
+      "entry_year": "114",
+      "dept": "心理學系",
+      "table": [
+        [
+          "年級",
+          "學期",
+          "每學期修習學分數限制",
+          "系訂必修",
+          "共同必修 + 通識",
+          "選修"
+        ],
+        [
+          "學分下限",
+          "學分上限"
+        ],
+        [
+          "一年級",
+          "第一學期",
+          "15",
+          "25",
+          "10",
+          "",
+          ""
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "12"
+        ],
+        [
+          "二年級",
+          "第一學期",
+          "15",
+          "25",
+          "13"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "10"
+        ],
+        [
+          "三年級",
+          "第一學期",
+          "15",
+          "25",
+          "9"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "3"
+        ],
+        [
+          "四年級",
+          "第一學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "第二學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "五年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "六年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "七年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "不分年級",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "合計",
+          "57",
+          "24",
+          "47"
+        ],
+        [
+          "畢業時學生應修最低學分總數",
+          "128"
+        ],
+        [
+          "選課特別規定",
+          "1.本系指定學生應修習通識領域為A1~A5。 2.全學年課上不及格者仍可在授課教師同意下修習下；全學年課只修習半學年並達及格標準者學分仍承認。 3.一年級因「普物乙&普物實驗」(8學分)與「普化丙&普化實驗」(4學分)二擇一選擇必修學分數不同，所以系定必修學分總計為57-61學分，選修為43-47學分。"
+        ]
+      ],
+      "notes": [],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/SearchResult?semester=114&dpt=2070&inqudata=Required",
+      "courses_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=114&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    },
+    {
+      "id": "sum-2070-115",
+      "dept_code": "2070",
+      "level": "ug",
+      "entry_year": "115",
+      "dept": "心理學系",
+      "table": [
+        [
+          "年級",
+          "學期",
+          "每學期修習學分數限制",
+          "系訂必修",
+          "共同必修 + 通識",
+          "選修"
+        ],
+        [
+          "學分下限",
+          "學分上限"
+        ],
+        [
+          "一年級",
+          "第一學期",
+          "15",
+          "25",
+          "10",
+          "",
+          ""
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "12"
+        ],
+        [
+          "二年級",
+          "第一學期",
+          "15",
+          "25",
+          "13"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "10"
+        ],
+        [
+          "三年級",
+          "第一學期",
+          "15",
+          "25",
+          "9"
+        ],
+        [
+          "第二學期",
+          "15",
+          "25",
+          "3"
+        ],
+        [
+          "四年級",
+          "第一學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "第二學期",
+          "9",
+          "25",
+          "0"
+        ],
+        [
+          "五年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "六年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "七年級",
+          "第一學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "第二學期",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "不分年級",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "合計",
+          "57",
+          "24",
+          "47"
+        ],
+        [
+          "畢業時學生應修最低學分總數",
+          "128"
+        ],
+        [
+          "選課特別規定",
+          "1.本系指定學生應修習通識領域為A1~A5。 2.全學年課上不及格者仍可在授課教師同意下修習下；全學年課只修習半學年並達及格標準者學分仍承認。 3.一年級因「普物乙&普物實驗」(8學分)與「普化丙&普化實驗」(4學分)二擇一選擇必修學分數不同，所以系定必修學分總計為57-61學分，選修為43-47學分。"
+        ]
+      ],
+      "notes": [],
+      "source_url": "https://curri.aca.ntu.edu.tw/VoxCourse/SearchResult?semester=115&dpt=2070&inqudata=Required",
+      "courses_url": "https://curri.aca.ntu.edu.tw/VoxCourse/RequiredCourse?semester=115&dpt=2070&inqudata=Academic",
+      "fetched_on": "2026-12-14"
+    }
+  ]
 }
