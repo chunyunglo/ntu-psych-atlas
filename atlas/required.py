@@ -68,6 +68,27 @@ def pick_selects(sel: dict) -> tuple[str | None, str | None]:
     return year, dept
 
 
+def _parse_loose(page: str) -> list[dict]:
+    """Read rows after a header row anywhere in the page, ignoring table boundaries."""
+    cols, width, out = None, 0, []
+    for r in ROW_RE.findall(page):
+        cells = [text(c) for c in CELL_RE.findall(r)]
+        found = {}
+        for key, names in HEADERS.items():
+            for i, h in enumerate(cells):
+                if any(n in h for n in names) and i not in found.values():
+                    found[key] = i
+                    break
+        if "title" in found and any("課程中文名稱" in c or c == "課程名稱" for c in cells):
+            cols, width = found, len(cells)
+            continue
+        if cols and len(cells) >= width - 1 and len(cells) > cols["title"] and cells[cols["title"]]:
+            out.append({k: cells[i] for k, i in cols.items() if i < len(cells)})
+        elif cols and out:
+            cols = None
+    return out
+
+
 def _parse_outer(page: str) -> list[dict]:
     best = []
     for tbl in TABLE_RE.findall(page):
@@ -132,6 +153,9 @@ def parse_required(page: str) -> tuple[list[dict], str, list[str]]:
         best = out
     if best:
         diag = f"{len(best)} rows; headers={diag_head}; first={best[0]}"
+    loose = _parse_loose(page)
+    if len(loose) > len(best):
+        best, diag = loose, f"{len(loose)} rows (loose); first={loose[0]}"
     outer = _parse_outer(page)
     if len(outer) > len(best):
         best, diag = outer, f"{len(outer)} rows (outer); first={outer[0]}"
@@ -285,9 +309,6 @@ def crawl_grad_required(fetcher, store, today: str, years: list[str] | None = No
             rules, groups = page_rules(page), group_rules(gpage)
             report.append(f"{prog} {y}: {len(rows)} rows; {diag[:300]}; len={len(page)} tables={len(TABLE_RE.findall(page))}; summary={summ[:3]}; rules={rules[:1]}; groups={groups[:3]}")
             if not rows:
-                if y == years[-1]:
-                    k = page.find("課程中文名稱")
-                    report.append(f"{prog} {y} raw: " + re.sub(r"\s+", " ", page[max(0, k - 600):k + 1400]))
                 continue
             records[:] = [r for r in records if (r.get("dept_code"), r.get("entry_year")) != (prog, y)]
             for i, r in enumerate(rows):

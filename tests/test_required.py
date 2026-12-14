@@ -31,3 +31,15 @@ def test_parse_nested_tables():
     rows, _, _ = required.parse_required(NESTED)
     assert [r["title"] for r in rows] == ["實驗設計", "高等心理病理學"]
     assert rows[1]["group"] == "1" and rows[0]["credits"] == "3"
+
+
+UNCLOSED = """<table class='x'><tr><th>系訂必修</th><th>選修</th></tr><tr><td>8學分</td><td>16學分</td></tr></table>
+<table class='totcrd-top-table' width='100%'><tr class='bt-line'><th style='text-align: center'>課 號<br />課程識別碼</th><th>課程中文名稱</th><th>課程英文名稱</th><th>學分數</th><th>群組別</th><th>併修</th><th>必修認可範圍</th></tr>
+<tr class='bt-line'><td>Ethics7001<br />000 90010</td><td>學術倫理</td><td>Academic Ethics</td><td>0</td><td></td><td></td><td>不限本院(系)課程</td></tr>
+<tr class='bt-line'><td>Psy7000<br />227 M0010</td><td>專題討論</td><td>Seminar</td><td>1</td><td></td><td></td><td>限本系課程</td></tr>
+<div>footer"""
+
+
+def test_parse_unclosed_table():
+    rows, _, _ = required.parse_required(UNCLOSED)
+    assert [r["title"] for r in rows] == ["學術倫理", "專題討論"]
