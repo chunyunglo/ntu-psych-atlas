@@ -2020,6 +2020,58 @@ def offerings_html(data: dict) -> str:
 <p>{t("在臺大課程查詢看完整清單：")}</p><ul class="linklist">{links}</ul></section>"""
 
 
+def required_html(data: dict) -> str:
+    """Required courses (系訂必修) by entry year, from the Office of Academic Affairs curriculum query."""
+    rc = [r for r in data.get("required_courses", []) if r.get("dept_code") == "2070"]
+    if not rc:
+        return ""
+    sums = {x["entry_year"]: x for x in data.get("required_summary", []) if x.get("dept_code") == "2070"}
+    years = sorted({r["entry_year"] for r in rc}, key=int, reverse=True)
+    lo = latest_offering(data)
+    blocks = []
+    for n, y in enumerate(years):
+        rows = [r for r in rc if r["entry_year"] == y]
+        table = (sums.get(y) or {}).get("table") or []
+        total = next((r[-1] for r in table if r and "最低學分" in r[0]), "")
+        sumrow = next((r for r in table if r and r[0] == "合計"), [])
+        special = next((r[-1] for r in table if r and "特別規定" in r[0]), "")
+        line = ""
+        if total:
+            line = tf("畢業最低 {total} 學分", total=total)
+            if len(sumrow) >= 4:
+                line += tf("：系訂必修 {a} 學分、共同必修與通識 {b} 學分、選修 {c} 學分", a=sumrow[1], b=sumrow[2], c=sumrow[3])
+            line += "。"
+        prev = years[n + 1] if n + 1 < len(years) else None
+        diff = ""
+        if prev:
+            now_t = {r["title"] for r in rows}
+            old_t = {r["title"] for r in rc if r["entry_year"] == prev}
+            add, drop = sorted(now_t - old_t), sorted(old_t - now_t)
+            if add or drop:
+                diff = (f'<p class="notice">{tf("與 {y} 學年度入學相比：", y=prev)}'
+                        + (t("新增") + "「" + "」「".join(add) + "」" if add else "")
+                        + ("；" if add and drop else "")
+                        + (t("取消") + "「" + "」「".join(drop) + "」" if drop else "") + "。</p>")
+            else:
+                diff = f'<p class="sub">{tf("必修科目與 {y} 學年度入學相同。", y=prev)}</p>'
+        trs = ""
+        for r in rows:
+            o = lo.get(course_key(r["title"]))
+            name = (f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(r["title"])}</a>' if o else esc(r["title"]))
+            extra = "・".join(x for x in (r.get("code"), (t("群組") + " " + r["group"]) if r.get("group") else "") if x)
+            trs += (f'<tr><td>{esc(t(r.get("grade", "")))}</td><td lang="zh-Hant">{name}'
+                    f'{"<br><small>" + esc(extra) + "</small>" if extra else ""}</td>'
+                    f'<td>{esc(r.get("credits"))}</td><td lang="zh-Hant">{esc(r.get("range"))}</td></tr>')
+        src = rows[0].get("source_url", "")
+        blocks.append(f"""<details class="pathway"{" open" if n == 0 else ""}><summary><b>{tf("{y} 學年度入學", y=y)}</b>
+<span>{esc(line)}</span><em>{tf("{n} 門必修", n=len(rows))}</em></summary><div class="inner">
+{diff}{f'<p lang="zh-Hant">{esc(special)}</p>' if special else ''}
+<div class="tablewrap"><table class="data"><tr><th>{t("建議年級")}</th><th>{t("課程")}</th><th>{t("學分")}</th><th>{t("必修認可範圍")}</th></tr>{trs}</table></div>
+<p class="src">{t("來源")}：<a href="{esc(src)}" rel="noopener">{t("臺大教務處必修科目及應修學分查詢")}</a>・{t("抓取日期")} {esc(rows[0].get("fetched_on"))}</p></div></details>""")
+    return f"""<h3 id="required">{t("各入學年度的系訂必修科目")}</h3>
+<p class="sub">{t("REQUIRED_NOTE")}</p><div class="fields">{"".join(blocks)}</div>"""
+
+
 def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
     catalog = course_catalog(data)
     sections = []
@@ -2057,7 +2109,8 @@ def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
     body += f"""<div class="wrap">
 <section class="block" id="rules"><h2>{t("修業規範")}</h2>
 <p>{t("RULES_NOTE")}</p><ul class="linklist">{rule_links}
-<li><a href="{L('resources.html')}?category=修業#library">{t("修業相關表單與規定")}</a></li></ul></section>
+<li><a href="{L('resources.html')}?category=修業#library">{t("修業相關表單與規定")}</a></li></ul>
+{required_html(data)}</section>
 <section class="block" id="pathways"><h2>{t("各領域修課建議")}</h2>
 <p class="sub">{t("點選領域展開：建議修課順序、畢業出路、該領域教師開授的課程、相關演講與全部教師。")}</p>
 <p class="toolrow"><button class="btn light small" type="button" data-toggle-all="pathlist">{t("全部展開／收合")}</button></p>
