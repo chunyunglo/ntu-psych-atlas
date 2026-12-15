@@ -1423,7 +1423,7 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}｜{t(SITE_NAME)}（{t("非官方")}）</title>
 <meta name="description" content="{esc(description)}（{t("非官方學生專案，資料整理自臺大心理學系官方公開頁面")}）">
-<link rel="canonical" href="{base}/{here}">{alternates}{'<meta name="robots" content="noindex,follow">' if slug in NOINDEX else ''}
+<link rel="canonical" href="{base}/{here}">{alternates}<link rel="alternate" type="application/atom+xml" title="NTU Psych Atlas" href="{base}/feed.xml">{'<meta name="robots" content="noindex,follow">' if slug in NOINDEX else ''}
 <meta property="og:title" content="{esc(title)}｜{t(SITE_NAME)}（{t("非官方")}）">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
@@ -2873,6 +2873,27 @@ def not_found_page(base: str) -> str:
     return page(base, "404.html", "找不到頁面", "找不到這個頁面。", body, prefix="/")
 
 
+def atom_feed(data: dict, base: str, today: str) -> str:
+    """Atom feed of the latest official news, talks, awards and notices."""
+    items = []
+    for cat in CATEGORIES:
+        for rec in data.get(cat, []):
+            items.append((str(rec.get("date") or ""), cat, rec))
+    items.sort(key=lambda x: x[0], reverse=True)
+    out = ['<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n',
+           f"<title>臺大心理系地圖（非官方）</title>\n<id>{base}/</id>\n"
+           f'<link href="{base}/feed.xml" rel="self"/>\n<link href="{base}/"/>\n'
+           f"<updated>{today}T00:00:00Z</updated>\n"]
+    for d, cat, rec in items[:50]:
+        url = f"{base}/{pretty(item_path(cat, rec))}"
+        upd = (d or today)[:10]
+        out.append(f"<entry><title>{esc(str(rec.get('title') or ''))}</title><id>{url}</id>"
+                   f'<link href="{url}"/><updated>{upd}T00:00:00Z</updated>'
+                   f"<summary>{esc(str(rec.get('excerpt') or '')[:300])}</summary></entry>\n")
+    out.append("</feed>\n")
+    return "".join(out)
+
+
 def llms_txt(data: dict, base: str, today: str) -> str:
     """Plain-language summary of the site for language-model crawlers (llmstxt.org)."""
     fac = rank_sorted(data.get("faculty", []))
@@ -2982,6 +3003,7 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
                 written.append(src.name)
     write("404.html", not_found_page(base))
     write("llms.txt", llms_txt(data, base, today))
+    write("feed.xml", atom_feed(data, base, today))
     skip = set(ALIASES) | {"404.html", "search.html", "compare.html", "en/search.html", "en/compare.html"}
     urls = [w for w in written if w.endswith(".html") and w not in skip and not w.startswith("google")]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
