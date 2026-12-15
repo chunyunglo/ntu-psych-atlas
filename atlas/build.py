@@ -1378,6 +1378,20 @@ def zh_block(inner: str) -> str:
     return f'<div lang="zh-Hant">{inner}</div>'
 
 
+# Analytics: the site's own GA4 property and Google Tag Manager container.
+GA4_ID = "G-Y8732TTYNC"
+GTM_ID = "GTM-P24HXPZ4"
+ANALYTICS_HEAD = (
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
+    '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+    f'gtag("js",new Date());gtag("config","{GA4_ID}");</script>'
+    '<script>window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});</script>'
+    f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script>')
+ANALYTICS_BODY = (
+    f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
+    'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n')
+
+
 def page(base: str, slug: str, title: str, description: str, body: str,
          prefix: str = "", jsonld: dict | None = None, crumbs: list | None = None) -> str:
     r = root(prefix)
@@ -1432,9 +1446,9 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <meta property="og:locale" content="{"zh_TW" if lang() == "zh" else "en_US"}"><meta property="og:site_name" content="{t(SITE_NAME)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{r}assets/style.css">{ld}
-<script>window.ATLAS_T={jsT}</script></head>
+<script>window.ATLAS_T={jsT}</script>{ANALYTICS_HEAD}</head>
 <body>
-<div id="progress" aria-hidden="true"></div>
+{ANALYTICS_BODY}<div id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">{t("跳到主要內容")}</a>
 <div class="topbar"><div class="wrap"><nav class="aud" aria-label="{t("依身分")}">{aud}</nav>
 <nav class="langs" aria-label="Language">{langs}</nav></div></div>
