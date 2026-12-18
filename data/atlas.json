@@ -7,7 +7,7 @@
       "date": "2026-12-01",
       "excerpt": "[徵才] 國立臺灣大學心理系腦與認知實驗室郭柏呈教授徵求專任研究助理1名",
       "source_url": "https://www.psy.ntu.edu.tw/index.php/homepage/news/3117-20261201",
-      "fetched_on": "2026-12-17",
+      "fetched_on": "2026-12-18",
       "detail": {
         "body_lines": [
           "【研究方向】",
@@ -72,7 +72,7 @@
       "date": "2026-12-01",
       "excerpt": "[徵才] 國立臺灣大學心理系腦與認知實驗室郭柏呈教授徵求大學專題或碩士班研究生3名",
       "source_url": "https://www.psy.ntu.edu.tw/index.php/homepage/news/3103-20261201",
-      "fetched_on": "2026-12-17",
+      "fetched_on": "2026-12-18",
       "detail": {
         "body_lines": [
           "國立臺 灣大學心理系腦與認知實驗室郭柏呈教授徵求大學專題或碩士班研究生3名",
@@ -344,7 +344,7 @@
       "date": "2020-10-08",
       "excerpt": "[公告] 台大理學院歡迎你",
       "source_url": "https://www.psy.ntu.edu.tw/index.php/homepage/news/2344-20200316",
-      "fetched_on": "2026-12-17",
+      "fetched_on": "2026-12-18",
       "detail": {
         "body_lines": [
           "理學院形象影片請點選",
@@ -22095,10 +22095,10 @@
     }
   ],
   "meta": {
-    "last_crawl": "2026-12-17",
+    "last_crawl": "2026-12-18",
     "sections_failed": [],
     "details": {
-      "fetched_on": "2026-12-17",
+      "fetched_on": "2026-12-18",
       "categories": {
         "news": {
           "ok": 7,
@@ -22109,13 +22109,13 @@
         "talks": {
           "ok": 564,
           "failed": 0,
-          "skipped": 563,
+          "skipped": 564,
           "total": 564
         },
         "awards": {
           "ok": 71,
           "failed": 0,
-          "skipped": 70,
+          "skipped": 71,
           "total": 71
         },
         "announcements": {
@@ -31727,49 +31727,49 @@
       "title": "臺大心理學系 Facebook 粉絲專頁",
       "url": "https://www.facebook.com/pages/%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E5%BF%83%E7%90%86%E5%AD%B8%E7%B3%BB/609592322435822",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     },
     {
       "title": "神經生物與認知科學研究中心",
       "url": "http://neuroscience.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     },
     {
       "title": "身體・心靈・文化整合影像研究中心",
       "url": "http://mrimeg.psy.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     },
     {
       "title": "情緒計畫",
       "url": "http://ssnre.psy.ntu.edu.tw/ssnre/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     },
     {
       "title": "台灣心理學會",
       "url": "https://www.tpa-tw.org/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     },
     {
       "title": "本土心理學研究",
       "url": "https://indi-psychology.org/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     },
     {
       "title": "臺灣大學理學院",
       "url": "http://www.science.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     },
     {
       "title": "國立臺灣大學",
       "url": "http://www.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-17"
+      "fetched_on": "2026-12-18"
     }
   ],
   "course_offerings": [
@@ -37180,8 +37180,120 @@
         "name": "臺大校園公佈欄：學生",
         "source_url": "https://ann.cc.ntu.edu.tw/asp/sort_rss.asp?rss_flag=S",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
+          {
+            "title": "D-School英語小聚🎨1/7 繪製你的人際關係地圖 Mapping your relationships through the space of home",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117827",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "活動"
+          },
+          {
+            "title": "📢 ⚡⚡★★［重要］【臺灣大學中英文網站製作平台】停用公告-115/12/17(四)20:00~★★⚡⚡",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117826",
+            "date": "2026-12-17",
+            "unit": "計算機及資訊網路中心-教學研究組",
+            "tag": "緊急"
+          },
+          {
+            "title": "誠徵教育部計畫業務職務代理人1名(專任助理)",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117825",
+            "date": "2026-12-17",
+            "unit": "教務處-研究生教務組",
+            "tag": "徵才"
+          },
+          {
+            "title": "科研採購：1151412「培養基等實驗耗材一批」決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117824",
+            "date": "2026-12-17",
+            "unit": "電機資訊學院-電子工程學研究所",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購：1151390「LiveAmp 64 頻道無線腦波系統六個月租賃案」決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117823",
+            "date": "2026-12-17",
+            "unit": "共同教育中心-運動設施與健康管理碩士學位學程",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購：1151409「網路儲存伺服器」決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117822",
+            "date": "2026-12-17",
+            "unit": "電機資訊學院-電子工程學研究所",
+            "tag": "標案"
+          },
+          {
+            "title": "2027臺大杜鵑花節30週年標語徵選活動",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117821",
+            "date": "2026-12-17",
+            "unit": "秘書室-秘書室",
+            "tag": "一般"
+          },
+          {
+            "title": "【想告訴你D是__】🤓第一份工作就來到 D-School！社會新鮮人阿榮的職場冒險與技能解鎖日記 ft.臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117819",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】EP48：第一份工作就來到 D-School！阿榮的職場冒險與技能解鎖日記 ft. 臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117818",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】EP48：第一份工作就來到 D-School！阿榮的職場冒險與技能解鎖日記 ft. 臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117817",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】全宇宙首創第一門課「包皮與割禮」🌟ft.臺大公衛全球衛生學程賴育宏老師",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117816",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "🔥上洋集團招募解題團隊，160萬💰💰💰解題經費等你挑戰！1/7說明會現場交流（活動附餐盒）",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117815",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "活動"
+          },
+          {
+            "title": "【重要資安防護通告】校內重要資訊系統，自 2026/12/18 12:00 起，僅允許國內連線。",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117813",
+            "date": "2026-12-17",
+            "unit": "計算機及資訊網路中心-作業管理組",
+            "tag": "緊急"
+          },
+          {
+            "title": "科研採購：即時定量核酸反應儀（採購案號：1153SA074）決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117810",
+            "date": "2026-12-17",
+            "unit": "醫學院-醫學院總務組",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購招標公告：向量網路分析儀延伸模組 （採購案號：1151381）",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117809",
+            "date": "2026-12-17",
+            "unit": "總務處-採購組",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購招標公告：向量網路分析儀延伸模組 （採購案號：1151381）",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117808",
+            "date": "2026-12-17",
+            "unit": "總務處-採購組",
+            "tag": "一般"
+          },
           {
             "title": "🤖【臺大計中資訊應用課程推出】生成式 AI 多媒體實作｜學習如何跟 AI 溝通，讓 AI 聽懂你的創意！🎨",
             "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117807",
@@ -37272,13 +37384,6 @@
             "date": "2026-12-15",
             "unit": "學生事務處-學生活動中心管理組",
             "tag": "失物招領"
-          },
-          {
-            "title": "午間療癒音樂會歡迎自由入場參加Enjoy a lunchtime music concert, free entry for all",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117786",
-            "date": "2026-12-15",
-            "unit": "學生事務處-學生活動中心管理組",
-            "tag": "活動"
           },
           {
             "title": "臺大財務管理處誠徵臨時人員（或工讀生）1名",
@@ -37470,13 +37575,6 @@
             "tag": "活動"
           },
           {
-            "title": "門禁及卡務系統將於12/10，10:00重新開機",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117718",
-            "date": "2026-12-10",
-            "unit": "總務處-營繕組",
-            "tag": "緊急"
-          },
-          {
             "title": "D-School椰林精英計畫英語小聚💫English Corner Sessions in January🔧發財車上的MakerSpace（活動附輕食🍔）",
             "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117716",
             "date": "2026-12-10",
@@ -37582,20 +37680,6 @@
             "tag": "一般"
           },
           {
-            "title": "[Notice] The ASRS service center will be closed on Dec. 16th for equipment mainte nance",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117685",
-            "date": "2026-12-09",
-            "unit": "Library-Collection Services Division",
-            "tag": "一般"
-          },
-          {
-            "title": "[公告]12/16(三)自動化書庫服務中心閉館進行設備維護",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117684",
-            "date": "2026-12-09",
-            "unit": "圖書館-典藏服務組",
-            "tag": "一般"
-          },
-          {
             "title": "科研採購：1151336「寬頻探針及水平校正片」決標資訊",
             "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117683",
             "date": "2026-12-09",
@@ -37657,90 +37741,6 @@
             "date": "2026-12-08",
             "unit": "共同教育中心-體育室法醫校區體育組",
             "tag": "徵才"
-          },
-          {
-            "title": "✈️ 國科會辦理「2027年臺日青年科技人才交流計畫 ─ 選送博士生赴日研究案」即日起開放申請（提供機票、生活費、研究津貼及保險補助💰） ✈️",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117655",
-            "date": "2026-12-07",
-            "unit": "國際事務處-國際學生組",
-            "tag": "緊急"
-          },
-          {
-            "title": "✈️ 2027 美國加州大學聖地牙哥分校 ISRP 暑期研究計畫開放報名中（💰可獲得本校補助！）✈️",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117654",
-            "date": "2026-12-07",
-            "unit": "國際事務處-國際學生組",
-            "tag": "緊急"
-          },
-          {
-            "title": "1151117 TACC專業智庫研析委託案 決標公告",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117648",
-            "date": "2026-12-07",
-            "unit": "總務處-採購組",
-            "tag": "標案"
-          },
-          {
-            "title": "Full-Time PE Faculty Positions (All Ranks), Department of Athletics, NTU",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117647",
-            "date": "2026-12-07",
-            "unit": "共同教育中心-體育室法醫校區體育組",
-            "tag": "徵才"
-          },
-          {
-            "title": "✈️ 臺大海外教育博覽會－116學年度國際交換學生特展滿意度調查限定抽獎活動得獎名單公告 ✈️",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117644",
-            "date": "2026-12-07",
-            "unit": "國際事務處-國際學生組",
-            "tag": "一般"
-          },
-          {
-            "title": "醫學院醫學教育暨生醫倫學科誠徵學士級以上院聘約聘幹事一名",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117641",
-            "date": "2026-12-07",
-            "unit": "醫學院-醫學教育暨生醫倫理研究所",
-            "tag": "一般"
-          },
-          {
-            "title": "醫學院醫學教育暨生醫倫學科誠徵學士或碩士級院聘約聘幹事一名",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117640",
-            "date": "2026-12-07",
-            "unit": "醫學院-醫學教育暨生醫倫理研究所",
-            "tag": "徵才"
-          },
-          {
-            "title": "博雅教學館103教室拾獲觸控筆",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117638",
-            "date": "2026-12-07",
-            "unit": "教務處-課務組教室管理股",
-            "tag": "失物招領"
-          },
-          {
-            "title": "國立臺灣大學森林環境暨資源學系徵聘「生態系服務評價」領域專長之專任教師一名",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117635",
-            "date": "2026-12-07",
-            "unit": "生物資源暨農學院-森林環境暨資源學系",
-            "tag": "徵才"
-          },
-          {
-            "title": "總務處事務組誠徵事務佐理/事務助理員(夜班)2名",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117634",
-            "date": "2026-12-07",
-            "unit": "總務處-事務組",
-            "tag": "徵才"
-          },
-          {
-            "title": "總務處事務組誠徵事務佐理/事務助理員2名",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117633",
-            "date": "2026-12-07",
-            "unit": "總務處-事務組",
-            "tag": "徵才"
-          },
-          {
-            "title": "🚀 讓你的專業被企業看見！5大真實命題、180萬專案經費，等你來挑戰🏆！｜「企業出題 X 臺大解題」計畫",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117630",
-            "date": "2026-12-04",
-            "unit": "創新設計學院-創新設計學院",
-            "tag": "緊急"
           }
         ]
       },
@@ -37748,8 +37748,120 @@
         "name": "臺大校園公佈欄：教職員",
         "source_url": "https://ann.cc.ntu.edu.tw/asp/sort_rss.asp?rss_flag=T",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
+          {
+            "title": "D-School英語小聚🎨1/7 繪製你的人際關係地圖 Mapping your relationships through the space of home",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117827",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "活動"
+          },
+          {
+            "title": "📢 ⚡⚡★★［重要］【臺灣大學中英文網站製作平台】停用公告-115/12/17(四)20:00~★★⚡⚡",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117826",
+            "date": "2026-12-17",
+            "unit": "計算機及資訊網路中心-教學研究組",
+            "tag": "緊急"
+          },
+          {
+            "title": "誠徵教育部計畫業務職務代理人1名(專任助理)",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117825",
+            "date": "2026-12-17",
+            "unit": "教務處-研究生教務組",
+            "tag": "徵才"
+          },
+          {
+            "title": "科研採購：1151412「培養基等實驗耗材一批」決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117824",
+            "date": "2026-12-17",
+            "unit": "電機資訊學院-電子工程學研究所",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購：1151390「LiveAmp 64 頻道無線腦波系統六個月租賃案」決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117823",
+            "date": "2026-12-17",
+            "unit": "共同教育中心-運動設施與健康管理碩士學位學程",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購：1151409「網路儲存伺服器」決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117822",
+            "date": "2026-12-17",
+            "unit": "電機資訊學院-電子工程學研究所",
+            "tag": "標案"
+          },
+          {
+            "title": "2027臺大杜鵑花節30週年標語徵選活動",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117821",
+            "date": "2026-12-17",
+            "unit": "秘書室-秘書室",
+            "tag": "一般"
+          },
+          {
+            "title": "【想告訴你D是__】🤓第一份工作就來到 D-School！社會新鮮人阿榮的職場冒險與技能解鎖日記 ft.臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117819",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】EP48：第一份工作就來到 D-School！阿榮的職場冒險與技能解鎖日記 ft. 臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117818",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】EP48：第一份工作就來到 D-School！阿榮的職場冒險與技能解鎖日記 ft. 臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117817",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】全宇宙首創第一門課「包皮與割禮」🌟ft.臺大公衛全球衛生學程賴育宏老師",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117816",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "🔥上洋集團招募解題團隊，160萬💰💰💰解題經費等你挑戰！1/7說明會現場交流（活動附餐盒）",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117815",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "活動"
+          },
+          {
+            "title": "【重要資安防護通告】校內重要資訊系統，自 2026/12/18 12:00 起，僅允許國內連線。",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117813",
+            "date": "2026-12-17",
+            "unit": "計算機及資訊網路中心-作業管理組",
+            "tag": "緊急"
+          },
+          {
+            "title": "科研採購：即時定量核酸反應儀（採購案號：1153SA074）決標資訊",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117810",
+            "date": "2026-12-17",
+            "unit": "醫學院-醫學院總務組",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購招標公告：向量網路分析儀延伸模組 （採購案號：1151381）",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117809",
+            "date": "2026-12-17",
+            "unit": "總務處-採購組",
+            "tag": "標案"
+          },
+          {
+            "title": "科研採購招標公告：向量網路分析儀延伸模組 （採購案號：1151381）",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117808",
+            "date": "2026-12-17",
+            "unit": "總務處-採購組",
+            "tag": "一般"
+          },
           {
             "title": "🤖【臺大計中資訊應用課程推出】生成式 AI 多媒體實作｜學習如何跟 AI 溝通，讓 AI 聽懂你的創意！🎨",
             "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117807",
@@ -37840,13 +37952,6 @@
             "date": "2026-12-15",
             "unit": "學生事務處-學生活動中心管理組",
             "tag": "失物招領"
-          },
-          {
-            "title": "午間療癒音樂會歡迎自由入場參加Enjoy a lunchtime music concert, free entry for all",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117786",
-            "date": "2026-12-15",
-            "unit": "學生事務處-學生活動中心管理組",
-            "tag": "活動"
           },
           {
             "title": "【重點科技研究學院】誠徵身心障礙工讀生 (2名)",
@@ -38073,13 +38178,6 @@
             "tag": "一般"
           },
           {
-            "title": "科研採購：L1150107545「自組電腦」決標資訊",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117723",
-            "date": "2026-12-10",
-            "unit": "電機資訊學院-資訊網路與多媒體研究所",
-            "tag": "標案"
-          },
-          {
             "title": "法律學院徵校聘【行政組員】1名",
             "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117721",
             "date": "2026-12-10",
@@ -38092,13 +38190,6 @@
             "date": "2026-12-10",
             "unit": "共同教育中心-共同教育中心",
             "tag": "活動"
-          },
-          {
-            "title": "門禁及卡務系統將於12/10，10:00重新開機",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117718",
-            "date": "2026-12-10",
-            "unit": "總務處-營繕組",
-            "tag": "緊急"
           },
           {
             "title": "D-School椰林精英計畫英語小聚💫English Corner Sessions in January🔧發財車上的MakerSpace（活動附輕食🍔）",
@@ -38206,20 +38297,6 @@
             "tag": "一般"
           },
           {
-            "title": "[Notice] The ASRS service center will be closed on Dec. 16th for equipment mainte nance",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117685",
-            "date": "2026-12-09",
-            "unit": "Library-Collection Services Division",
-            "tag": "一般"
-          },
-          {
-            "title": "[公告]12/16(三)自動化書庫服務中心閉館進行設備維護",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117684",
-            "date": "2026-12-09",
-            "unit": "圖書館-典藏服務組",
-            "tag": "一般"
-          },
-          {
             "title": "科研採購：1151336「寬頻探針及水平校正片」決標資訊",
             "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117683",
             "date": "2026-12-09",
@@ -38232,83 +38309,6 @@
             "date": "2026-12-09",
             "unit": "環境保護暨職業安全衛生中心-駐衛警察隊",
             "tag": "失物招領"
-          },
-          {
-            "title": "【活動公告】綠工計畫 2026 年徵件說明會｜北、中、南三場次開放報名",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117680",
-            "date": "2026-12-09",
-            "unit": "工學院-土木工程學系",
-            "tag": "活動"
-          },
-          {
-            "title": "國立臺灣大學資訊網路與多媒體研究所誠徵行政組員1名",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117679",
-            "date": "2026-12-09",
-            "unit": "電機資訊學院-資訊網路與多媒體研究所",
-            "tag": "徵才"
-          },
-          {
-            "title": "「分子醫藥學分學程」與「中草藥學分學程」招生中",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117674",
-            "date": "2026-12-08",
-            "unit": "醫學院-藥學專業學院",
-            "tag": "徵才"
-          },
-          {
-            "title": "誰說好奇心要分科系？從自然生態到 AI 創業，詹偉平博士的破框心路歷程",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117668",
-            "date": "2026-12-08",
-            "unit": "生物資源暨農學院-生物科技研究所",
-            "tag": "演講"
-          },
-          {
-            "title": "🖍️【臺大計中資訊應用課程推出】生成式 AI 多媒體實作🎨｜🚀 讓 AI 聽懂你的創意！開啟多媒體創作新世界！",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117665",
-            "date": "2026-12-08",
-            "unit": "計算機及資訊網路中心-教學研究組",
-            "tag": "活動"
-          },
-          {
-            "title": "國立臺灣大學公共衛生學院 健康政策與人工智慧研究中心｜李達宇老師研究團隊 誠徵學習型研究助理",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117660",
-            "date": "2026-12-08",
-            "unit": "公共衛生學院-健康政策與管理研究所",
-            "tag": "徵才"
-          },
-          {
-            "title": "Full-Time Assistant Professor of Physical Education, Department of Athletics, NTU",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117656",
-            "date": "2026-12-08",
-            "unit": "共同教育中心-體育室法醫校區體育組",
-            "tag": "徵才"
-          },
-          {
-            "title": "✈️ 國科會辦理「2027年臺日青年科技人才交流計畫 ─ 選送博士生赴日研究案」即日起開放申請（提供機票、生活費、研究津貼及保險補助💰） ✈️",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117655",
-            "date": "2026-12-07",
-            "unit": "國際事務處-國際學生組",
-            "tag": "緊急"
-          },
-          {
-            "title": "✈️ 2027 美國加州大學聖地牙哥分校 ISRP 暑期研究計畫開放報名中（💰可獲得本校補助！）✈️",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117654",
-            "date": "2026-12-07",
-            "unit": "國際事務處-國際學生組",
-            "tag": "緊急"
-          },
-          {
-            "title": "1151117 TACC專業智庫研析委託案 決標公告",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117648",
-            "date": "2026-12-07",
-            "unit": "總務處-採購組",
-            "tag": "標案"
-          },
-          {
-            "title": "Full-Time PE Faculty Positions (All Ranks), Department of Athletics, NTU",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117647",
-            "date": "2026-12-07",
-            "unit": "共同教育中心-體育室法醫校區體育組",
-            "tag": "徵才"
           }
         ]
       },
@@ -38316,8 +38316,50 @@
         "name": "臺大校園公佈欄：近期活動",
         "source_url": "https://ann.cc.ntu.edu.tw/asp/sort_rss.asp?rss_flag=99",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
+          {
+            "title": "D-School英語小聚🎨1/7 繪製你的人際關係地圖 Mapping your relationships through the space of home",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117827",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "活動"
+          },
+          {
+            "title": "【想告訴你D是__】🤓第一份工作就來到 D-School！社會新鮮人阿榮的職場冒險與技能解鎖日記 ft.臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117819",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】EP48：第一份工作就來到 D-School！阿榮的職場冒險與技能解鎖日記 ft. 臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117818",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】EP48：第一份工作就來到 D-School！阿榮的職場冒險與技能解鎖日記 ft. 臺大領導學程志榮",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117817",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "【想告訴你D是__】全宇宙首創第一門課「包皮與割禮」🌟ft.臺大公衛全球衛生學程賴育宏老師",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117816",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "演講"
+          },
+          {
+            "title": "🔥上洋集團招募解題團隊，160萬💰💰💰解題經費等你挑戰！1/7說明會現場交流（活動附餐盒）",
+            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117815",
+            "date": "2026-12-17",
+            "unit": "創新設計學院-創新設計學院",
+            "tag": "活動"
+          },
           {
             "title": "🤖【臺大計中資訊應用課程推出】生成式 AI 多媒體實作｜學習如何跟 AI 溝通，讓 AI 聽懂你的創意！🎨",
             "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117807",
@@ -38625,48 +38667,6 @@
             "date": "2026-11-03",
             "unit": "計算機及資訊網路中心-教學研究組",
             "tag": "活動"
-          },
-          {
-            "title": "寒假10天前進墾丁！《牧草管理與實務》限額招募中（11/17 截止）",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117071",
-            "date": "2026-11-02",
-            "unit": "生物資源暨農學院-農藝學系",
-            "tag": "活動"
-          },
-          {
-            "title": "【日韓語進修班】11月開課--新班介紹",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=117022",
-            "date": "2026-10-29",
-            "unit": "文學院-語文中心外國語文組",
-            "tag": "活動"
-          },
-          {
-            "title": "11月開課【英語進修班】招生中 ✨",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=116961",
-            "date": "2026-10-22",
-            "unit": "文學院-語文中心外國語文組",
-            "tag": "活動"
-          },
-          {
-            "title": "【臺大計中資訊應用課程推出】💻 115-1 程式設計系列🤖｜🌐 站上 AI 浪潮！不只會用 AI，更要懂 AI",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=116931",
-            "date": "2026-10-21",
-            "unit": "計算機及資訊網路中心-教學研究組",
-            "tag": "活動"
-          },
-          {
-            "title": "⏰「沒時間，我沒時間」！大學生最缺時間，臺大給你「自由」與「時間」，體制內的 Gap Year，115-2學期探索學習計畫12/26申請截止",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=116676",
-            "date": "2026-10-02",
-            "unit": "創新設計學院-創新設計學院",
-            "tag": "活動"
-          },
-          {
-            "title": "【優質活動代為宣傳】📣 2026–2027 臺大電機×日本九州工業大學 國際讀書會｜成員招募中！",
-            "url": "https://ann.cc.ntu.edu.tw/asp/showContent.asp?num=116661",
-            "date": "2026-10-01",
-            "unit": "教務處-教學發展中心學習促進組",
-            "tag": "活動"
           }
         ]
       },
@@ -38674,7 +38674,7 @@
         "name": "理學院公告",
         "source_url": "https://www.science.ntu.edu.tw/wp-json/wp/v2/posts?categories=12&per_page=40&_fields=date,link,title",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
           {
             "title": "國立臺灣大學海洋研究所誠徵教師",
@@ -38882,8 +38882,18 @@
         "name": "理學院最新消息",
         "source_url": "https://www.science.ntu.edu.tw/wp-json/wp/v2/posts?categories=1&per_page=40&_fields=date,link,title",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
+          {
+            "title": "賀本院數學系蔡國榮助理教授榮獲教育部 114 年度教學實踐研究績優計畫",
+            "url": "https://www.science.ntu.edu.tw/news-1041/",
+            "date": "2026-12-18"
+          },
+          {
+            "title": "賀本院應用數學科學研究所王振男教授、化學系劉如熹教授榮獲115年度國科會傑出特約研究員",
+            "url": "https://www.science.ntu.edu.tw/news-1040/",
+            "date": "2026-12-17"
+          },
           {
             "title": "賀本院數學系崔茂培教授、化學系陳振中教授、地質科學系施路易教授、心理學系周泰立教授、曾祥非教授、地理環境資源學系溫在弘教授及大氣科學系陳正平教授榮獲115學年度本院拔萃學者",
             "url": "https://www.science.ntu.edu.tw/news-1039/",
@@ -39073,16 +39083,6 @@
             "title": "賀本院地質系吳逸民教授及大氣系吳俊傑教授榮獲教育部第29屆國家講座；地理系徐進鈺教授及統計所丘政民教授榮獲教育部第69屆學術獎!",
             "url": "https://www.science.ntu.edu.tw/news-996/",
             "date": "2025-10-15"
-          },
-          {
-            "title": "本院化學所劉如熹特聘教授研究團隊回顧性論文：革命性近紅外螢光材料以結構創新與機制演進開啟應用新篇章榮登國際頂尖期刊Progress in Materials Science",
-            "url": "https://www.science.ntu.edu.tw/news-995/",
-            "date": "2025-10-14"
-          },
-          {
-            "title": "臺大理學院114學年度校運動會T恤/帽樣式暨Logo徵件得獎公告",
-            "url": "https://www.science.ntu.edu.tw/news-994/",
-            "date": "2025-10-13"
           }
         ]
       },
@@ -39090,7 +39090,7 @@
         "name": "臺大獎學金公告",
         "source_url": "https://advisory.ntu.edu.tw/CMS/Scholarship?pageId=232",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
           {
             "title": "NTU AI-light｜攜手逐光—AI數位工具獎助金",
@@ -39108,6 +39108,24 @@
             "period": "自2026/12/8起至2026/12/21止。",
             "date": "2026-12-08",
             "deadline": "2026-12-21",
+            "who": "身障生、碩士生、博士生、大學部、一般生、清寒、原住民、特殊境遇"
+          },
+          {
+            "title": "115-2社團法人台北市榮盛關懷協會『台北市榮盛關懷協會大專青年築夢助學金』-逕寄",
+            "url": "https://advisory.ntu.edu.tw/CMS/ScholarshipDetail?id=8172",
+            "kind": "法人暨私設",
+            "period": "自2026/12/2起至2027/1/11止。",
+            "date": "2026-12-02",
+            "deadline": "2027-01-11",
+            "who": "身障生、碩士生、博士生、大學部、一般生、清寒、大一新生、原住民、特殊境遇"
+          },
+          {
+            "title": "轉知-中華民國隧道協會福清青年獎學金(限土木系、地質系、環工所申請)",
+            "url": "https://advisory.ntu.edu.tw/CMS/ScholarshipDetail?id=8173",
+            "kind": "法人暨私設",
+            "period": "自2026/11/27起至2027/1/5止。",
+            "date": "2026-11-27",
+            "deadline": "2027-01-05",
             "who": "身障生、碩士生、博士生、大學部、一般生、清寒、原住民、特殊境遇"
           },
           {
@@ -39343,24 +39361,6 @@
             "date": "2026-10-01",
             "deadline": "2026-10-21",
             "who": "碩士生、博士生、大學部、清寒"
-          },
-          {
-            "title": "桃園市政府希望工程獎助學金",
-            "url": "https://advisory.ntu.edu.tw/CMS/ScholarshipDetail?id=3823",
-            "kind": "本校及公設",
-            "period": "自2026/10/1起至2026/10/21止。",
-            "date": "2026-10-01",
-            "deadline": "2026-10-21",
-            "who": "大學部、清寒"
-          },
-          {
-            "title": "臺東縣清寒優秀學生愛心安心就學獎學金",
-            "url": "https://advisory.ntu.edu.tw/CMS/ScholarshipDetail?id=6578",
-            "kind": "本校及公設",
-            "period": "自2026/10/1起至2026/10/21止。",
-            "date": "2026-10-01",
-            "deadline": "2026-10-21",
-            "who": "一般生"
           }
         ]
       },
@@ -39368,8 +39368,13 @@
         "name": "臺大首頁近期活動與截止",
         "source_url": "https://www.ntu.edu.tw/",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
+          {
+            "title": "2027意郵未盡：重溫手寫的美好—羊光燦爛賀年傳情活動",
+            "url": "https://epaper.ntu.edu.tw/view.php?id=35990",
+            "deadline": "2026-12-27"
+          },
           {
             "title": "115-2 探索學習12/26申請截止",
             "url": "https://dschool.ntu.edu.tw/%e6%8e%a2%e7%b4%a2%e5%ad%b8%e7%bf%92%e8%a8%88%e7%95%ab/",
@@ -39391,24 +39396,9 @@
             "deadline": "2027-01-28"
           },
           {
-            "title": "116學年度碩士班招生歡迎踴躍報名",
-            "url": "https://exam.aca.ntu.edu.tw/grab/",
-            "deadline": "2026-12-08"
-          },
-          {
-            "title": "光芒萬丈：陳次雄鏡頭下的臺大",
-            "url": "https://liberal.ntu.edu.tw/web/news/news_in.jsp?dm_id=DM1639553952043&np_id=NP1794208922271&lang=tw",
-            "deadline": "2026-12-06"
-          },
-          {
             "title": "NOTHING PLANNER 2027 預購開跑 ~ 早鳥禮送完為止",
             "url": "https://shop.press.ntu.edu.tw/nothing-planner-2027/",
             "deadline": "2026-12-30"
-          },
-          {
-            "title": "116年度教育部計畫徵件囉！~2026/12/08截止",
-            "url": "https://www.dlc.ntu.edu.tw/sotl-program/",
-            "deadline": "2026-12-08"
           },
           {
             "title": "116學年度第1學期國際交換學生甄選",
@@ -39444,16 +39434,6 @@
             "title": "愛書人的島嶼－臺大特藏裝幀藝術珍籍展",
             "url": "https://www.lib.ntu.edu.tw/events/2026_bookdesign/index.html",
             "deadline": "2027-06-30"
-          },
-          {
-            "title": "傅柯哲學》以考古學與系譜學之探討，深入分析傅柯作品",
-            "url": "https://press.ntu.edu.tw/tw/news/show.php?refer=news2026.04.27-1",
-            "deadline": "2026-12-05"
-          },
-          {
-            "title": "科學史沙龍2026【美從哪裡來】",
-            "url": "https://case.ntu.edu.tw/%e7%a7%91%e5%ad%b8%e5%8f%b2%e6%b2%99%e9%be%8d2026-%e7%be%8e%e5%be%9e%e5%93%aa%e8%a3%a1%e4%be%86/",
-            "deadline": "2026-12-05"
           }
         ]
       },
@@ -39461,8 +39441,28 @@
         "name": "臺大焦點新聞",
         "source_url": "https://www.ntu.edu.tw/spotlight/spotlight.html",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
+          {
+            "title": "臺大淨零科技國際競賽榮獲國際永續卓越獎",
+            "url": "https://www.ntu.edu.tw/spotlight/2026/2554_20261216.html",
+            "date": "2026-12-16"
+          },
+          {
+            "title": "扎根臺灣史料、AI回答句句可查證 臺大跨校團隊研發「臺鵠」系統讓歷史文獻「活」起來",
+            "url": "https://www.ntu.edu.tw/spotlight/2026/2553_20261216.html",
+            "date": "2026-12-16"
+          },
+          {
+            "title": "臺大首次舉辦「創新高峰論壇」 串聯研究與創新實踐",
+            "url": "https://www.ntu.edu.tw/spotlight/2026/2552_20261216.html",
+            "date": "2026-12-16"
+          },
+          {
+            "title": "臺大機械系團隊太空站實驗「液態華爾滋」獲Kibo-ABC Award大獎",
+            "url": "https://www.ntu.edu.tw/spotlight/2026/2551_20261216.html",
+            "date": "2026-12-16"
+          },
           {
             "title": "打造亞洲政經人才培育新基地 臺大國際政經學院「忠興館」正式啟用",
             "url": "https://www.ntu.edu.tw/spotlight/2026/2550_20261209.html",
@@ -39642,26 +39642,6 @@
             "title": "邁向可信賴的AI：臺大團隊深探多模態 AI 奉承危機 提出跨層次解方",
             "url": "https://www.ntu.edu.tw/spotlight/2026/2515_20260902.html",
             "date": "2026-09-02"
-          },
-          {
-            "title": "臺大醫院跨國研究登頂尖期刊：非糖尿病肥胖族群使用GLP-1藥物 相關癌症風險顯著降41%",
-            "url": "https://www.ntu.edu.tw/spotlight/2026/2514_20260902.html",
-            "date": "2026-09-02"
-          },
-          {
-            "title": "研究領域多元且深入 臺大青年學者獲吳大猷先生紀念獎肯定",
-            "url": "https://www.ntu.edu.tw/spotlight/2026/2513_20260820.html",
-            "date": "2026-08-20"
-          },
-          {
-            "title": "矛盾經驗如何影響大腦決策？臺大團隊揭開多巴胺調控機制 登國際期刊《 PLOS Biology 》",
-            "url": "https://www.ntu.edu.tw/spotlight/2026/2512_20260820.html",
-            "date": "2026-08-20"
-          },
-          {
-            "title": "破解卵巢亮細胞癌的空間密碼：臺大跨領域團隊研究登 《Nature Communications》",
-            "url": "https://www.ntu.edu.tw/spotlight/2026/2511_20260820.html",
-            "date": "2026-08-20"
           }
         ]
       },
@@ -39669,7 +39649,7 @@
         "name": "教務處學年度行事曆",
         "source_url": "https://www.aca.ntu.edu.tw/w/aca/calendar",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
           {
             "title": "本校行事曆",
@@ -39712,7 +39692,7 @@
         "name": "教務處最新消息",
         "source_url": "https://www.aca.ntu.edu.tw/w/aca/index",
         "ok": true,
-        "fetched_on": "2026-12-17",
+        "fetched_on": "2026-12-18",
         "items": [
           {
             "title": "研究生教務組最新公告",
@@ -39777,7 +39757,7 @@
         ]
       }
     },
-    "updated": "2026-12-17"
+    "updated": "2026-12-18"
   },
   "required_courses": [
     {
