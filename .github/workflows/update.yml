@@ -157,6 +157,12 @@ jobs:
           echo "::error::push failed after 3 attempts"
           exit 1
 
+      # IndexNow（Bing，ChatGPT 搜尋也用 Bing 索引）：部署前比對線上的
+      # indexnow-manifest.json 找出新增或內容有變的頁面，manifest 隨這次部署上線。
+      - name: IndexNow diff
+        if: env.HAS_CF == 'true'
+        run: python scripts/indexnow.py diff --dir dist --base https://ntu-psych-atlas.pages.dev --out "$RUNNER_TEMP/indexnow-urls.txt"
+
       # 只有兩個 secrets 都設了才部署；沒設時乾淨跳過，workflow 不失敗。
       - name: Deploy to Cloudflare Pages
         if: env.HAS_CF == 'true'
@@ -165,6 +171,12 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name ntu-psych-atlas --branch main
+
+      # 部署後才送：搜尋引擎會到網站根目錄讀金鑰檔 static/<key>.txt 驗證。
+      # 送失敗只出警告，不讓 workflow 失敗。
+      - name: IndexNow submit
+        if: env.HAS_CF == 'true'
+        run: python scripts/indexnow.py submit --urls "$RUNNER_TEMP/indexnow-urls.txt" --key b6b7a7fb3a44ac905c87894328772302
 
       - name: Note skipped deploy
         if: env.HAS_CF != 'true'
