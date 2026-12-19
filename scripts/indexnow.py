@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import json
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -33,6 +34,7 @@ MANIFEST = "indexnow-manifest.json"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 BATCH = 10000  # IndexNow's per-request limit
+RETRY_WAITS = [60, 120, 240, 300]  # seconds; about 12 minutes in all
 
 
 def warn(msg):
@@ -118,19 +120,35 @@ def cmd_submit(a):
         body = json.dumps({"host": host, "key": a.key,
                            "keyLocation": f"https://{host}/{a.key}.txt",
                            "urlList": batch}).encode()
+        post(batch, body)
+
+
+def post(batch, body):
+    # A new key is checked asynchronously: the first pings get 403
+    # SiteVerificationNotCompleted for a few minutes. Retry that, rate limits
+    # and server errors; give up on anything else.
+    for wait in RETRY_WAITS + [None]:
         req = urllib.request.Request(
             ENDPOINT, data=body, method="POST",
             headers={"Content-Type": "application/json; charset=utf-8"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 print(f"submitted {len(batch)} URLs: HTTP {r.status}")
+                return
         except urllib.error.HTTPError as e:
-            # 202 is success too, but urllib treats only 2xx as success
-            # already; anything here is a real refusal (400/403/422/429).
-            warn(f"IndexNow refused {len(batch)} URLs: HTTP {e.code} "
-                 f"{e.read()[:300].decode(errors='replace')}")
+            detail = e.read()[:300].decode(errors="replace")
+            retry = (e.code in (429, 500, 502, 503, 504)
+                     or "SiteVerificationNotCompleted" in detail)
+            if not retry or wait is None:
+                warn(f"IndexNow refused {len(batch)} URLs: HTTP {e.code} {detail}")
+                return
+            print(f"HTTP {e.code} {detail}; retrying in {wait}s")
         except Exception as e:
-            warn(f"IndexNow request failed: {e}")
+            if wait is None:
+                warn(f"IndexNow request failed: {e}")
+                return
+            print(f"request failed ({e}); retrying in {wait}s")
+        time.sleep(wait)
 
 
 def main():
