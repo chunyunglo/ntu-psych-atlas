@@ -65,10 +65,10 @@ h1,h2,.serif,.pagehead h1,.board h2,.tabs button{font-family:"Songti TC","Noto S
 .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
 .topbar a{color:#e2ddd3}.topbar a:hover{color:var(--amber)}
 .topbar .aud{display:flex;gap:2px 16px;flex-wrap:wrap}
-.langs{display:flex;flex-wrap:wrap;gap:4px;max-width:100%}
-nav.main .drop.langs a{display:inline-block;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.langs{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+nav.main .drop.langs a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:999px;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 nav.main .drop.langs a.on{background:var(--amber);color:var(--ink);font-weight:800}
-nav.main .langitem>button{display:block;color:var(--ink);padding:8px 11px;border:0;background:none;
+nav.main .langitem>button{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);padding:8px 11px;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 border-radius:10px;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
 nav.main .langitem>button:hover,nav.main .langitem:focus-within>button{background:var(--cobalt-50)}
 /* header */
@@ -91,7 +91,7 @@ nav.main .drop{position:absolute;top:calc(100% + 8px);left:0;min-width:220px;bac
 border-radius:16px;box-shadow:var(--shadow);padding:8px;z-index:60;opacity:0;visibility:hidden;transform:translateY(6px);
 transition:opacity .18s ease,transform .18s ease,visibility .18s}
 nav.main .drop:before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
-nav.main .navitem:hover .drop,nav.main .navitem:focus-within .drop{opacity:1;visibility:visible;transform:none}
+nav.main .navitem:hover .drop,nav.main .navitem:focus-within .drop,nav.main .navitem.open .drop{opacity:1;visibility:visible;transform:none}
 nav.main .drop a{display:block;padding:8px 12px;border-radius:10px;color:var(--ink);font-size:14.5px;white-space:nowrap}
 nav.main .drop a:hover{background:var(--cobalt-50);color:var(--cobalt);text-decoration:none}
 nav.main .navitem:last-child .drop,nav.main .navitem:nth-last-child(2) .drop{left:auto;right:0}
@@ -111,8 +111,9 @@ font-size:15px;font-weight:700;color:var(--ink);font-family:inherit;white-space:
  nav.main .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 10px;display:flex;flex-wrap:wrap;min-width:0}
  nav.main .drop a{padding:5px 8px;color:var(--muted)}
  .menubtn{display:block}.searchbox{order:3}
- nav.main .langitem>button{padding:12px 8px 4px;font-size:17px}
- nav.main .drop.langs{padding:4px 0 12px}
+ nav.main .langitem>button{width:100%;min-height:48px;padding:12px 8px;font-size:17px;text-align:left}
+ nav.main .drop.langs{padding:4px 0 14px;gap:8px}
+ nav.main .drop.langs a{min-height:44px;padding:10px 16px;font-size:16px}
 }
 @keyframes drop-in{from{opacity:0;transform:translateY(-8px)}}
 @media(max-width:1320px) and (min-width:1181px){.brand small{display:none}nav.main .navitem>a{padding:8px 8px}.searchbox input{width:150px}}
@@ -612,6 +613,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const btn=$('.menubtn'),nav=$('nav.main');
  if(btn&&nav)btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');
   btn.setAttribute('aria-expanded',o);btn.textContent=o?T.close:T.menu;});
+ /* language switcher: click/tap toggles and stays open (hover alone is
+    unreliable on touch); outside tap or Escape closes */
+ const langItem=$('.langitem');
+ if(langItem){const lb=langItem.querySelector('button');
+  const setLang=o=>{langItem.classList.toggle('open',o);lb.setAttribute('aria-expanded',o);};
+  lb.addEventListener('click',()=>setLang(!langItem.classList.contains('open')));
+  langItem.addEventListener('mouseleave',()=>setLang(false));
+  document.addEventListener('click',e=>{if(!langItem.contains(e.target))setLang(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setLang(false);});}
  const leaf=u=>u.split(/[?#]/)[0].split('/').pop().replace(/\.html$/,'')||'index';
  const here=leaf(location.pathname);
  $$('nav.main .navitem>a').forEach(a=>{if(leaf(a.getAttribute('href'))===here)a.classList.add('on');});
@@ -1566,7 +1576,7 @@ def page(base: str, slug: str, title: str, description: str, body: str,
     # must still be able to find the switcher.
     lang_label = "Language"
     langmenu = (f'<div class="navitem langitem"><button type="button" '
-                f'aria-haspopup="true">{esc(lang_label)} ▾</button>'
+                f'aria-haspopup="true" aria-expanded="false">{esc(lang_label)} ▾</button>'
                 f'<nav class="drop langs" aria-label="Language">{langs}</nav></div>')
     here = pretty(lang_url(lang(), ALIASES.get(slug, slug)))
     trnote = ""
