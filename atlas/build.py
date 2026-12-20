@@ -1411,7 +1411,8 @@ ANALYTICS_BODY = (
 
 
 def page(base: str, slug: str, title: str, description: str, body: str,
-         prefix: str = "", jsonld: dict | None = None, crumbs: list | None = None) -> str:
+         prefix: str = "", jsonld: dict | None = None, crumbs: list | None = None,
+         og_type: str = "website") -> str:
     r = root(prefix)
     navhtml = []
     for label, href, kids in NAV_TREE:
@@ -1422,6 +1423,21 @@ def page(base: str, slug: str, title: str, description: str, body: str,
     if jsonld:
         ld = ('<script type="application/ld+json">'
               + json.dumps(jsonld, ensure_ascii=False) + "</script>")
+    if crumbs:
+        # BreadcrumbList mirroring the visible breadcrumb nav, so search
+        # results can show the path instead of the raw URL.
+        items = [{"@type": "ListItem", "position": 1, "name": t("首頁"),
+                  "item": base + "/"}]
+        for i, (label, href) in enumerate(crumbs):
+            item = {"@type": "ListItem", "position": i + 2, "name": label}
+            if href:
+                item["item"] = f"{base}/{pretty(lang_url(lang(), href))}"
+            items.append(item)
+        ld += ('<script type="application/ld+json">'
+               + json.dumps({"@context": "https://schema.org",
+                             "@type": "BreadcrumbList",
+                             "itemListElement": items}, ensure_ascii=False)
+               + "</script>")
     translated = slug in TRANSLATED or slug.startswith(("faculty/", "field/"))
     langs = "".join(
         f'<a href="{r}{lang_url(c, slug if translated else "index.html")}" hreflang="{h}" '
@@ -1458,11 +1474,13 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <link rel="canonical" href="{base}/{here}">{alternates}<link rel="alternate" type="application/atom+xml" title="NTU Psych Atlas" href="{base}/feed.xml">{'<meta name="robots" content="noindex,follow">' if slug in NOINDEX else ''}
 <meta property="og:title" content="{esc(title)}｜{t(SITE_NAME)}（{t("非官方")}）">
 <meta property="og:description" content="{esc(description)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{base}/{here}">
 <meta property="og:image" content="{base}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="{"zh_TW" if lang() == "zh" else "en_US"}"><meta property="og:site_name" content="{t(SITE_NAME)}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="{r}favicon.svg">
+<meta name="theme-color" content="#1d3a5f">
 <link rel="stylesheet" href="{r}assets/style.css">{ld}
 <script>window.ATLAS_T={jsT}</script>{ANALYTICS_HEAD}</head>
 <body>
@@ -2805,7 +2823,8 @@ def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
         ld["@type"] = "NewsArticle"
     return page(base, item_path(cat, rec), rec.get("title") or label,
                 (lines[0][:120] if lines else f"臺大心理學系{label}。"),
-                body, prefix="../", crumbs=[("最新消息", "updates.html"), (label, f"{cat}.html")], jsonld=ld)
+                body, prefix="../", crumbs=[("最新消息", "updates.html"), (label, f"{cat}.html")], jsonld=ld,
+                og_type="article")
 
 
 def resource_detail_page(data: dict, base: str, r: dict) -> str:
@@ -3040,9 +3059,30 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
     write("feed.xml", atom_feed(data, base, today))
     skip = set(ALIASES) | {"404.html", "search.html", "compare.html", "en/search.html", "en/compare.html"}
     urls = [w for w in written if w.endswith(".html") and w not in skip and not w.startswith("google")]
+    url_set = set(urls)
+    lastmod = LAST_CRAWL[0] or today
+
+    def sitemap_entry(u: str) -> str:
+        # hreflang alternates for pages that exist in both languages, so
+        # Google pairs the zh/en versions instead of treating them as
+        # duplicates competing for the same query.
+        zh = u[3:] if u.startswith("en/") else u
+        alts = ""
+        if zh in TRANSLATED or zh.startswith(("faculty/", "field/")):
+            pair = [(h, lang_url(c, zh)) for c, _, h in LANGS]
+            if all(p in url_set for _, p in pair):
+                alts = "".join(
+                    f'<xhtml:link rel="alternate" hreflang="{h}" '
+                    f'href="{base}/{pretty(p)}"/>' for h, p in pair)
+                alts += (f'<xhtml:link rel="alternate" hreflang="x-default" '
+                         f'href="{base}/{pretty(zh)}"/>')
+        return (f"<url><loc>{base}/{pretty(u)}</loc>"
+                f"<lastmod>{lastmod}</lastmod>{alts}</url>\n")
+
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               + "".join(f"<url><loc>{base}/{pretty(u)}</loc></url>\n" for u in sorted(urls))
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+               'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+               + "".join(sitemap_entry(u) for u in sorted(urls))
                + "</urlset>\n")
     write("sitemap.xml", sitemap)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
