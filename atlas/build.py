@@ -3085,7 +3085,11 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
                + "".join(sitemap_entry(u) for u in sorted(urls))
                + "</urlset>\n")
     write("sitemap.xml", sitemap)
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
+    # Alternate filename: Search Console has shown "couldn't fetch" for
+    # /sitemap.xml for weeks despite the file being valid; a fresh URL
+    # lets it be submitted without the stuck failure state.
+    write("atlas-sitemap.xml", sitemap)
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\nSitemap: {base}/atlas-sitemap.xml\n")
     return written
 
 
