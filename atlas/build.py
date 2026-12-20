@@ -744,8 +744,8 @@ def photo_html(f: dict, prefix: str = "") -> str:
         return (f'<div class="photo"><img src="{esc(f["photo_url"])}" '
                 f'alt="{esc(tf("{name}老師照片（來源：台大心理系官方網站）", name=name))}" loading="lazy" '
                 f'onerror="this.parentElement.classList.add(\'broken\')">'
-                f'<div class="initial">{esc(name[:1])}</div></div>')
-    return f'<div class="photo broken"><div class="initial">{esc(name[:1])}</div></div>'
+                f'<div class="initial" lang="zh-Hant">{esc(name[:1])}</div></div>')
+    return f'<div class="photo broken"><div class="initial" lang="zh-Hant">{esc(name[:1])}</div></div>'
 
 
 ROLE_BY_PATH = [("fulltime-faculty", "專任"), ("joint-appointment", "合聘"),
@@ -1343,8 +1343,10 @@ def t_time(v: str) -> str:
     if lang() == "zh" or not v:
         return v or ""
     out = v
-    for zh, key in [("北館", "北館"), ("南館", "南館"), ("視聽", "視聽"),
-                    ("地下", "地下"), ("請洽系所辦", "請洽系所辦")]:
+    for zh, key in [("請洽系所辦", "請洽系所辦"), ("北館", "北館"), ("南館", "南館"),
+                    ("視聽", "視聽"), ("地下", "地下"), ("博雅", "博雅"),
+                    ("社科", "社科"), ("思亮", "思亮"), ("普", "普"), ("新", "新"),
+                    ("共", "共")]:
         out = out.replace(zh, t(key))
     return re.sub(r"(?<![一-鿿])([一二三四五六日])(?=\d)",
                   lambda m: t("週" + m.group(1)) + " ", out)
@@ -1913,7 +1915,7 @@ def home_page(data: dict, base: str, today: str) -> str:
         for (fn, cap, x), on in zip(HERO_PHOTOS, [' class="on"'] + [' loading="lazy"'] * len(HERO_PHOTOS)))
     faces = "".join(
         f'<li><a href="{L(f"faculty/{fac_slug(f)}.html")}"><img src="{esc(f["photo_url"])}" alt="" loading="lazy">'
-        f'<span>{esc(zh_name(f))}</span></a></li>'
+        f'<span lang="zh-Hant">{esc(zh_name(f))}</span></a></li>'
         for f in fac if f.get("photo_url"))
     body = f"""<section class="opening" id="opening" aria-label="{t("AI 時代下，身體、心靈與文化的整合")}">
 <div class="wrap op-top"><div>
@@ -2292,11 +2294,13 @@ def grad_required_html(data: dict) -> str:
         tab = sm.get("table") or []
         line = ""
         if len(tab) >= 2 and len(tab[1]) >= 3:
+            strip_cr = lambda v: str(v).replace("學分", "").strip()  # noqa: E731
             line = tf("最低 {c}（系訂必修 {a}、選修 {b}，不含論文）",
-                      a=tab[1][0], b=tab[1][1], c=tab[1][2].split()[0])
+                      a=strip_cr(tab[1][0]), b=strip_cr(tab[1][1]),
+                      c=strip_cr(tab[1][2].split()[0]))
         notes = [re.sub(r"\s*查詢說明.*$", "", n).strip() for n in sm.get("notes", [])]
         groups = [g for g in sm.get("groups", []) if re.match(r"\d+\s+\d+\s*科目", g)]
-        ghtml = "".join(f'<li>{tf("群組 {g}", g=g.split()[0])}：{esc(" ".join(t(x) for x in g.split()[1:]))}</li>' for g in groups)
+        ghtml = "".join(f'<li lang="zh-Hant">{tf("群組 {g}", g=g.split()[0])}：{esc(" ".join(g.split()[1:]))}</li>' for g in groups)
         trs = ""
         for r in rows:
             o = lo.get(course_key(r["title"]))

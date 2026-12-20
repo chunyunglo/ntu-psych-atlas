@@ -95,6 +95,11 @@ def candidate_strings(data: dict) -> list[str]:
             add(x)
         for c in COURSE_SPLIT_RE.split(f.get("courses_taught") or ""):
             add(c.strip(" .。"))
+    # course_route displays suffix-stripped course keys (普通心理學一 -> 普通心理學)
+    suffix = re.compile(r"[（(]?[一二三四五六七八九十上下][）)]?$")
+    for cat in ("course_offerings", "required_courses"):
+        for rec in data.get(cat, []):
+            add(re.sub(r"\s+", "", suffix.sub("", (rec.get("title") or "").strip())))
     for src in ((data.get("campus") or {}).get("sources") or {}).values():
         add(src.get("name"))
         for it in src.get("items", []):
