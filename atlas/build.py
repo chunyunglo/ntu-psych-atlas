@@ -742,7 +742,7 @@ def photo_html(f: dict, prefix: str = "") -> str:
     name = zh_name(f)
     if f.get("photo_url"):
         return (f'<div class="photo"><img src="{esc(f["photo_url"])}" '
-                f'alt="{esc(name)}老師照片（來源：台大心理系官方網站）" loading="lazy" '
+                f'alt="{esc(tf("{name}老師照片（來源：台大心理系官方網站）", name=name))}" loading="lazy" '
                 f'onerror="this.parentElement.classList.add(\'broken\')">'
                 f'<div class="initial">{esc(name[:1])}</div></div>')
     return f'<div class="photo broken"><div class="initial">{esc(name[:1])}</div></div>'
@@ -1103,7 +1103,7 @@ def course_route(data: dict, dirs: set, cl: str) -> list[dict]:
             st = course_stage(c)
             if st and not in_field:
                 continue
-            e = stages[st].setdefault(c, {"n": c, "u": f"{cl}?q={quote(c)}", "by": []})
+            e = stages[st].setdefault(c, {"n": t(c), "u": f"{cl}?q={quote(c)}", "by": []})
             if zh_name(f) not in e["by"]:
                 e["by"].append(zh_name(f))
     for key, offs in idx.items():
@@ -1112,7 +1112,7 @@ def course_route(data: dict, dirs: set, cl: str) -> list[dict]:
             continue
         st = course_stage(offs[0]["title"])
         if not any(course_key(c) == key for x in stages for c in x):
-            stages[st][key] = {"n": key, "u": f"{cl}?q={quote(key)}",
+            stages[st][key] = {"n": t(key), "u": f"{cl}?q={quote(key)}",
                                "by": sorted(teachers & field_names)}
     anysem = latest_offering(data)
     for x in stages:
@@ -1122,7 +1122,7 @@ def course_route(data: dict, dirs: set, cl: str) -> list[dict]:
             offs = idx.get(course_key(c))
             if offs:
                 o = offs[0]
-                e["now"] = f"{latest}　{o.get('time') or ''}".strip()
+                e["now"] = f"{latest}　{t_time(o.get('time') or '')}".strip()
                 e["src"] = o.get("source_url", "")
     return [sorted(x.values(), key=lambda e: (not e.get("now"), e["n"])) for x in stages]
 
@@ -1194,7 +1194,7 @@ def links_html(links: list, downloads: list, title: str = "相關連結與下載
     if not items:
         return ""
     lis = "".join(f'<li><a href="{esc(x.get("url"))}" rel="noopener">'
-                  f'{esc(x.get("text") or x.get("url"))}</a></li>' for x in items)
+                  f'{esc(t(x.get("text") or "") or x.get("url"))}</a></li>' for x in items)
     return f'<div class="fact" style="margin:18px 0;max-width:820px"><h4>{esc(title)}</h4><ul>{lis}</ul></div>'
 
 
@@ -1202,7 +1202,7 @@ def staff_html(data: dict) -> str:
     staff = data.get("staff") or []
     if not staff:
         return ""
-    rows = "".join(f"<tr><td>{esc(x.get('name'))}</td><td>{esc(x.get('duty'))}</td>"
+    rows = "".join(f"<tr><td lang=\"zh-Hant\">{esc(x.get('name'))}</td><td>{esc(t(x.get('duty') or ''))}</td>"
                    f"<td>{esc(x.get('office'))}</td><td>{esc(x.get('phone'))}</td></tr>"
                    for x in staff)
     return ('<div class="tablewrap"><table class="data"><tr><th>' + t("姓名") + '</th><th>' + t("業務") + '</th>'
@@ -1245,10 +1245,12 @@ def section_page(data: dict, base: str, sec: dict) -> str:
     rows = []
     for kind, r in kids:
         href = ("../" + subpage_slug(r)) if kind == "page" else f"../resources/{r.get('id')}.html"
-        first = (r.get("summary") or " ".join((r.get("body_lines") or [])[:1]))[:120]
+        first = (t(r["summary"])[:160] if r.get("summary")
+                 else " ".join((r.get("body_lines") or [])[:1])[:120])
+        first_lang = "" if r.get("summary") else ' lang="zh-Hant"'
         rows.append(f'<div class="row"><div class="when">{esc(r.get("date") or t(r.get("category") or ""))}</div>'
                     f'<div><h3><a href="{href}">{esc(t(r.get("title") or ""))}</a></h3>'
-                    f'{f"<p lang=\"zh-Hant\">{esc(first)}</p>" if first else ""}</div></div>')
+                    f'{f"<p{first_lang}>{esc(first)}</p>" if first else ""}</div></div>')
     kids_html = (f'<section class="block"><h2>{tf("本欄目的全部頁面（{n}）", n=len(rows))}</h2>'
                  f'<div class="list">{"".join(rows)}</div></section>') if rows else ""
     if sec.get("title") == "行政人員":
@@ -1256,8 +1258,8 @@ def section_page(data: dict, base: str, sec: dict) -> str:
     body = f"""<div class="wrap">
 <div class="pagehead"><span class="tag">{esc(t(sec.get('group') or ''))}</span>
 <h1>{esc(t(sec.get('title') or ''))}</h1>{src_line(sec)}</div>
-{zh_block(f'<div class="prose">{prose}</div>') if prose else ''}{zh_block(extra) if extra else ''}
-{zh_block(links_html(sec.get('links'), sec.get('downloads')))}
+{zh_block(f'<div class="prose">{prose}</div>') if prose else ''}{extra if sec.get("title") == "行政人員" else (zh_block(extra) if extra else '')}
+{links_html(sec.get('links'), sec.get('downloads'))}
 {kids_html}
 <p style="margin-top:24px"><a href="../about.html#directory">{t("回官網全部欄目")}</a></p>
 </div>"""
@@ -1283,7 +1285,7 @@ def subpage_page(data: dict, base: str, sp: dict) -> str:
 <h1>{esc(t(sp.get('title') or ''))}</h1>
 {f'<p>{esc(sp.get("date"))}</p>' if sp.get('date') else ''}{src_line(sp)}</div>
 {zh_block(f'<div class="prose">{prose}</div>') if prose else ''}{zh_block(tables_html(sp.get('tables')))}
-{zh_block(links_html(sp.get('links'), sp.get('downloads')))}
+{links_html(sp.get('links'), sp.get('downloads'))}
 <p style="margin-top:24px">{back}</p></div>"""
     desc = (lines[0][:120] if lines else f"臺大心理學系{sp.get('section')}。") if lang() == "zh" \
         else tf("{title}｜臺大心理學系", title=t(sp.get("title") or ""))
@@ -1297,9 +1299,12 @@ def subpage_page(data: dict, base: str, sp: dict) -> str:
 
 # ---------------------------------------------------------------------------
 # Localisation. Chinese is the source language. Other languages translate the
-# interface and this site's own explanatory text; crawled official records
-# (announcements, talks, teacher CVs) stay in the original Chinese and are
-# marked as such. Missing keys fall back to Chinese.
+# interface, this site's own explanatory text, and every crawled display
+# string (titles, course names, faculty field/interests/courses, form and
+# regulation titles, link texts) through the locale tables; only official
+# body prose/tables and teacher CV entries stay in the original Chinese,
+# marked lang="zh-Hant". Missing keys fall back to Chinese and are filled
+# by scripts/auto_translate.py.
 # ---------------------------------------------------------------------------
 from atlas.i18n import LANGS, TR, JS_T  # noqa: E402
 
@@ -1331,6 +1336,27 @@ def t(s: str) -> str:
 
 def tf(s: str, **kw) -> str:
     return t(s).format(**kw)
+
+
+def t_time(v: str) -> str:
+    """Offering time like 一2,3,4 (南館S217): weekday + building translated."""
+    if lang() == "zh" or not v:
+        return v or ""
+    out = v
+    for zh, key in [("北館", "北館"), ("南館", "南館"), ("視聽", "視聽"),
+                    ("地下", "地下"), ("請洽系所辦", "請洽系所辦")]:
+        out = out.replace(zh, t(key))
+    return re.sub(r"(?<![一-鿿])([一二三四五六日])(?=\d)",
+                  lambda m: t("週" + m.group(1)) + " ", out)
+
+
+def t_period(v: str) -> str:
+    m = re.match(r"自\s*(\S+?)\s*起至\s*(\S+?)\s*止。?$", v or "")
+    return tf("自 {a} 起至 {b} 止", a=m.group(1), b=m.group(2)) if m else (v or "")
+
+
+def t_office(v: str) -> str:
+    return (v or "").replace("分機", t("分機") + " ") if lang() != "zh" else (v or "")
 
 
 def root(prefix: str) -> str:
@@ -1605,7 +1631,7 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <a class="brand" href="{prefix}index.html"><span class="brand-box">{esc(BRAND_SHORT.get(lang(), t(SITE_NAME)))}</span>
 <small>{esc(BRAND_SUB.get(lang(), t("國立臺灣大學心理學系資訊整理")))}<br>{t("非官方學生專案")}</small></a>
 <nav class="main" id="mainnav" aria-label="{t("主選單")}">{''.join(navhtml)}{langmenu}</nav>
-<form class="searchbox" action="{prefix}search.html" method="get" role="search" data-base="{r}">
+<form class="searchbox" action="{prefix}search.html" method="get" role="search" data-base="{prefix if lang() != 'zh' else r}">
 <input type="search" name="q" placeholder="{ui("搜尋教師、課程、表單")}" aria-label="{t("全站搜尋")}">
 <button type="submit">{t("搜尋")}</button></form>
 <button class="menubtn" type="button" aria-controls="mainnav" aria-expanded="false">{t("選單")}</button>
@@ -1656,8 +1682,11 @@ def person_card(f: dict, prefix: str = "") -> str:
     name = zh_name(f)
     dirs = directions_of(f)
     search = " ".join([f.get("name", ""), f.get("title", ""), f.get("field", ""),
-                       " ".join(dirs), " ".join(t(d) for d in dirs), f.get("interests", ""),
-                       f.get("focus", ""), f.get("courses_taught", "")])
+                       t(f.get("field") or ""), " ".join(dirs),
+                       " ".join(t(d) for d in dirs), f.get("interests", ""),
+                       t(f.get("interests") or ""), f.get("focus", ""),
+                       t(f.get("focus") or ""), f.get("courses_taught", ""),
+                       " ".join(t(c) for c in courses_of(f))])
     lab = ""
     if f.get("lab_url"):
         lab = f'<a href="{esc(f["lab_url"])}" rel="noopener">{t("實驗室網站")}</a>'
@@ -1671,7 +1700,7 @@ def person_card(f: dict, prefix: str = "") -> str:
  <div class="body">
   <h3><a href="{url}" lang="zh-Hant">{esc(name)}</a></h3>
   <div class="meta">{esc(t(title_of(f)))}・{esc('、'.join(t(d) for d in dirs))}</div>
-  <p class="interests" lang="zh-Hant">{esc(interests[:120])}</p>
+  <p class="interests">{esc(t(interests)[:160])}</p>
   <div class="actions"><a href="{url}">{t("詳細資料")}</a>{lab}
   <button class="favbtn" type="button" data-fav="{esc(fac_slug(f))}">{t("加入比較")}</button></div>
  </div></article>"""
@@ -1688,7 +1717,8 @@ def item_row(cat: str, rec: dict, prefix: str = "", show_kind: bool = False) -> 
         extra = (f'<span class="countdown-label">{t("截止")} {esc(d["deadline"])}</span>'
                  f'<span class="countdown" data-date="{esc(d["deadline"])}"></span>')
     lines = body_lines(rec)
-    search = " ".join([rec.get("title", ""), lines[0][:110] if lines else "",
+    search = " ".join([rec.get("title", ""), t(rec.get("title") or ""),
+                       lines[0][:110] if lines else "",
                        str(d.get("location") or "")])
     year = (rec.get("date") or "")[:4]
     kind = f'<span class="kind">{esc(t(CATEGORIES[cat]))}</span> ' if show_kind else ""
@@ -1701,7 +1731,7 @@ def item_row(cat: str, rec: dict, prefix: str = "", show_kind: bool = False) -> 
 
 def board_items(recs: list[tuple[str, dict, str]], prefix: str, n: int = 6) -> str:
     """recs: (date, title, href) triples for a homepage board."""
-    lis = "".join(f'<li><time>{esc(dt or "")}</time><a href="{h}" lang="zh-Hant">{esc(tt)}</a></li>'
+    lis = "".join(f'<li><time>{esc(dt or "")}</time><a href="{h}">{esc(t(tt))}</a></li>'
                   for dt, tt, h in recs[:n])
     return f"<ul>{lis}</ul>" if lis else f'<p class="empty">{t("目前沒有資料。")}</p>'
 
@@ -1937,11 +1967,11 @@ def home_page(data: dict, base: str, today: str) -> str:
                               "name": f"{t(SITE_NAME)}（{t('非官方')}）", "url": base + "/",
                               "inLanguage": html_lang(),
                               "description": t("非官方學生專案，與國立臺灣大學心理學系無隸屬關係"),
-                              "about": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系",
+                              "about": {"@type": "CollegeOrUniversity", "name": t("國立臺灣大學心理學系"),
                                         "alternateName": "Department of Psychology, National Taiwan University",
                                         "url": OFFICIAL_URL,
                                         "parentOrganization": {"@type": "CollegeOrUniversity",
-                                                               "name": "國立臺灣大學", "url": "https://www.ntu.edu.tw/"}},
+                                                               "name": t("國立臺灣大學"), "url": "https://www.ntu.edu.tw/"}},
                               "potentialAction": {"@type": "SearchAction",
                                                   "target": base + "/search?q={q}",
                                                   "query-input": "required name=q"}})
@@ -1983,7 +2013,7 @@ def finder_html(data: dict) -> str:
                           "r": t(title_of(f))}
                          for f in fac if dirs & set(directions_of(f))],
             "courses": [{"n": zh_name(f), "u": L(f"faculty/{fac_slug(f)}.html"),
-                         "c": [{"n": c, "u": f"{cl}?q={quote(c)}"} for c in courses_of(f)]}
+                         "c": [{"n": t(c), "u": f"{cl}?q={quote(c)}"} for c in courses_of(f)]}
                         for f in fac if dirs & set(directions_of(f)) and courses_of(f)],
         }
     labels = {"steps": t("一條可能的路"), "careers": t("畢業出路與進修方向"),
@@ -2012,8 +2042,8 @@ def finder_html(data: dict) -> str:
 def faq_list(data: dict) -> str:
     items = []
     for q in data.get("faq", []):
-        items.append(f'<details><summary lang="zh-Hant">{esc(q.get("question"))}</summary>'
-                     f'<div class="inner"><p lang="zh-Hant">{esc(q.get("excerpt"))}</p>{src_line(q)}</div></details>')
+        items.append(f'<details><summary>{esc(t(q.get("question") or ""))}</summary>'
+                     f'<div class="inner"><p>{esc(t(q.get("excerpt") or ""))}</p>{src_line(q)}</div></details>')
     return f'<div class="fields faq">{"".join(items)}</div>'
 
 
@@ -2053,9 +2083,9 @@ def start_page(data: dict, base: str) -> str:
 <section class="block" id="faq"><h2>{t("常見問題")}</h2>
 <p class="sub">{t("以下問答為官方網站 Q&A 原文。")}</p>{faq_list(data)}</section></div>"""
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
-              "mainEntity": [{"@type": "Question", "name": q.get("question"),
+              "mainEntity": [{"@type": "Question", "name": t(q.get("question") or ""),
                               "acceptedAnswer": {"@type": "Answer",
-                                                 "text": q.get("excerpt", "")}}
+                                                 "text": t(q.get("excerpt") or "")}}
                              for q in data.get("faq", [])]}
     return page(base, "start.html", t("台大心理系招生資訊：入學管道、心理師制度與畢業出路"),
                 t("臺大心理學系學系介紹、大學部與研究所入學管道、臨床與諮商心理師資格、畢業出路與常見問題。"),
@@ -2090,7 +2120,7 @@ def people_page(data: dict, base: str, slug: str = "people.html") -> str:
 
 def research_page(data: dict, base: str) -> str:  # noqa: C901
     fields = data.get("fields", [])
-    frows = "".join(f'<tr><th lang="zh-Hant">{esc(f.get("name"))}</th><td lang="zh-Hant">{esc(f.get("summary"))}</td></tr>'
+    frows = "".join(f'<tr><th>{esc(t(f.get("name") or ""))}</th><td>{esc(t(f.get("summary") or ""))}</td></tr>'
                     for f in fields)
     fac = rank_sorted(data.get("faculty", []))
     labs = [f for f in fac if f.get("lab_url")]
@@ -2140,24 +2170,24 @@ def course_row(e: dict, prefix: str = "") -> str:
     v = e.get("verified") or {}
     extra = ""
     if v:
-        extra = (f'<p lang="zh-Hant">{esc(v.get("overview_excerpt"))}（{esc(v.get("requirement"))}・'
-                 f'{esc(v.get("credits"))} 學分・{esc(v.get("semester"))}）</p>')
+        extra = (f'<p>{esc(t(v.get("overview_excerpt") or ""))}（{esc(t(v.get("requirement") or ""))}・'
+                 f'{esc(v.get("credits"))} {t("學分")}・{esc(v.get("semester"))}）</p>')
     o = e.get("offering")
     if o:
-        title = f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(e["title"])}</a>'
+        title = f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(t(e["title"]))}</a>'
         off_line = (f'<p class="offered">{tf("最近開課：{sem}", sem=o.get("semester", ""))}　'
-                    f'<span lang="zh-Hant">{esc(o.get("teacher"))}　{esc(o.get("time"))}　'
-                    f'{esc(o.get("requirement"))} {esc(o.get("credits"))} {t("學分")}</span>　'
+                    f'<span><span lang="zh-Hant">{esc(o.get("teacher"))}</span>　{esc(t_time(o.get("time") or ""))}　'
+                    f'{esc(t(o.get("requirement") or ""))} {esc(o.get("credits"))} {t("學分")}</span>　'
                     f'<a href="{esc(o.get("source_url"))}" rel="noopener">{t("課程大綱")}</a></p>')
     else:
-        title = esc(e["title"])
+        title = esc(t(e["title"]))
         off_line = f'<p class="offered none">{t("近幾學期的課程查詢中找不到同名課程（可能未開課、改名或以英文課名開設）。")}</p>'
-    search = " ".join([e["title"], " ".join(zh_name(f) for f in e["teachers"]),
+    search = " ".join([e["title"], t(e["title"]), " ".join(zh_name(f) for f in e["teachers"]),
                        " ".join(e["directions"]), " ".join(t(d) for d in e["directions"])])
     return (f'<div class="row" data-search="{esc(search)}" '
             f'data-direction="{esc("|".join(e["directions"]))}">'
             f'<div class="when">{esc("、".join(t(d) for d in e["directions"][:2]))}</div><div>'
-            f'<h3 lang="zh-Hant">{title}</h3><p>{t("授課教師")}：{teachers}</p>{extra}{off_line}</div></div>')
+            f'<h3>{title}</h3><p>{t("授課教師")}：{teachers}</p>{extra}{off_line}</div></div>')
 
 
 NOL_DEPT = ("https://nol.ntu.edu.tw/nol/coursesearch/search_for_02_dpt.php?alltime=yes&allproced=yes&cstype=1"
@@ -2173,9 +2203,9 @@ def offerings_html(data: dict) -> str:
             and not re.search(r"論文", o.get("title", ""))]
     offs.sort(key=lambda o: (o.get("dept", ""), o.get("code", "")))
     rows = "".join(
-        f'<div class="row"><div class="when">{esc(o.get("requirement"))}・{esc(o.get("credits"))} {t("學分")}</div><div>'
-        f'<h3 lang="zh-Hant"><a href="{esc(o.get("source_url"))}" rel="noopener">{esc(o["title"])}</a></h3>'
-        f'<p lang="zh-Hant">{esc(o.get("teacher"))}　{esc(o.get("time"))}　{esc(o.get("dept"))}</p></div></div>'
+        f'<div class="row"><div class="when">{esc(t(o.get("requirement") or ""))}・{esc(o.get("credits"))} {t("學分")}</div><div>'
+        f'<h3><a href="{esc(o.get("source_url"))}" rel="noopener">{esc(t(o["title"]))}</a></h3>'
+        f'<p><span lang="zh-Hant">{esc(o.get("teacher"))}</span>　{esc(t_time(o.get("time") or ""))}　{esc(t(o.get("dept") or ""))}</p></div></div>'
         for o in offs)
     links = "".join(f'<li><a href="{NOL_DEPT.format(d=d, s=latest)}" rel="noopener">{t(n)}</a></li>'
                     for d, n in (("2070", "心理學系"), ("2270", "心理學研究所")))
@@ -2214,19 +2244,19 @@ def required_html(data: dict) -> str:
             add, drop = sorted(now_t - old_t), sorted(old_t - now_t)
             if add or drop:
                 diff = (f'<p class="notice">{tf("與 {y} 學年度入學相比：", y=prev)}'
-                        + (t("新增") + "「" + "」「".join(add) + "」" if add else "")
+                        + (t("新增") + "「" + "」「".join(t(x) for x in add) + "」" if add else "")
                         + ("；" if add and drop else "")
-                        + (t("取消") + "「" + "」「".join(drop) + "」" if drop else "") + "。</p>")
+                        + (t("取消") + "「" + "」「".join(t(x) for x in drop) + "」" if drop else "") + "。</p>")
             else:
                 diff = f'<p class="sub">{tf("必修科目與 {y} 學年度入學相同。", y=prev)}</p>'
         trs = ""
         for r in rows:
             o = lo.get(course_key(r["title"]))
-            name = (f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(r["title"])}</a>' if o else esc(r["title"]))
-            extra = "・".join(x for x in (r.get("code"), (t("群組") + " " + r["group"]) if r.get("group") else "") if x)
-            trs += (f'<tr><td>{esc(t(r.get("grade", "")))}</td><td lang="zh-Hant">{name}'
+            name = (f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(t(r["title"]))}</a>' if o else esc(t(r["title"])))
+            extra = "・".join(x for x in (r.get("code"), (t("群組") + " " + t(r["group"])) if r.get("group") else "") if x)
+            trs += (f'<tr><td>{esc(t(r.get("grade", "")))}</td><td>{name}'
                     f'{"<br><small>" + esc(extra) + "</small>" if extra else ""}</td>'
-                    f'<td>{esc(r.get("credits"))}</td><td lang="zh-Hant">{esc(r.get("range"))}</td></tr>')
+                    f'<td>{esc(r.get("credits"))}</td><td>{esc(t(r.get("range") or ""))}</td></tr>')
         src = rows[0].get("source_url", "")
         blocks.append(f"""<details class="pathway"{" open" if n == 0 else ""}><summary><b>{tf("{y} 學年度入學", y=y)}</b>
 <span>{esc(line)}</span><em>{tf("{n} 門必修", n=len(rows))}</em></summary><div class="inner">
@@ -2266,14 +2296,14 @@ def grad_required_html(data: dict) -> str:
                       a=tab[1][0], b=tab[1][1], c=tab[1][2].split()[0])
         notes = [re.sub(r"\s*查詢說明.*$", "", n).strip() for n in sm.get("notes", [])]
         groups = [g for g in sm.get("groups", []) if re.match(r"\d+\s+\d+\s*科目", g)]
-        ghtml = "".join(f'<li lang="zh-Hant">{tf("群組 {g}", g=g.split()[0])}：{esc(" ".join(g.split()[1:]))}</li>' for g in groups)
+        ghtml = "".join(f'<li>{tf("群組 {g}", g=g.split()[0])}：{esc(" ".join(t(x) for x in g.split()[1:]))}</li>' for g in groups)
         trs = ""
         for r in rows:
             o = lo.get(course_key(r["title"]))
-            name = (f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(r["title"])}</a>' if o else esc(r["title"]))
+            name = (f'<a href="{esc(o.get("source_url"))}" rel="noopener">{esc(t(r["title"]))}</a>' if o else esc(t(r["title"])))
             cr = re.sub(r"\.0+$", "", r.get("credits", ""))
-            trs += (f'<tr><td lang="zh-Hant">{name}{"<br><small>" + esc(r.get("code")) + "</small>" if r.get("code") else ""}</td>'
-                    f'<td>{esc(cr)}</td><td>{esc(r.get("group") or "—")}</td><td lang="zh-Hant">{esc(r.get("range"))}</td></tr>')
+            trs += (f'<tr><td>{name}{"<br><small>" + esc(r.get("code")) + "</small>" if r.get("code") else ""}</td>'
+                    f'<td>{esc(cr)}</td><td>{esc(t(r.get("group") or "—"))}</td><td>{esc(t(r.get("range") or ""))}</td></tr>')
         blocks.append(f"""<details class="pathway"><summary><b>{esc(t(label))}</b><span>{esc(line)}</span>
 <em>{esc(span)}</em></summary><div class="inner">
 {''.join(f'<p lang="zh-Hant">{esc(n)}</p>' for n in notes)}
@@ -2354,12 +2384,13 @@ def resources_page(data: dict, base: str, today: str) -> str:
     rows = []
     for r in resources:
         downloads = r.get("downloads") or []
-        dl = "".join(f'<a href="{esc(d.get("url"))}" rel="noopener" lang="zh-Hant">{esc(d.get("text") or t("檔案"))}</a>'
+        dl = "".join(f'<a href="{esc(d.get("url"))}" rel="noopener">{esc(t(d.get("text") or "") or t("檔案"))}</a>'
                      for d in downloads[:3])
-        search = " ".join([r.get("title", ""), r.get("category", ""), r.get("audience", ""),
-                           r.get("summary") or ""])
+        search = " ".join([r.get("title", ""), t(r.get("title") or ""),
+                           r.get("category", ""), t(r.get("category") or ""),
+                           r.get("audience", ""), r.get("summary") or ""])
         rows.append(f"""<div class="row" data-search="{esc(search)}" data-category="{esc(r.get('category'))}" data-audience="{esc(r.get('audience'))}">
-<div class="when">{esc(t(r.get('category') or ''))}</div><div><h3><a href="{L('resources/' + str(r.get('id')) + '.html')}" lang="zh-Hant">{esc(r.get('title'))}</a></h3>
+<div class="when">{esc(t(r.get('category') or ''))}</div><div><h3><a href="{L('resources/' + str(r.get('id')) + '.html')}">{esc(t(r.get('title') or ''))}</a></h3>
 <p>{t("適用")}：{esc(t(r.get('audience') or ''))}{(' ・ ' + t('下載') + '：' + dl) if dl else ''}</p></div></div>""")
     up = upcoming(data, today)
     cal = "".join(item_row(c, r, show_kind=True) for c, r in up) or \
@@ -2468,7 +2499,7 @@ def about_page(data: dict, base: str) -> str:
 <p><a href="{sec_link('系所簡史')}">{t("系所簡史全文")}</a>・<a href="{sec_link('發展年表')}">{t("發展年表")}</a>・<a href="{sec_link('系史資料')}">{t("系史資料")}</a></p></section>
 <section class="block" id="staff"><h2>{t("行政人員與業務分工")}</h2>
 <p class="sub">{t("辦理各項事務前，可依業務找到承辦人與分機。系辦總機 02-3366-3111。")}</p>
-{zh_block(staff_html(data))}</section>
+{staff_html(data)}</section>
 <section class="block" id="activities"><h2>{t("系所活動")}</h2><ul class="linklist">{group_links("系所活動")}</ul></section>
 <section class="block" id="alumni"><h2>{t("系友資訊")}</h2><ul class="linklist">{group_links("系友資訊")}</ul></section>
 <section class="block" id="directory"><h2>{t("官網全部欄目")}</h2>
@@ -2517,8 +2548,8 @@ def campus_page(data: dict, base: str, today: str) -> str:
     dl.sort(key=lambda x: x[0])
     dl_rows = "".join(
         f'<div class="row"><div class="when">{esc(d)}</div><div><span class="kind">{esc(kind)}</span>'
-        f'<span class="countdown" data-date="{esc(d)}"></span><h3><a href="{esc(it["url"])}" rel="noopener">{esc(it["title"])}</a></h3>'
-        f'{f"<p>{esc(who)}</p>" if who else ""}</div></div>' for d, it, kind, who in dl[:30]) \
+        f'<span class="countdown" data-date="{esc(d)}"></span><h3><a href="{esc(it["url"])}" rel="noopener">{esc(t(it["title"]))}</a></h3>'
+        f'{f"<p>{esc(t(who))}</p>" if who else ""}</div></div>' for d, it, kind, who in dl[:30]) \
         or f'<p class="empty">{t("目前沒有未來日期的活動或截止日。")}</p>'
 
     # bulletin: one filterable list across sources
@@ -2530,13 +2561,13 @@ def campus_page(data: dict, base: str, today: str) -> str:
             if it["url"] in seen or dup in seen:
                 continue
             seen.update([it["url"], dup])
-            text = it["title"] + " " + it.get("unit", "")
+            text = it["title"] + " " + it.get("unit", "") + " " + t(it["title"]) + " " + t(it.get("unit") or "")
             topics = campus_topics(text)
             rows.append((it.get("date") or "", f'<div class="row" data-search="{esc(text)}" data-source="{esc(key)}" '
                          f'data-topic="{esc("|".join(topics))}"><div class="when">{esc(it.get("date") or t("日期未標"))}</div>'
                          f'<div><h3><span class="kind">{esc(name(key))}</span>'
-                         f'<a href="{esc(it["url"])}" rel="noopener">{esc(it["title"])}</a></h3>'
-                         f'{f"<p>{esc(it.get("unit"))}</p>" if it.get("unit") else ""}</div></div>'))
+                         f'<a href="{esc(it["url"])}" rel="noopener">{esc(t(it["title"]))}</a></h3>'
+                         f'{f"<p>{esc(t(it.get("unit") or ""))}</p>" if it.get("unit") else ""}</div></div>'))
     rows.sort(key=lambda x: x[0], reverse=True)
     src_btns = f'<button type="button" data-value="" aria-pressed="true">{t("全部來源")}</button>' + "".join(
         f'<button type="button" data-value="{k}" aria-pressed="false">{esc(name(k))}</button>'
@@ -2546,10 +2577,10 @@ def campus_page(data: dict, base: str, today: str) -> str:
         f'<button type="button" data-value="{esc(k)}" aria-pressed="false">{esc(t(k))}</button>' for k in topic_names)
 
     sch = "".join(
-        f'<tr><td>{esc(it.get("period", ""))}'
+        f'<tr><td>{esc(t_period(it.get("period", "")))}'
         f'{f" <span class=countdown data-date={esc(it["deadline"])}></span>" if it.get("deadline") else ""}</td>'
-        f'<td><a href="{esc(it["url"])}" rel="noopener">{esc(it["title"])}</a></td>'
-        f'<td>{esc(it.get("kind", ""))}</td><td>{esc(it.get("who", ""))}</td></tr>' for it in items("scholarships"))
+        f'<td><a href="{esc(it["url"])}" rel="noopener">{esc(t(it["title"]))}</a></td>'
+        f'<td>{esc(t(it.get("kind") or ""))}</td><td>{esc(t(it.get("who") or ""))}</td></tr>' for it in items("scholarships"))
 
     groups = "".join(
         f'<div class="card"><h3>{esc(t(g))}</h3><ul class="linklist">'
@@ -2616,7 +2647,7 @@ def student_page(data: dict, base: str, today: str) -> str:
                                        ("必修", "修業", "學分", "課程架構", "轉系", "輔系", "雙主修"))]
     grad_rows = "".join(
         f'<div class="row"><div class="when">{esc(t(r.get("category") or ""))}</div><div><h3>'
-        f'<a href="{L("resources/" + str(r.get("id")) + ".html")}" lang="zh-Hant">{esc(r.get("title"))}</a></h3></div></div>'
+        f'<a href="{L("resources/" + str(r.get("id")) + ".html")}">{esc(t(r.get("title") or ""))}</a></h3></div></div>'
         for r in grad)
     years = [("大一", "普通心理學、微積分、心理統計等共同基礎；可多參加系上演講，了解各領域的研究問題。"),
              ("大二", "心理實驗法、心理測驗與各領域核心課程；開始認識教師的研究方向。"),
@@ -2659,7 +2690,7 @@ const R={json.dumps(r)},ALL={json.dumps(t("全部"), ensure_ascii=False)},NONE={
 const q0=new URLSearchParams(location.search).get('q')||'';
 const input=document.getElementById('sq');input.value=q0;let index=[],kind='';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
-fetch(R+'search-index.json').then(r=>r.json()).then(d=>{{index=d;run();}});
+fetch('search-index.json').then(r=>r.json()).then(d=>{{index=d;run();}});
 function run(){{const q=input.value.trim().toLowerCase();
  const base=q?index.filter(e=>(e.title+' '+e.text+' '+e.kind).toLowerCase().includes(q)):index.slice(0,40);
  const kinds={{}};base.forEach(e=>kinds[e.kind]=(kinds[e.kind]||0)+1);
@@ -2669,8 +2700,8 @@ function run(){{const q=input.value.trim().toLowerCase();
  const hits=kind?base.filter(e=>e.kind===kind):base;
  document.getElementById('scount').textContent=SHOWN.replace('{{n}}',hits.length);
  document.getElementById('sresults').innerHTML=hits.slice(0,200).map(e=>
-  '<div class="row"><div class="when">'+esc(e.kind)+'</div><div><h3><a href="'+R+e.url+'" lang="zh-Hant">'
-  +esc(e.title)+'</a></h3><p lang="zh-Hant">'+esc((e.text||'').slice(0,140))+'</p></div></div>').join('')
+  '<div class="row"><div class="when">'+esc(e.kind)+'</div><div><h3><a href="'+e.url+'">'
+  +esc(e.title)+'</a></h3><p>'+esc((e.snippet||'').slice(0,140))+'</p></div></div>').join('')
   ||'<p class="empty">'+NONE+'</p>';
  const u=new URL(location.href);if(input.value.trim())u.searchParams.set('q',input.value.trim());else u.searchParams.delete('q');history.replaceState(null,'',u);}}
 input.addEventListener('input',run);
@@ -2685,8 +2716,10 @@ def compare_page(data: dict, base: str) -> str:
     payload = {slug: {
         "name": zh_name(f), "title": t(title_of(f)),
         "directions": "、".join(t(d) for d in directions_of(f)),
-        "field": f.get("field") or "", "interests": f.get("interests") or f.get("focus") or "",
-        "courses": f.get("courses_taught") or "", "office": f.get("office") or "",
+        "field": t(f.get("field") or ""),
+        "interests": t(f.get("interests") or f.get("focus") or ""),
+        "courses": "、".join(t(x) for x in courses_of(f)),
+        "office": t_office(f.get("office") or ""),
         "url": f"faculty/{slug}.html",
         "lab": f.get("lab_url") or f.get("personal_url") or "",
     } for slug, f in fac.items()}
@@ -2729,20 +2762,20 @@ def faculty_description(f: dict, dirs: list) -> str:
     name = zh_name(f)
     out = tf("臺大心理學系{title}{name}，研究領域：{fields}。", title=t(title_of(f)), name=name,
              fields="、".join(t(d) for d in dirs) or t("心理學"))
-    if f.get("interests") and lang() == "zh":
-        out += "研究興趣：" + re.sub(r"\s+", " ", f["interests"])[:70] + "。"
+    if f.get("interests"):
+        out += t("研究興趣") + "：" + re.sub(r"\s+", " ", t(f["interests"]))[:90] + "。"
     courses = courses_of(f)[:4]
-    if courses and lang() == "zh":
-        out += "教授課程：" + "、".join(courses) + "。"
+    if courses:
+        out += t("教授課程") + "：" + "、".join(t(c) for c in courses) + "。"
     return out
 
 
 def person_ld(base: str, f: dict, dirs: list) -> dict:
     ld = {"@context": "https://schema.org", "@type": "Person", "name": zh_name(f),
           "alternateName": (f.get("name") or "").split(" ", 2)[-1] if " " in (f.get("name") or "") else None,
-          "jobTitle": f.get("title") or title_of(f),
-          "worksFor": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系", "url": OFFICIAL_URL},
-          "knowsAbout": [d for d in dirs] + [x.strip() for x in re.split(r"[／/、,，;；]", f.get("interests") or "") if x.strip()][:8],
+          "jobTitle": t(f.get("title") or title_of(f)),
+          "worksFor": {"@type": "CollegeOrUniversity", "name": t("國立臺灣大學心理學系"), "url": OFFICIAL_URL},
+          "knowsAbout": [t(d) for d in dirs] + ([t(f["interests"])] if f.get("interests") else []),
           "image": f.get("photo_url"), "url": f"{base}/{pretty(lang_url(lang(), 'faculty/' + fac_slug(f) + '.html'))}",
           "sameAs": [u for u in [f.get("source_url"), f.get("lab_url"), f.get("personal_url")] if u]}
     return {k: v for k, v in ld.items() if v}
@@ -2762,8 +2795,8 @@ def field_page(data: dict, base: str, fd: str) -> str:
         if not cs:
             continue
         chips = "".join(
-            f'<a href="{esc(c.get("src") or c["u"])}"{" class=now" if c.get("now") else ""}>{esc(c["n"])}'
-            f'<small>{esc("、".join(c["by"]))}</small>{"<em>" + t("本學期開課") + "</em>" if c.get("now") else ""}</a>'
+            f'<a href="{esc(c.get("src") or c["u"])}"{" class=now" if c.get("now") else ""}>{esc(t(c["n"]))}'
+            f'<small lang="zh-Hant">{esc("、".join(c["by"]))}</small>{"<em>" + t("本學期開課") + "</em>" if c.get("now") else ""}</a>'
             for c in cs)
         stages += f'<li><b>{stage_names[k]}</b><div class="rc">{chips}</div></li>'
     for a, b in (pw.get("steps", [])[1:] if pid == "clinical" else pw.get("steps", [])[-1:]):
@@ -2775,9 +2808,9 @@ def field_page(data: dict, base: str, fd: str) -> str:
                    if names & set(re.split(r"[、,，\s]+", o.get("teacher", "")))
                    and not re.search(r"論文", o.get("title", ""))}.values(), key=lambda o: o.get("title", ""))
     off_rows = "".join(
-        f'<div class="row"><div class="when">{esc(o.get("requirement"))}・{esc(o.get("credits"))} {t("學分")}</div><div>'
-        f'<h3 lang="zh-Hant"><a href="{esc(o.get("source_url"))}" rel="noopener">{esc(o["title"])}</a></h3>'
-        f'<p lang="zh-Hant">{esc(o.get("teacher"))}　{esc(o.get("time"))}　{esc(o.get("dept"))}</p></div></div>' for o in offs)
+        f'<div class="row"><div class="when">{esc(t(o.get("requirement") or ""))}・{esc(o.get("credits"))} {t("學分")}</div><div>'
+        f'<h3><a href="{esc(o.get("source_url"))}" rel="noopener">{esc(t(o["title"]))}</a></h3>'
+        f'<p><span lang="zh-Hant">{esc(o.get("teacher"))}</span>　{esc(t_time(o.get("time") or ""))}　{esc(t(o.get("dept") or ""))}</p></div></div>' for o in offs)
     kws = pw.get("talk_keywords") or []
     talks = [x for x in sorted_items(data, "talks")
              if any(k in (x.get("title") or "") for k in kws) or any(n in (x.get("title") or "") for n in names)][:6]
@@ -2799,8 +2832,8 @@ def field_page(data: dict, base: str, fd: str) -> str:
 <section class="block"><h2>{t("其他研究領域")}</h2><ul class="linklist">{others}</ul></section></div>"""
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
           "url": f"{base}/{pretty(lang_url(lang(), 'field/' + pid + '.html'))}", "inLanguage": html_lang(),
-          "about": {"@type": "Thing", "name": fd},
-          "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": base + "/"},
+          "about": {"@type": "Thing", "name": t(fd)},
+          "isPartOf": {"@type": "WebSite", "name": t(SITE_NAME), "url": base + "/"},
           "mainEntity": {"@type": "ItemList", "numberOfItems": len(fac), "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "name": zh_name(f),
                "url": f"{base}/{pretty(lang_url(lang(), 'faculty/' + fac_slug(f) + '.html'))}"}
@@ -2834,10 +2867,13 @@ def faculty_detail_page(data: dict, base: str, f: dict) -> str:
         if not vals:
             continue
         if key == "courses_taught":
-            items = "".join(f'<li><a href="../paths.html?q={esc(v)}#courses" lang="zh-Hant">{esc(v)}</a></li>'
+            items = "".join(f'<li><a href="../paths.html?q={esc(v)}#courses">{esc(t(v))}</a></li>'
                             for v in vals)
             facts.append(f'<div class="fact"><h4>{t(label)}</h4><ul>{items}</ul>'
                          f'<p class="src">{t("點選課名可查看同課程的其他授課教師。")}</p></div>')
+            continue
+        if key == "interests":
+            facts.append(f'<div class="fact"><h4>{t(label)}</h4><p>{esc(t(f.get("interests") or f.get("focus") or ""))}</p></div>')
             continue
         items = "".join(f"<li>{esc(v)}</li>" for v in vals[:8])
         more = ""
@@ -2872,8 +2908,8 @@ def faculty_detail_page(data: dict, base: str, f: dict) -> str:
 <p class="meta-lg"><span lang="zh-Hant">{esc(f.get('name'))}</span><br>
 {esc(t(title_of(f)))}（{esc(t(ROLE_HEADINGS.get(role_of(f), role_of(f))))}）<br>
 {t("領域")}：{'、'.join(f'<a href="../field/{FIELD_PATH[d]}.html">{esc(t(d))}</a>' for d in dirs if d in FIELD_PATH)}
-{('<br>' + t('研究領域') + '：<span lang="zh-Hant">' + esc(f['field']) + '</span>') if f.get('field') else ''}
-{('<br>' + t('辦公室') + '：' + esc(f['office'])) if f.get('office') else ''}</p>
+{('<br>' + t('研究領域') + '：' + esc(t(f['field']))) if f.get('field') else ''}
+{('<br>' + t('辦公室') + '：' + esc(t_office(f['office']))) if f.get('office') else ''}</p>
 <p class="actions">{' '.join(links)} <button class="favbtn" type="button" data-fav="{esc(fac_slug(f))}">{t("加入比較")}</button></p>
 {src_line(f)}
 </div></div>
@@ -2899,12 +2935,12 @@ def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
         if val:
             cd = (f' <span class="countdown" data-date="{esc(val)}"></span>'
                   if label2 in ("日期", "截止／報名") and re.match(r"\d{4}-\d{2}-\d{2}", str(val)) else "")
-            facts.append(f"<tr><th>{esc(t(label2))}</th><td>{esc(val)}{cd}</td></tr>")
+            facts.append(f"<tr><th>{esc(t(label2))}</th><td>{esc(t(str(val)))}{cd}</td></tr>")
     links = (d.get("downloads") or []) + (d.get("links") or [])
     link_html = ""
     if links:
         link_html = (f'<div class="fact"><h4>{t("相關連結與下載")}</h4><ul>' + "".join(
-            f'<li><a href="{esc(x.get("url"))}" rel="noopener">{esc(x.get("text") or x.get("url"))}</a></li>'
+            f'<li><a href="{esc(x.get("url"))}" rel="noopener">{esc(t(x.get("text") or "") or x.get("url"))}</a></li>'
             for x in links[:15]) + "</ul></div>")
     recs = sorted_items(data, cat)
     idx = next((k for k, r in enumerate(recs) if r.get("id") == rec.get("id")), 0)
@@ -2927,15 +2963,15 @@ def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
     ld = {"@context": "https://schema.org", "headline": title[:110],
           "url": f"{base}/{pretty(lang_url(lang(), item_path(cat, rec)))}", "inLanguage": html_lang(),
           "isBasedOn": rec.get("source_url"), "datePublished": rec.get("date"),
-          "publisher": {"@type": "Organization", "name": f"{SITE_NAME}（非官方學生專案）", "url": base + "/"},
-          "about": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系", "url": OFFICIAL_URL}}
+          "publisher": {"@type": "Organization", "name": t(SITE_NAME), "url": base + "/"},
+          "about": {"@type": "CollegeOrUniversity", "name": t("國立臺灣大學心理學系"), "url": OFFICIAL_URL}}
     if cat == "talks":
         ld = {"@context": "https://schema.org", "@type": "Event", "name": title,
               "startDate": rec.get("date"), "url": ld["url"], "isBasedOn": rec.get("source_url"),
               "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-              "location": {"@type": "Place", "name": f"國立臺灣大學心理學系 {d.get('location') or ''}".strip(),
-                           "address": "10617 臺北市大安區羅斯福路四段一號"},
-              "organizer": {"@type": "CollegeOrUniversity", "name": "國立臺灣大學心理學系", "url": OFFICIAL_URL}}
+              "location": {"@type": "Place", "name": (t("國立臺灣大學心理學系") + " " + t(d.get('location') or '')).strip(),
+                           "address": t("10617 臺北市大安區羅斯福路四段一號")},
+              "organizer": {"@type": "CollegeOrUniversity", "name": t("國立臺灣大學心理學系"), "url": OFFICIAL_URL}}
     else:
         ld["@type"] = "NewsArticle"
     desc = (lines[0][:120] if lines else f"臺大心理學系{label}。") if lang() == "zh" \
@@ -2957,10 +2993,10 @@ def resource_detail_page(data: dict, base: str, r: dict) -> str:
     dl_html = ""
     if downloads:
         dl_html = "<p>" + " ".join(
-            f'<a class="btn" href="{esc(x.get("url"))}" rel="noopener">{esc(tf("下載：{name}", name=x.get("text") or t("檔案")))}</a>'
+            f'<a class="btn" href="{esc(x.get("url"))}" rel="noopener">{esc(tf("下載：{name}", name=t(x.get("text") or "") or t("檔案")))}</a>'
             for x in downloads[:5]) + "</p>"
     link_items = "".join(
-        f'<li><a href="{esc(x.get("url"))}" rel="noopener">{esc(x.get("text") or x.get("url"))}</a></li>'
+        f'<li><a href="{esc(x.get("url"))}" rel="noopener">{esc(t(x.get("text") or "") or x.get("url"))}</a></li>'
         for x in links[:15])
     body = f"""<div class="wrap pagehead"><h1>{esc(t(r.get('title') or ''))}</h1>
 <p>{t("分類")}：{esc(t(r.get('category') or ''))}・{t("適用")}：{esc(t(r.get('audience') or ''))}</p>{src_line(r)}</div>
@@ -2996,48 +3032,72 @@ def completeness_page(data: dict, base: str) -> str:
 
 
 def search_index(data: dict) -> list[dict]:
+    """Per-language index: titles/kinds/snippets translated for display,
+    original Chinese kept in text so zh keywords still match."""
     out = []
     for f in data.get("faculty", []):
-        out.append({"kind": "老師", "title": f"{zh_name(f)}（{f.get('title') or ''}）",
-                    "url": f"faculty/{fac_slug(f)}.html",
-                    "text": " ".join([f.get("field", ""), " ".join(directions_of(f)),
-                                      f.get("interests", ""), f.get("courses_taught", "")])[:300]})
+        snip = t(f.get("interests") or f.get("focus") or "")
+        out.append({"kind": t("老師"),
+                    "title": f"{zh_name(f)}（{t(f.get('title') or title_of(f))}）",
+                    "url": f"faculty/{fac_slug(f)}.html", "snippet": snip[:160],
+                    "text": " ".join([f.get("field", ""), t(f.get("field") or ""),
+                                      " ".join(directions_of(f)),
+                                      " ".join(t(d) for d in directions_of(f)),
+                                      f.get("interests", ""), snip,
+                                      f.get("courses_taught", ""),
+                                      " ".join(t(c) for c in courses_of(f))])[:600]})
         if f.get("lab_url"):
-            out.append({"kind": "實驗室", "title": f"{zh_name(f)}實驗室",
-                        "url": f"faculty/{fac_slug(f)}.html",
-                        "text": f.get("interests", "")[:200]})
-    for p in PATHWAYS:
-        out.append({"kind": "路徑", "title": p["name"],
-                    "url": f"paths.html#{p['id']}", "text": p["who"] + p["truth"]})
+            out.append({"kind": t("實驗室"),
+                        "title": tf("{name}實驗室", name=zh_name(f)),
+                        "url": f"faculty/{fac_slug(f)}.html", "snippet": snip[:160],
+                        "text": (f.get("interests", "") + " " + snip)[:400]})
+    for pth in PATHWAYS:
+        out.append({"kind": t("路徑"), "title": t(pth["name"]),
+                    "url": f"paths.html#{pth['id']}",
+                    "snippet": t(pth["who"])[:160],
+                    "text": pth["name"] + pth["who"] + pth["truth"] + " "
+                            + t(pth["name"]) + t(pth["who"])})
     for cat, label in CATEGORIES.items():
         for rec in data.get(cat, []):
             lines = body_lines(rec)
-            out.append({"kind": label, "title": rec.get("title", ""),
+            out.append({"kind": t(label), "title": t(rec.get("title") or ""),
                         "url": item_path(cat, rec),
-                        "text": (lines[0][:200] if lines else "")})
+                        "snippet": t(rec.get("title") or "")[:160],
+                        "text": (rec.get("title", "") + " "
+                                 + (lines[0][:200] if lines else ""))})
     for r in derive_resources(data):
-        out.append({"kind": r.get("category") or "資源", "title": r.get("title", ""),
+        out.append({"kind": t(r.get("category") or "資源"),
+                    "title": t(r.get("title") or ""),
                     "url": f"resources/{r.get('id')}.html",
-                    "text": (r.get("summary") or "")[:200]})
+                    "snippet": t(r.get("summary") or "")[:160],
+                    "text": (r.get("title", "") + " " + (r.get("summary") or "")[:200]
+                             + " " + t(r.get("title") or ""))})
     for sec in data.get("sections", []):
-        out.append({"kind": "系所資訊", "title": sec.get("title", ""),
-                    "url": section_slug(sec),
-                    "text": " ".join(section_full_lines(sec))[:200]})
+        out.append({"kind": t("系所資訊"), "title": t(sec.get("title") or ""),
+                    "url": section_slug(sec), "snippet": t(sec.get("title") or ""),
+                    "text": sec.get("title", "") + " "
+                            + " ".join(section_full_lines(sec))[:200]})
     for sp in data.get("section_pages", []):
-        out.append({"kind": sp.get("section") or "系所資訊", "title": sp.get("title", ""),
-                    "url": subpage_slug(sp),
-                    "text": " ".join(sp.get("body_lines") or [])[:200]})
+        out.append({"kind": t(sp.get("section") or "系所資訊"),
+                    "title": t(sp.get("title") or ""),
+                    "url": subpage_slug(sp), "snippet": t(sp.get("title") or ""),
+                    "text": sp.get("title", "") + " "
+                            + " ".join(sp.get("body_lines") or [])[:200]})
     for x in data.get("staff", []):
-        out.append({"kind": "行政人員", "title": f"{x.get('name')}（{x.get('duty')}）",
-                    "url": "about.html#staff",
-                    "text": f"{x.get('office')} {x.get('phone')}"})
-    catalog = course_catalog(data)
-    for e in catalog:
-        out.append({"kind": "課程", "title": e["title"], "url": "paths.html#courses",
-                    "text": "授課：" + "、".join(zh_name(f) for f in e["teachers"])})
+        out.append({"kind": t("行政人員"),
+                    "title": f"{x.get('name')}（{t(x.get('duty') or '')}）",
+                    "url": "about.html#staff", "snippet": t(x.get("duty") or ""),
+                    "text": f"{x.get('name')} {x.get('duty')} {x.get('office')} {x.get('phone')}"})
+    for e in course_catalog(data):
+        teachers = "、".join(zh_name(f) for f in e["teachers"])
+        out.append({"kind": t("課程"), "title": t(e["title"]),
+                    "url": "paths.html#courses", "snippet": teachers,
+                    "text": e["title"] + " " + t(e["title"]) + " " + teachers})
     for q in data.get("faq", []):
-        out.append({"kind": "FAQ", "title": q.get("question", ""),
-                    "url": "start.html#faq", "text": q.get("excerpt", "")[:200]})
+        out.append({"kind": "FAQ", "title": t(q.get("question") or ""),
+                    "url": "start.html#faq",
+                    "snippet": t(q.get("excerpt") or "")[:160],
+                    "text": (q.get("question", "") + " " + q.get("excerpt", ""))[:300]})
     return out
 
 
@@ -3147,6 +3207,8 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
         write(pre + "contact.html", contact_page(base))
         write(pre + "campus.html", campus_page(data, base, today))
         write(pre + "search.html", search_page(base))
+        write(pre + "search-index.json",
+              json.dumps(search_index(data), ensure_ascii=False))
         write(pre + "compare.html", compare_page(data, base))
         for f in data.get("faculty", []):
             write(pre + f"faculty/{fac_slug(f)}.html", faculty_detail_page(data, base, f))
@@ -3174,8 +3236,6 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
     write("fields.html", research_page(data, base))
     write("admissions.html", start_page(data, base))
     write("faq.html", start_page(data, base))
-    write("search-index.json",
-          json.dumps(search_index(data), ensure_ascii=False))
     # Google Search Console verification + any static files
     static_dir = ROOT / "static"
     if static_dir.exists():

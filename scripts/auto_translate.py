@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auto-translate newly crawled titles/categories into atlas/locales/*.json.
+"""Auto-translate newly crawled display strings into atlas/locales/*.json.
 
 The daily crawl adds records to data/atlas.json whose Chinese titles are not
 yet keys in the per-language tables. Interface copy and the titles translated
@@ -34,38 +34,72 @@ DATA = ROOT / "data" / "atlas.json"
 LOCALES = ROOT / "atlas" / "locales"
 LANGS = ["en", "ja", "ko", "de", "fr", "nl", "es", "it"]
 
-# Record fields the build passes through t(): detail/listing titles plus the
-# short labels shown as tags and filters.
+# Every crawled display string the build passes through t(): titles,
+# course names, faculty field/interests/courses, form/regulation titles,
+# link/download texts, campus bulletin titles. Official body prose and
+# teacher CV entries are not candidates (they stay lang="zh-Hant").
 FIELDS = {
     "news": ["title"],
     "talks": ["title"],
     "awards": ["title"],
     "announcements": ["title"],
-    "resources": ["title", "category", "audience"],
+    "resources": ["title", "category", "audience", "summary"],
     "sections": ["title", "group"],
     "section_pages": ["title", "group", "section"],
+    "faculty": ["title", "field", "interests", "focus", "direction"],
+    "courses": ["title", "requirement", "direction", "overview_excerpt"],
+    "course_offerings": ["title", "requirement", "dept", "field", "target"],
+    "required_courses": ["title", "dept", "group", "range", "grade"],
+    "fields": ["name", "summary"],
+    "faq": ["question", "excerpt"],
+    "staff": ["duty"],
+    "homepage_links": ["title"],
 }
 
 CJK = re.compile(r"[一-鿿]")
 # Leading ROC date + weekday + time on talk titles, e.g. "116.01.06(三) 14:00 ".
 DATE_PREFIX = re.compile(r"^(\d{2,3}\.\d{1,2}\.\d{1,2}\([^)]*\)\s*(?:\d{1,2}:\d{2}\s*)?)")
-MAX_LEN = 300
+COURSE_SPLIT_RE = re.compile(r"\s*[／/、,，;；]\s*")
+MAX_LEN = 600
 
 
 def candidate_strings(data: dict) -> list[str]:
     """Chinese strings from crawled records that the build looks up in TR."""
     out: list[str] = []
     seen: set[str] = set()
+
+    def add(value) -> None:
+        s = (value or "").strip() if isinstance(value, str) else ""
+        if not s or s in seen or len(s) > MAX_LEN:
+            return
+        if not CJK.search(s) or "{" in s:  # placeholders stay manual
+            return
+        seen.add(s)
+        out.append(s)
+
+    def add_links(rec: dict) -> None:
+        for key in ("links", "downloads"):
+            for x in rec.get(key) or []:
+                add(x.get("text"))
+
     for cat, fields in FIELDS.items():
         for rec in data.get(cat, []):
             for f in fields:
-                s = (rec.get(f) or "").strip()
-                if not s or s in seen or len(s) > MAX_LEN:
-                    continue
-                if not CJK.search(s) or "{" in s:  # placeholders stay manual
-                    continue
-                seen.add(s)
-                out.append(s)
+                add(rec.get(f))
+            add_links(rec)
+            det = rec.get("detail") or {}
+            add(det.get("location"))
+            add_links(det)
+    for f in data.get("faculty", []):
+        for x in f.get("secondary_directions") or []:
+            add(x)
+        for c in COURSE_SPLIT_RE.split(f.get("courses_taught") or ""):
+            add(c.strip(" .。"))
+    for src in ((data.get("campus") or {}).get("sources") or {}).values():
+        add(src.get("name"))
+        for it in src.get("items", []):
+            for k in ("title", "who", "unit", "kind"):
+                add(it.get(k))
     return out
 
 
