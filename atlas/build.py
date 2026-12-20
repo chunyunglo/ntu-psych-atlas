@@ -65,14 +65,18 @@ h1,h2,.serif,.pagehead h1,.board h2,.tabs button{font-family:"Songti TC","Noto S
 .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
 .topbar a{color:#e2ddd3}.topbar a:hover{color:var(--amber)}
 .topbar .aud{display:flex;gap:2px 16px;flex-wrap:wrap}
-.langs{display:flex;gap:4px}.langs a{padding:0 8px;border-radius:999px}
-.langs a.on{background:var(--amber);color:var(--ink);font-weight:800;text-decoration:none}
+.langs{display:flex;flex-wrap:wrap;gap:4px;max-width:100%}
+nav.main .drop.langs a{display:inline-block;padding:6px 10px;border-radius:999px;white-space:nowrap}
+nav.main .drop.langs a.on{background:var(--amber);color:var(--ink);font-weight:800}
+nav.main .langitem>button{display:block;color:var(--ink);padding:8px 11px;border:0;background:none;
+border-radius:10px;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+nav.main .langitem>button:hover,nav.main .langitem:focus-within>button{background:var(--cobalt-50)}
 /* header */
 .masthead{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
 backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
 .masthead.scrolled{box-shadow:0 6px 24px rgba(31,28,25,.08)}
 .masthead-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;padding:0 20px;height:var(--head)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;white-space:nowrap;line-height:1.25}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;line-height:1.25;min-width:0}
 .brand:hover{text-decoration:none}
 .brand-box{background:var(--crimson);color:#fff;border-radius:11px;padding:7px 12px;font-size:16px;font-weight:900;letter-spacing:.02em;
 transition:transform .2s ease}
@@ -91,7 +95,7 @@ nav.main .navitem:hover .drop,nav.main .navitem:focus-within .drop{opacity:1;vis
 nav.main .drop a{display:block;padding:8px 12px;border-radius:10px;color:var(--ink);font-size:14.5px;white-space:nowrap}
 nav.main .drop a:hover{background:var(--cobalt-50);color:var(--cobalt);text-decoration:none}
 nav.main .navitem:last-child .drop,nav.main .navitem:nth-last-child(2) .drop{left:auto;right:0}
-.searchbox{display:flex;position:relative}
+.searchbox{display:flex;position:relative;min-width:0}.searchbox input{min-width:0}
 .searchbox input{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#f7f5f1;font-size:15px;width:190px;
 transition:border-color .16s,width .2s;font-family:inherit}
 .searchbox input:focus{border-color:var(--cobalt);background:#fff;outline:none;width:240px}
@@ -107,12 +111,14 @@ font-size:15px;font-weight:700;color:var(--ink);font-family:inherit;white-space:
  nav.main .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 10px;display:flex;flex-wrap:wrap;min-width:0}
  nav.main .drop a{padding:5px 8px;color:var(--muted)}
  .menubtn{display:block}.searchbox{order:3}
+ nav.main .langitem>button{padding:12px 8px 4px;font-size:17px}
+ nav.main .drop.langs{padding:4px 0 12px}
 }
 @keyframes drop-in{from{opacity:0;transform:translateY(-8px)}}
 @media(max-width:1320px) and (min-width:1181px){.brand small{display:none}nav.main .navitem>a{padding:8px 8px}.searchbox input{width:150px}}
 @media(max-width:640px){.brand small{display:none}.searchbox input{width:104px}.searchbox input:focus{width:130px}
  .masthead-in{gap:8px;padding:0 14px;height:60px}:root{--head:60px}.wrap{padding:0 16px}
- .topbar .aud{display:none}.topbar .wrap{justify-content:center}.brand-box{font-size:14.5px;padding:6px 10px}}
+ .topbar{display:none}.brand-box{font-size:14.5px;padding:6px 10px;overflow-wrap:anywhere}}
 /* buttons + tags */
 .btn{background:var(--cobalt);color:#fff;border:0;border-radius:6px;padding:11px 20px;font-size:15.5px;font-weight:700;cursor:pointer;
 display:inline-flex;align-items:center;gap:6px;transition:transform .16s ease,background .16s ease,box-shadow .16s;line-height:1.3;font-family:inherit}
@@ -473,9 +479,9 @@ box-shadow:var(--shadow);padding:6px;display:none;z-index:70;max-height:60vh;ove
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.opening h1 .w,.opening p.lede,.opening .hero-cta{opacity:1;animation:none;transform:none}
  .marquee .track{animation:none;flex-wrap:wrap;width:auto}*{transition:none!important;scroll-behavior:auto}}
 /* English: longer labels, menu on its own row on wide screens */
-@media(min-width:1181px){html[lang=en] .masthead-in{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:0}
- html[lang=en] .searchbox{margin-left:auto}html[lang=en] .brand small{display:block}
- html[lang=en] nav.main{order:3;flex-basis:100%;margin:6px 0 8px -11px}}
+@media(min-width:1181px){html:not([lang=zh-Hant]) .masthead-in{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:0}
+ html:not([lang=zh-Hant]) .searchbox{margin-left:auto}html:not([lang=zh-Hant]) .brand small{display:block}
+ html:not([lang=zh-Hant]) nav.main{order:3;flex-basis:100%;margin:6px 0 8px -11px;flex-wrap:wrap}}
 @media print{.masthead,.topbar,footer,.comparebar,.toolbar,.opening canvas{display:none}}
 """
 
@@ -1453,6 +1459,12 @@ def page(base: str, slug: str, title: str, description: str, body: str,
         alternates = "".join(f'<link rel="alternate" hreflang="{h}" href="{base}/{pretty(lang_url(c, slug))}">'
                              for c, _, h in LANGS)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{base}/{pretty(slug)}">'
+    lang_label = {"zh": "語言", "en": "Language", "ja": "言語", "ko": "언어",
+                  "de": "Sprache", "fr": "Langue", "nl": "Taal",
+                  "es": "Idioma", "it": "Lingua"}.get(lang(), "Language")
+    langmenu = (f'<div class="navitem langitem"><button type="button" '
+                f'aria-haspopup="true">{esc(lang_label)} ▾</button>'
+                f'<nav class="drop langs" aria-label="Language">{langs}</nav></div>')
     here = pretty(lang_url(lang(), ALIASES.get(slug, slug)))
     trnote = ""
     if lang() != "zh":
@@ -1491,12 +1503,11 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <body>
 {ANALYTICS_BODY}<div id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">{t("跳到主要內容")}</a>
-<div class="topbar"><div class="wrap"><nav class="aud" aria-label="{t("依身分")}">{aud}</nav>
-<nav class="langs" aria-label="Language">{langs}</nav></div></div>
+<div class="topbar"><div class="wrap"><nav class="aud" aria-label="{t("依身分")}">{aud}</nav></div></div>
 <header class="masthead"><div class="masthead-in">
 <a class="brand" href="{prefix}index.html"><span class="brand-box">{t(SITE_NAME)}</span>
 <small>{t("國立臺灣大學心理學系資訊整理")}<br>{t("非官方學生專案")}</small></a>
-<nav class="main" id="mainnav" aria-label="{t("主選單")}">{''.join(navhtml)}</nav>
+<nav class="main" id="mainnav" aria-label="{t("主選單")}">{''.join(navhtml)}{langmenu}</nav>
 <form class="searchbox" action="{prefix}search.html" method="get" role="search" data-base="{r}">
 <input type="search" name="q" placeholder="{t("搜尋教師、課程、表單")}" aria-label="{t("全站搜尋")}">
 <button type="submit">{t("搜尋")}</button></form>
