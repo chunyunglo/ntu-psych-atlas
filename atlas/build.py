@@ -482,6 +482,32 @@ box-shadow:var(--shadow);padding:6px;display:none;z-index:70;max-height:60vh;ove
 @media(min-width:1181px){html:not([lang=zh-Hant]) .masthead-in{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:0}
  html:not([lang=zh-Hant]) .searchbox{margin-left:auto}html:not([lang=zh-Hant]) .brand small{display:block}
  html:not([lang=zh-Hant]) nav.main{order:3;flex-basis:100%;margin:6px 0 8px -11px;flex-wrap:wrap}}
+/* Per-language UI tuning: long-label languages (de/fr/nl/es/it) get a
+   slightly smaller masthead type scale and a search box that can shrink
+   instead of being clipped; ja/ko keep the compact CJK scale. Brand and
+   nav labels themselves are shortened per language in UI_SHORT below. */
+html[lang=de] .brand-box,html[lang=fr] .brand-box,html[lang=nl] .brand-box,
+html[lang=es] .brand-box,html[lang=it] .brand-box{font-size:15px;white-space:nowrap}
+html[lang=de] nav.main .navitem>a,html[lang=fr] nav.main .navitem>a,
+html[lang=nl] nav.main .navitem>a,html[lang=es] nav.main .navitem>a,
+html[lang=it] nav.main .navitem>a{font-size:14px;padding:8px 9px}
+html[lang=de] .btn,html[lang=fr] .btn,html[lang=nl] .btn,
+html[lang=es] .btn,html[lang=it] .btn{font-size:15px;padding:11px 16px}
+html[lang=ja] .brand-box,html[lang=ko] .brand-box{white-space:nowrap}
+.searchbox{flex:0 1 auto}.searchbox input{flex:1 1 auto}
+@media(max-width:640px){
+ .masthead-in{flex-wrap:nowrap}
+ .brand{flex:0 1 auto;min-width:0}
+ .brand-box{white-space:nowrap;overflow-wrap:normal}
+ .searchbox{flex:1 1 64px;min-width:64px}
+ .searchbox input{width:100%;min-width:0}
+ .searchbox input:focus{width:100%}
+ .menubtn{flex:none;padding:7px 10px}
+ html[lang=de] .brand-box,html[lang=fr] .brand-box,html[lang=nl] .brand-box,
+ html[lang=es] .brand-box,html[lang=it] .brand-box{font-size:13.5px;padding:6px 9px}
+ html[lang=de] .menubtn,html[lang=fr] .menubtn,html[lang=nl] .menubtn,
+ html[lang=es] .menubtn,html[lang=it] .menubtn{font-size:14px}
+}
 @media print{.masthead,.topbar,footer,.comparebar,.toolbar,.opening canvas{display:none}}
 """
 
@@ -1437,6 +1463,50 @@ ANALYTICS_BODY = (
     'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n')
 
 
+# Per-language short UI forms. Some languages are simply longer (fr/es
+# site names, de compounds), so the masthead, nav, hero buttons and the
+# search placeholder use a short form per language instead of the full
+# translation; the full site name stays in <title>, og:site_name and the
+# about page. Keys are the Chinese source strings; missing keys fall
+# back to the normal translation t().
+BRAND_SHORT = {"zh": "台大心理地圖", "en": "NTU Psych Atlas",
+               "ja": "台大心理アトラス", "ko": "대만대 심리 지도",
+               "de": "Psychologie-Atlas NTU", "fr": "Atlas Psychologie NTU",
+               "nl": "Psychologie-atlas NTU", "es": "Atlas de Psicología NTU",
+               "it": "Atlante Psicologia NTU"}
+BRAND_SUB = {"en": "NTU Psychology", "ja": "国立台湾大学心理学系",
+             "ko": "국립대만대학교 심리학과", "de": "Psychologie an der NTU",
+             "fr": "Psychologie à NTU", "nl": "Psychologie aan NTU",
+             "es": "Psicología en la NTU", "it": "Psicologia NTU"}
+UI_SHORT: dict[str, dict[str, str]] = {
+    "en": {"在學生": "Students", "認識本系教師": "Meet faculty",
+           "搜尋教師、課程、表單": "Search…"},
+    "ja": {"最新消息": "ニュース", "課程與修業": "履修", "常用資訊": "情報",
+           "認識本系教師": "教員紹介", "搜尋教師、課程、表單": "検索"},
+    "ko": {"最新消息": "소식", "課程與修業": "교과목", "常用資訊": "정보",
+           "認識本系教師": "교수 소개", "搜尋教師、課程、表單": "검색"},
+    "de": {"課程與修業": "Studium", "在學生": "Studierende",
+           "認識本系教師": "Lehrende", "研究領域": "Fachgebiete",
+           "搜尋教師、課程、表單": "Suche"},
+    "fr": {"師資": "Équipe", "在學生": "Étudiants",
+           "認識本系教師": "Les enseignants", "研究領域": "Domaines",
+           "搜尋教師、課程、表單": "Rechercher"},
+    "nl": {"在學生": "Studenten", "認識本系教師": "De docenten",
+           "研究領域": "Vakgebieden", "搜尋教師、課程、表單": "Zoeken"},
+    "es": {"系所簡介": "El departamento", "學術研究": "Investigación",
+           "在學生": "Estudiantes", "認識本系教師": "Profesorado",
+           "研究領域": "Campos", "搜尋教師、課程、表單": "Buscar"},
+    "it": {"課程與修業": "Corsi", "在學生": "Studenti",
+           "認識本系教師": "I docenti", "研究領域": "Ambiti",
+           "搜尋教師、課程、表單": "Cerca"},
+}
+
+
+def ui(s: str) -> str:
+    """Short UI form for nav/buttons/placeholder in the current language."""
+    return UI_SHORT.get(lang(), {}).get(s) or t(s)
+
+
 def page(base: str, slug: str, title: str, description: str, body: str,
          prefix: str = "", jsonld: dict | None = None, crumbs: list | None = None,
          og_type: str = "website") -> str:
@@ -1444,7 +1514,7 @@ def page(base: str, slug: str, title: str, description: str, body: str,
     navhtml = []
     for label, href, kids in NAV_TREE:
         sub = "".join(f'<a href="{L(h, prefix)}">{esc(t(l))}</a>' for l, h in kids)
-        navhtml.append(f'<div class="navitem"><a href="{L(href, prefix)}">{esc(t(label))}</a>'
+        navhtml.append(f'<div class="navitem"><a href="{L(href, prefix)}">{esc(ui(label))}</a>'
                        f'<div class="drop">{sub}</div></div>')
     ld = ""
     if jsonld:
@@ -1493,8 +1563,8 @@ def page(base: str, slug: str, title: str, description: str, body: str,
     audience = [("未來學生", "start.html"), ("在學生", "student.html"),
                 ("研究所申請", "research.html#labs"), ("系友", "about.html#alumni"),
                 ("聯絡系辦", "contact.html")]
-    aud = "".join(f'<a href="{L(h, prefix)}">{esc(t(l))}</a>' for l, h in audience)
-    foot_nav = "".join(f'<li><a href="{L(h, prefix)}">{esc(t(l))}</a></li>' for l, h, _ in NAV_TREE)
+    aud = "".join(f'<a href="{L(h, prefix)}">{esc(ui(l))}</a>' for l, h in audience)
+    foot_nav = "".join(f'<li><a href="{L(h, prefix)}">{esc(ui(l))}</a></li>' for l, h, _ in NAV_TREE)
     jsT = json.dumps(JS_T.get(lang(), {}), ensure_ascii=False)
     officialnote = "" if slug == "index.html" else (
         f'<p class="officialnote wrap">{t("非官方學生專案，與國立臺灣大學心理學系無隸屬關係；正式資訊以")}'
@@ -1521,11 +1591,11 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <a class="skip" href="#main">{t("跳到主要內容")}</a>
 <div class="topbar"><div class="wrap"><nav class="aud" aria-label="{t("依身分")}">{aud}</nav></div></div>
 <header class="masthead"><div class="masthead-in">
-<a class="brand" href="{prefix}index.html"><span class="brand-box">{t(SITE_NAME)}</span>
-<small>{t("國立臺灣大學心理學系資訊整理")}<br>{t("非官方學生專案")}</small></a>
+<a class="brand" href="{prefix}index.html"><span class="brand-box">{esc(BRAND_SHORT.get(lang(), t(SITE_NAME)))}</span>
+<small>{esc(BRAND_SUB.get(lang(), t("國立臺灣大學心理學系資訊整理")))}<br>{t("非官方學生專案")}</small></a>
 <nav class="main" id="mainnav" aria-label="{t("主選單")}">{''.join(navhtml)}{langmenu}</nav>
 <form class="searchbox" action="{prefix}search.html" method="get" role="search" data-base="{r}">
-<input type="search" name="q" placeholder="{t("搜尋教師、課程、表單")}" aria-label="{t("全站搜尋")}">
+<input type="search" name="q" placeholder="{ui("搜尋教師、課程、表單")}" aria-label="{t("全站搜尋")}">
 <button type="submit">{t("搜尋")}</button></form>
 <button class="menubtn" type="button" aria-controls="mainnav" aria-expanded="false">{t("選單")}</button>
 </div></header>
@@ -1807,9 +1877,9 @@ def home_page(data: dict, base: str, today: str) -> str:
 <p class="op-meta"><b>{t("國立臺灣大學心理學系")}</b>　{t("非官方資訊站")}</p>
 <h1>{h1}</h1></div>
 <div><p class="lede">{t("HERO_LEDE")}</p>
-<div class="hero-cta"><a class="btn yellow" href="{L("people.html")}">{t("認識本系教師")}</a>
-<a class="btn light" href="{L("research.html")}">{t("研究領域")}</a>
-<a class="btn light" href="{L("updates.html")}">{t("最新消息")}</a></div></div></div>
+<div class="hero-cta"><a class="btn yellow" href="{L("people.html")}">{ui("認識本系教師")}</a>
+<a class="btn light" href="{L("research.html")}">{ui("研究領域")}</a>
+<a class="btn light" href="{L("updates.html")}">{ui("最新消息")}</a></div></div></div>
 <figure class="pano" id="pano">{slides}
 <figcaption class="pano-bar"><div class="wrap"><p class="pano-cap"><span id="pano-cap">{esc(t(HERO_PHOTOS[0][1]))}</span>
 <small>{t("照片：")}<a href="{OFFICIAL_URL}" rel="noopener">{t("臺大心理學系官網")}</a></small></p>
