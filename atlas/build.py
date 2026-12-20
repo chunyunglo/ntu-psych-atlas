@@ -1357,6 +1357,24 @@ def t_period(v: str) -> str:
     return tf("自 {a} 起至 {b} 止", a=m.group(1), b=m.group(2)) if m else (v or "")
 
 
+def t_datetime(v: str) -> str:
+    """Event time like 115年12月16日(三) 15:35: date/weekday markers translated,
+    ROC year kept as-is."""
+    if lang() == "zh" or not v:
+        return v or ""
+    out = t(v)
+    if out != v:
+        return out
+    out = re.sub(r"(\d+)年(\d+)月(\d+)日",
+                 lambda m: tf("{y}年{m}月{d}日", y=m.group(1), m=m.group(2), d=m.group(3)), out)
+    out = re.sub(r"(\d+)年(\d+)月",
+                 lambda m: tf("{y}年{m}月", y=m.group(1), m=m.group(2)), out)
+    out = re.sub(r"(\d+)年", lambda m: tf("{y}年", y=m.group(1)), out)
+    out = re.sub(r"\(星期([一二三四五六日])\)", lambda m: "(" + t("週" + m.group(1)) + ")", out)
+    out = re.sub(r"\(([一二三四五六日])\)", lambda m: "(" + t("週" + m.group(1)) + ")", out)
+    return out
+
+
 def t_office(v: str) -> str:
     return (v or "").replace("分機", t("分機") + " ") if lang() != "zh" else (v or "")
 
@@ -2939,7 +2957,7 @@ def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
         if val:
             cd = (f' <span class="countdown" data-date="{esc(val)}"></span>'
                   if label2 in ("日期", "截止／報名") and re.match(r"\d{4}-\d{2}-\d{2}", str(val)) else "")
-            facts.append(f"<tr><th>{esc(t(label2))}</th><td>{esc(t(str(val)))}{cd}</td></tr>")
+            facts.append(f"<tr><th>{esc(t(label2))}</th><td>{esc(t_datetime(str(val)))}{cd}</td></tr>")
     links = (d.get("downloads") or []) + (d.get("links") or [])
     link_html = ""
     if links:
