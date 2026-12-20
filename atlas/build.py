@@ -1562,9 +1562,9 @@ def page(base: str, slug: str, title: str, description: str, body: str,
         alternates = "".join(f'<link rel="alternate" hreflang="{h}" href="{base}/{pretty(lang_url(c, slug))}">'
                              for c, _, h in LANGS)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{base}/{pretty(slug)}">'
-    lang_label = {"zh": "語言", "en": "Language", "ja": "言語", "ko": "언어",
-                  "de": "Sprache", "fr": "Langue", "nl": "Taal",
-                  "es": "Idioma", "it": "Lingua"}.get(lang(), "Language")
+    # Always "Language": a visitor who landed on a version they cannot read
+    # must still be able to find the switcher.
+    lang_label = "Language"
     langmenu = (f'<div class="navitem langitem"><button type="button" '
                 f'aria-haspopup="true">{esc(lang_label)} ▾</button>'
                 f'<nav class="drop langs" aria-label="Language">{langs}</nav></div>')
