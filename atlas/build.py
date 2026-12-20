@@ -580,8 +580,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const btn=$('.menubtn'),nav=$('nav.main');
  if(btn&&nav)btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');
   btn.setAttribute('aria-expanded',o);btn.textContent=o?T.close:T.menu;});
- const here=location.pathname.split('/').pop()||'index.html';
- $$('nav.main .navitem>a').forEach(a=>{if(a.getAttribute('href').split('/').pop()===here)a.classList.add('on');});
+ const leaf=u=>u.split(/[?#]/)[0].split('/').pop().replace(/\.html$/,'')||'index';
+ const here=leaf(location.pathname);
+ $$('nav.main .navitem>a').forEach(a=>{if(leaf(a.getAttribute('href'))===here)a.classList.add('on');});
  /* fair daily rotation: every teacher appears equally often over a cycle */
  const spot=$('#spotlight');
  if(spot){try{const all=JSON.parse($('#spotlight-data').textContent);
@@ -1297,6 +1298,23 @@ ALIASES = {"faculty.html": "people.html", "courses.html": "paths.html", "fields.
            "admissions.html": "start.html", "faq.html": "start.html"}
 
 
+_REL_HTML = re.compile(
+    r'((?:href=|action=|"(?:u|url)":\s*)\\?")(?![A-Za-z][A-Za-z0-9+.-]*:|//|#)([^"\\?#<>\s]*?)\.html(?=[?#"\\])')
+
+
+def pretty_links(content: str) -> str:
+    """Point relative internal links at the URLs Cloudflare Pages serves.
+
+    Pages answers foo.html with a 308 to /foo, so links written as foo.html
+    send every crawler through a redirect. index.html becomes its folder."""
+    def sub(m: re.Match) -> str:
+        path = m.group(2)
+        if path == "index" or path.endswith("/index"):
+            path = path[:-len("index")] or "./"
+        return m.group(1) + path
+    return _REL_HTML.sub(sub, content)
+
+
 def pretty(path: str) -> str:
     """Public URL path as Cloudflare Pages serves it (no .html, index -> folder)."""
     if path.endswith("index.html"):
@@ -1780,7 +1798,7 @@ def home_page(data: dict, base: str, today: str) -> str:
 <div class="wrap"><section class="block" id="links"><p class="eyebrow">{t("相關連結")}</p><h2>{t("研究中心與相關連結")}</h2>
 <p class="sub">{t("官方網站首頁列出的研究中心、學會與學校連結。")}</p>
 <ul class="extlinks">{link_html}</ul></section></div>"""
-    return page(base, "index.html", t("臺大心理學系：師資、研究、課程與最新消息"),
+    return page(base, "index.html", t("台大心理系（臺大心理學系）：師資、課程、研究所與最新消息"),
                 t("非官方整理的臺大心理學系資訊站：最新消息、演講、師資與研究領域、課程與修業、招生資訊與常用表單。"),
                 body, jsonld={"@context": "https://schema.org", "@type": "WebSite",
                               "name": f"{t(SITE_NAME)}（{t('非官方')}）", "url": base + "/",
@@ -1906,7 +1924,7 @@ def start_page(data: dict, base: str) -> str:
                               "acceptedAnswer": {"@type": "Answer",
                                                  "text": q.get("excerpt", "")}}
                              for q in data.get("faq", [])]}
-    return page(base, "start.html", t("臺大心理學系招生資訊：入學管道、心理師制度與畢業出路"),
+    return page(base, "start.html", t("台大心理系招生資訊：入學管道、心理師制度與畢業出路"),
                 t("臺大心理學系學系介紹、大學部與研究所入學管道、臨床與諮商心理師資格、畢業出路與常見問題。"),
                 body, jsonld=faq_ld, crumbs=[(t("招生資訊"), "")])
 
@@ -1932,7 +1950,7 @@ def people_page(data: dict, base: str, slug: str = "people.html") -> str:
 <div class="facets" data-facet="direction" role="group" aria-label="{t("研究領域")}">{facets}</div>
 <div class="people" id="peoplegrid" data-sort-stroke>{heads}{cards}</div>
 <p class="notice">{t("PEOPLE_NOTE")}</p></div>"""
-    return page(base, slug, t("臺大心理學系師資：研究領域、研究興趣與實驗室"),
+    return page(base, slug, t("台大心理系師資：研究領域、研究興趣與實驗室"),
                 tf("臺大心理學系 {n} 位教師的研究領域、研究興趣、授課與實驗室，可依領域與聘任類別篩選並比較。", n=len(fac)),
                 body, crumbs=[(t("師資"), "")])
 
@@ -1977,7 +1995,7 @@ def research_page(data: dict, base: str) -> str:  # noqa: C901
 <section class="block" id="centers"><h2>{t("研究中心與相關連結")}</h2>
 <ul class="extlinks">{''.join(f'<li><a href="{esc(x["url"])}" rel="noopener">{esc(t(x["title"]))}</a><small>{esc(x["url"].split("//")[-1].split("/")[0])}</small></li>' for x in centers)}</ul>
 <p><a href="https://research.ebsco.com/c/rw5enf/search" rel="noopener">PsycINFO</a>（{t("臺大圖書館訂閱資料庫")}）</p></section></div>"""
-    return page(base, "research.html", t("臺大心理學系學術研究：研究領域、實驗室與儀器"),
+    return page(base, "research.html", t("台大心理系學術研究：研究領域、實驗室與儀器"),
                 t("臺大心理學系研究領域、各領域教師、實驗室網站、儀器設備與研究中心。"),
                 body, crumbs=[(t("學術研究"), "")])
 
@@ -2186,7 +2204,7 @@ def paths_page(data: dict, base: str, slug: str = "paths.html") -> str:
 {offerings_html(data)}</div>
 <script>document.addEventListener('DOMContentLoaded',()=>{{const h=location.hash.slice(1).replace(/-teachers$/,'');
 const d=h&&document.getElementById(h);if(d&&d.tagName==='DETAILS'){{d.open=true;d.scrollIntoView();}}}});</script>"""
-    return page(base, slug, t("臺大心理學系課程與修業：修業規範、各領域修課建議與全部課程"),
+    return page(base, slug, t("台大心理系課程與修業：修業規範、各領域修課建議與全部課程"),
                 t("臺大心理學系修業規範、八個領域的修課建議與畢業出路，以及依教師授課資料整理的全部課程。"),
                 body, crumbs=[(t("課程與修業"), "")])
 
@@ -2226,7 +2244,7 @@ def resources_page(data: dict, base: str, today: str) -> str:
 <div class="list">{''.join(rows)}</div></section>
 <section class="block" id="calendar"><h2>{t("近期截止日與活動")}</h2>
 <p class="sub">{t("演講日期與消息內的截止日，依時間排序。")}</p><div class="list">{cal}</div></section></div>"""
-    return page(base, "resources.html", t("臺大心理學系常用資訊：表單、法規、獎學金與截止日"),
+    return page(base, "resources.html", t("台大心理系常用資訊：表單、法規、獎學金與截止日"),
                 t("臺大心理學系常用表單、法規、獎學金與修業相關資訊，可依分類與適用對象篩選。"),
                 body, crumbs=[(t("常用資訊"), "")])
 
@@ -2262,7 +2280,7 @@ def updates_page(data: dict, base: str, today: str) -> str:
 <span class="count" id="f-count"></span></div>
 <div class="list" data-limit="40">{''.join(r for _, r in all_rows)}</div></section>
 <section class="block" id="more"><h2>{t("其他首頁欄目")}</h2><ul class="linklist">{extra_links}</ul></section></div>"""
-    return page(base, "updates.html", t("臺大心理學系最新消息、演講訊息與榮譽榜"),
+    return page(base, "updates.html", t("台大心理系最新消息、演講訊息與榮譽榜"),
                 t("臺大心理學系最新消息、演講訊息、榮譽榜與系辦公告，可依分類、年份與關鍵字篩選。"),
                 body, crumbs=[(t("最新消息"), "")])
 
@@ -2324,7 +2342,7 @@ def about_page(data: dict, base: str) -> str:
 {''.join(dir_html)}
 <p class="src">{t("資料以規則解析官方公開頁面取得，未以模型改寫；每筆資料標示來源與抓取日期。")}
 <a href="{root('')}completeness.html">{t("資料完整性對照")}</a></p></section></div>"""
-    return page(base, "about.html", t("臺大心理學系系所簡介：現況、沿革、行政人員與系友"),
+    return page(base, "about.html", t("台大心理系系所簡介：現況、沿革、行政人員與系友"),
                 t("臺大心理學系現況、簡史、行政人員分工、系所活動、系友資訊與官網全部欄目全文。"),
                 body, crumbs=[(t("系所簡介"), "")])
 
@@ -2489,7 +2507,7 @@ def student_page(data: dict, base: str, today: str) -> str:
 <section class="block" id="graduation"><h2>{t("修業與畢業規定")}</h2>
 <p class="sub">{t("必修學分、修業規範、課程架構與轉系、輔系、雙主修相關資訊；正式學分認定以教務處與系辦公告為準。")}</p>
 <div class="list">{grad_rows or f'<p class="empty">{t("請至常用資訊搜尋。")}</p>'}</div></section></div>"""
-    return page(base, "student.html", t("臺大心理學系在學生資訊：修課、研究助理、截止日與修業規定"),
+    return page(base, "student.html", t("台大心理系在學生資訊：修課、研究助理、截止日與修業規定"),
                 t("臺大心理學系大學部修課規劃、研究助理與專題、近期截止日與修業規定。"),
                 body, crumbs=[(t("在學生"), "")])
 
@@ -2961,6 +2979,8 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
     def write(rel: str, content: str) -> None:
         path = out_dir / rel
         path.parent.mkdir(parents=True, exist_ok=True)
+        if rel.endswith((".html", ".json")):
+            content = pretty_links(content)
         path.write_text(content, encoding="utf-8")
         written.append(rel)
 

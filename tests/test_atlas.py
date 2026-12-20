@@ -258,3 +258,20 @@ class FairnessAndCompletenessTests(unittest.TestCase):
         data = _json.loads((ROOT / "data" / "atlas.json").read_text(encoding="utf-8"))
         for f in data["faculty"]:
             self.assertNotIn(builder.zh_name(f), text)
+
+
+class PrettyLinkTests(unittest.TestCase):
+    def test_internal_links_skip_the_html_redirect(self):
+        cases = {
+            '<a href="people.html">': '<a href="people">',
+            '<a href="../index.html#x">': '<a href="../#x">',
+            '<a href="index.html">': '<a href="./">',
+            '<a href="/en/index.html">': '<a href="/en/">',
+            '<a href="people.html?direction=a">': '<a href="people?direction=a">',
+            '<form action="search.html">': '<form action="search">',
+            '{"url": "faculty/a.html"}': '{"url": "faculty/a"}',
+            '<a href="https://x.org/a.html">': '<a href="https://x.org/a.html">',
+            '<a href="//cdn.x/a.html">': '<a href="//cdn.x/a.html">',
+        }
+        for src, want in cases.items():
+            self.assertEqual(builder.pretty_links(src), want)
