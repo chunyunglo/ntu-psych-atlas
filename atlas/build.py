@@ -1301,10 +1301,26 @@ TRANSLATED = {"index.html", "people.html", "research.html", "paths.html",
               "completeness.html"}
 TRANSLATED_PREFIXES = ("faculty/", "field/", "info/", "resources/",
                        "news/", "awards/", "announcements/")
+# Talks detail pages are being localised in two batches, newest first.
+# Batch 4 covers the newest 282 talks (down to 2017-11-23); the rest
+# follow in batch 5. Until then only the covered talks count as
+# translated, so hreflang alternates and same-language links never
+# point at pages that do not exist yet. The cutoff is a (date, title)
+# sort key: talks at or after it are covered, and newly crawled talks
+# join automatically instead of pushing older covered talks out.
+TALKS_I18N_CUTOFF = ("2017-11-23",
+                     "106.11.23 (四) 16:00 Prof. Tetsuro Matsuzawa"
+                     "〈Human mind viewed from the study of primate evolution.〉")
+TRANSLATED_TALK_SLUGS: set[str] = set()
+
+
+def talk_is_translated(rec: dict) -> bool:
+    return (rec.get("date") or "", rec.get("title") or "") >= TALKS_I18N_CUTOFF
 
 
 def is_translated(slug: str) -> bool:
-    return slug in TRANSLATED or slug.startswith(TRANSLATED_PREFIXES)
+    return (slug in TRANSLATED or slug.startswith(TRANSLATED_PREFIXES)
+            or slug in TRANSLATED_TALK_SLUGS)
 
 
 def lang() -> str:
@@ -2901,9 +2917,9 @@ def item_detail_page(data: dict, base: str, cat: str, rec: dict) -> str:
     newer = recs[idx - 1] if idx > 0 else None
     older = recs[idx + 1] if idx + 1 < len(recs) else None
     pn = '<nav class="prevnext">' + (
-        f'<a href="../{item_path(cat, newer)}">{esc(tf("← 較新：{title}", title=t(newer.get("title") or "")[:24]))}</a>' if newer else "<span></span>") + (
+        f'<a href="{L(item_path(cat, newer), "../")}">{esc(tf("← 較新：{title}", title=t(newer.get("title") or "")[:24]))}</a>' if newer else "<span></span>") + (
         f'<a href="../{cat}.html">{esc(tf("全部{label}", label=t(label)))}</a>') + (
-        f'<a href="../{item_path(cat, older)}">{esc(tf("較舊：{title} →", title=t(older.get("title") or "")[:24]))}</a>' if older else "<span></span>") + "</nav>"
+        f'<a href="{L(item_path(cat, older), "../")}">{esc(tf("較舊：{title} →", title=t(older.get("title") or "")[:24]))}</a>' if older else "<span></span>") + "</nav>"
     mentioned = [f for f in data.get("faculty", []) if zh_name(f) and zh_name(f) in (rec.get("title") or "")]
     mention_html = ""
     if mentioned:
@@ -3118,6 +3134,10 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
         path.write_text(content, encoding="utf-8")
         written.append(rel)
 
+    TRANSLATED_TALK_SLUGS.clear()
+    TRANSLATED_TALK_SLUGS.update(
+        item_path("talks", rec) for rec in data.get("talks", [])
+        if talk_is_translated(rec))
     write("assets/style.css", CSS)
     write("assets/app.js", JS)
     NAV_TREE[:] = nav_tree(data)
@@ -3154,6 +3174,10 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
         for cat in ("news", "awards", "announcements"):
             for rec in data.get(cat, []):
                 write(pre + item_path(cat, rec), item_detail_page(data, base, cat, rec))
+        for rec in data.get("talks", []):
+            if code == "zh" or talk_is_translated(rec):
+                write(pre + item_path("talks", rec),
+                      item_detail_page(data, base, "talks", rec))
     _LANG[0] = "zh"
     # legacy aliases keep old links working
     write("faculty.html", people_page(data, base, "faculty.html"))
@@ -3161,8 +3185,6 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
     write("fields.html", research_page(data, base))
     write("admissions.html", start_page(data, base))
     write("faq.html", start_page(data, base))
-    for rec in data.get("talks", []):
-        write(item_path("talks", rec), item_detail_page(data, base, "talks", rec))
     write("search-index.json",
           json.dumps(search_index(data), ensure_ascii=False))
     # Google Search Console verification + any static files
