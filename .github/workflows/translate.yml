@@ -1,0 +1,102 @@
+name: auto-translate
+# 每日爬蟲入庫後，把新標題／分類用 Argos Translate（離線、免帳號）
+# 自動翻成八語寫進 atlas/locales/*.json，只補缺鍵、不覆蓋人工譯文。
+# commit 回 main 後由 update.yml 的 push 觸發建置部署。
+on:
+  workflow_run:
+    workflows: [crawl-build-deploy]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max new keys per language (0 = all)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    # 爬蟲失敗時不跑；手動觸發永遠跑。
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # 先看有沒有缺鍵；沒有就跳過安裝模型，省時間。
+      - name: Check for missing keys
+        id: check
+        run: |
+          out=$(python scripts/auto_translate.py --dry-run)
+          echo "$out"
+          if echo "$out" | grep -qv ': 0 missing keys'; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Argos 語言模型每個約 60–270 MB，八語加中英共九個；
+      # 快取後每次執行只下載缺的，冷啟動約多 3–6 分鐘。
+      - name: Cache Argos models
+        if: steps.check.outputs.needed == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/argos-translate
+            ~/.cache/argos-translate
+            ~/.cache/pip
+          key: argos-models-zh-en-ja-ko-de-fr-nl-es-it-v1
+
+      - name: Install Argos Translate
+        if: steps.check.outputs.needed == 'true'
+        # stanza 會拉 torch，先裝 CPU 版避免下載數 GB 的 CUDA wheels。
+        run: |
+          # torch 2.6+ 的 weights_only 預設會擋 stanza 的舊模型檔，鎖 2.5.1。
+          pip install "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install "argostranslate>=1.9"
+
+      - name: Translate missing keys
+        if: steps.check.outputs.needed == 'true'
+        env:
+          # 每日新內容遠少於 60 筆；上限避免首次執行把尚在人工翻譯的
+          # 存量標題（talks 後半）整批機翻填滿，人工譯文優先。
+          LIMIT: ${{ inputs.limit || '60' }}
+        run: python scripts/auto_translate.py --limit "$LIMIT"
+
+      - name: Commit locale changes
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          git config user.name "ntu-psych-atlas-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atlas/locales/
+          if git diff --cached --quiet; then
+            echo "no locale changes"
+            exit 0
+          fi
+          git commit -m "i18n: auto-translate new crawled titles (Argos)"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt); rebasing onto origin/main"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::rebase onto origin/main conflicted; locale commit not pushed"
+              exit 1
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "::error::push failed after 3 attempts"
+          exit 1
