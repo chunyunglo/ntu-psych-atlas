@@ -5,7 +5,9 @@ machine-translated here; translated pages mark it as original Chinese."""
 from __future__ import annotations
 
 ALL_LANGS = [("zh", "中文", "zh-Hant"), ("en", "English", "en"), ("ja", "日本語", "ja"),
-             ("ko", "한국어", "ko"), ("vi", "Tiếng Việt", "vi"), ("id", "Bahasa Indonesia", "id")]
+             ("ko", "한국어", "ko"), ("de", "Deutsch", "de"), ("fr", "Français", "fr"),
+             ("nl", "Nederlands", "nl"), ("es", "Español", "es"), ("it", "Italiano", "it"),
+             ("vi", "Tiếng Việt", "vi"), ("id", "Bahasa Indonesia", "id")]
 
 TR: dict[str, dict[str, str]] = {"zh": {
     "TRNOTE": "",

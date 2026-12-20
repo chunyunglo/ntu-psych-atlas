@@ -1322,6 +1322,11 @@ def pretty(path: str) -> str:
     return path[:-5] if path.endswith(".html") else path
 
 
+OG_LOCALE = {"zh": "zh_TW", "en": "en_US", "ja": "ja_JP", "ko": "ko_KR",
+             "de": "de_DE", "fr": "fr_FR", "nl": "nl_NL", "es": "es_ES",
+             "it": "it_IT", "vi": "vi_VN", "id": "id_ID"}
+
+
 def html_lang() -> str:
     return dict((c, h) for c, _, h in LANGS)[lang()]
 
@@ -1477,7 +1482,7 @@ def page(base: str, slug: str, title: str, description: str, body: str,
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{base}/{here}">
 <meta property="og:image" content="{base}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:locale" content="{"zh_TW" if lang() == "zh" else "en_US"}"><meta property="og:site_name" content="{t(SITE_NAME)}">
+<meta property="og:locale" content="{OG_LOCALE.get(lang(), "en_US")}"><meta property="og:site_name" content="{t(SITE_NAME)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="{r}favicon.svg">
 <meta name="theme-color" content="#1d3a5f">
@@ -3057,7 +3062,9 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
     write("404.html", not_found_page(base))
     write("llms.txt", llms_txt(data, base, today))
     write("feed.xml", atom_feed(data, base, today))
-    skip = set(ALIASES) | {"404.html", "search.html", "compare.html", "en/search.html", "en/compare.html"}
+    skip = set(ALIASES) | {"404.html"} | {
+        ("" if c == "zh" else f"{c}/") + p
+        for c, _, _ in LANGS for p in ("search.html", "compare.html")}
     urls = [w for w in written if w.endswith(".html") and w not in skip and not w.startswith("google")]
     url_set = set(urls)
     lastmod = LAST_CRAWL[0] or today
@@ -3066,7 +3073,7 @@ def build(data: dict, out_dir: Path, base: str = DEFAULT_BASE) -> list[str]:
         # hreflang alternates for pages that exist in both languages, so
         # Google pairs the zh/en versions instead of treating them as
         # duplicates competing for the same query.
-        zh = u[3:] if u.startswith("en/") else u
+        zh = u[3:] if u[:2] in {c for c, _, _ in LANGS if c != "zh"} and u[2:3] == "/" else u
         alts = ""
         if zh in TRANSLATED or zh.startswith(("faculty/", "field/")):
             pair = [(h, lang_url(c, zh)) for c, _, h in LANGS]
