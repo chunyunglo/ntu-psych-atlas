@@ -7,7 +7,7 @@
       "date": "2026-12-01",
       "excerpt": "[徵才] 國立臺灣大學心理系腦與認知實驗室郭柏呈教授徵求專任研究助理1名",
       "source_url": "https://www.psy.ntu.edu.tw/index.php/homepage/news/3117-20261201",
-      "fetched_on": "2026-12-20",
+      "fetched_on": "2026-12-21",
       "detail": {
         "body_lines": [
           "【研究方向】",
@@ -72,7 +72,7 @@
       "date": "2026-12-01",
       "excerpt": "[徵才] 國立臺灣大學心理系腦與認知實驗室郭柏呈教授徵求大學專題或碩士班研究生3名",
       "source_url": "https://www.psy.ntu.edu.tw/index.php/homepage/news/3103-20261201",
-      "fetched_on": "2026-12-20",
+      "fetched_on": "2026-12-21",
       "detail": {
         "body_lines": [
           "國立臺 灣大學心理系腦與認知實驗室郭柏呈教授徵求大學專題或碩士班研究生3名",
@@ -344,7 +344,7 @@
       "date": "2020-10-08",
       "excerpt": "[公告] 台大理學院歡迎你",
       "source_url": "https://www.psy.ntu.edu.tw/index.php/homepage/news/2344-20200316",
-      "fetched_on": "2026-12-20",
+      "fetched_on": "2026-12-21",
       "detail": {
         "body_lines": [
           "理學院形象影片請點選",
@@ -22095,10 +22095,10 @@
     }
   ],
   "meta": {
-    "last_crawl": "2026-12-20",
+    "last_crawl": "2026-12-21",
     "sections_failed": [],
     "details": {
-      "fetched_on": "2026-12-20",
+      "fetched_on": "2026-12-21",
       "categories": {
         "news": {
           "ok": 7,
@@ -31727,49 +31727,49 @@
       "title": "臺大心理學系 Facebook 粉絲專頁",
       "url": "https://www.facebook.com/pages/%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E5%BF%83%E7%90%86%E5%AD%B8%E7%B3%BB/609592322435822",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     },
     {
       "title": "神經生物與認知科學研究中心",
       "url": "http://neuroscience.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     },
     {
       "title": "身體・心靈・文化整合影像研究中心",
       "url": "http://mrimeg.psy.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     },
     {
       "title": "情緒計畫",
       "url": "http://ssnre.psy.ntu.edu.tw/ssnre/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     },
     {
       "title": "台灣心理學會",
       "url": "https://www.tpa-tw.org/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     },
     {
       "title": "本土心理學研究",
       "url": "https://indi-psychology.org/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     },
     {
       "title": "臺灣大學理學院",
       "url": "http://www.science.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     },
     {
       "title": "國立臺灣大學",
       "url": "http://www.ntu.edu.tw/",
       "source_url": "https://www.psy.ntu.edu.tw/",
-      "fetched_on": "2026-12-20"
+      "fetched_on": "2026-12-21"
     }
   ],
   "course_offerings": [
@@ -37744,7 +37744,7 @@
           }
         ],
         "error": "unreachable",
-        "checked_on": "2026-12-20"
+        "checked_on": "2026-12-21"
       },
       "ann_staff": {
         "name": "臺大校園公佈欄：教職員",
@@ -38314,7 +38314,7 @@
           }
         ],
         "error": "unreachable",
-        "checked_on": "2026-12-20"
+        "checked_on": "2026-12-21"
       },
       "ann_events": {
         "name": "臺大校園公佈欄：近期活動",
@@ -38674,13 +38674,13 @@
           }
         ],
         "error": "unreachable",
-        "checked_on": "2026-12-20"
+        "checked_on": "2026-12-21"
       },
       "science_notices": {
         "name": "理學院公告",
         "source_url": "https://www.science.ntu.edu.tw/wp-json/wp/v2/posts?categories=12&per_page=40&_fields=date,link,title",
         "ok": true,
-        "fetched_on": "2026-12-20",
+        "fetched_on": "2026-12-21",
         "items": [
           {
             "title": "國立臺灣大學海洋研究所誠徵教師",
@@ -38888,7 +38888,7 @@
         "name": "理學院最新消息",
         "source_url": "https://www.science.ntu.edu.tw/wp-json/wp/v2/posts?categories=1&per_page=40&_fields=date,link,title",
         "ok": true,
-        "fetched_on": "2026-12-20",
+        "fetched_on": "2026-12-21",
         "items": [
           {
             "title": "賀本院數學系蔡國榮助理教授榮獲教育部 114 年度教學實踐研究績優計畫",
@@ -39096,7 +39096,7 @@
         "name": "臺大獎學金公告",
         "source_url": "https://advisory.ntu.edu.tw/CMS/Scholarship?pageId=232",
         "ok": true,
-        "fetched_on": "2026-12-20",
+        "fetched_on": "2026-12-21",
         "items": [
           {
             "title": "NTU AI-light｜攜手逐光—AI數位工具獎助金",
@@ -39374,7 +39374,7 @@
         "name": "臺大首頁近期活動與截止",
         "source_url": "https://www.ntu.edu.tw/",
         "ok": true,
-        "fetched_on": "2026-12-20",
+        "fetched_on": "2026-12-21",
         "items": [
           {
             "title": "2027意郵未盡：重溫手寫的美好—羊光燦爛賀年傳情活動",
@@ -39447,7 +39447,7 @@
         "name": "臺大焦點新聞",
         "source_url": "https://www.ntu.edu.tw/spotlight/spotlight.html",
         "ok": true,
-        "fetched_on": "2026-12-20",
+        "fetched_on": "2026-12-21",
         "items": [
           {
             "title": "臺大淨零科技國際競賽榮獲國際永續卓越獎",
@@ -39655,7 +39655,7 @@
         "name": "教務處學年度行事曆",
         "source_url": "https://www.aca.ntu.edu.tw/w/aca/calendar",
         "ok": true,
-        "fetched_on": "2026-12-20",
+        "fetched_on": "2026-12-21",
         "items": [
           {
             "title": "本校行事曆",
@@ -39698,7 +39698,7 @@
         "name": "教務處最新消息",
         "source_url": "https://www.aca.ntu.edu.tw/w/aca/index",
         "ok": true,
-        "fetched_on": "2026-12-20",
+        "fetched_on": "2026-12-21",
         "items": [
           {
             "title": "研究生教務組最新公告",
@@ -39763,7 +39763,7 @@
         ]
       }
     },
-    "updated": "2026-12-20"
+    "updated": "2026-12-21"
   },
   "required_courses": [
     {
